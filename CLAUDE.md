@@ -1,0 +1,302 @@
+# FruitQC: fruit type + quality grading on a Raspberry Pi 5
+
+Graduation project (bitirme projesi) of **Yaman**. He writes Turkish or English; answer in the language of his message.
+He is a student, not a professional developer: explain what you do in plain words, give commands he must run in
+separate code blocks, and say clearly when something needs him (passwords, plugging hardware, pointing the camera).
+
+**Title:** "Lightweight Multi-Task Deep Learning and Explainable AI for Automated Fruit Sorting on Edge Devices".
+**Baseline:** the FruitQ-GradeX paper (custom CNN on the FruitNet dataset; it reported 97.7 % fruit / 99.2 % quality on
+a random 80/20 split, validation set only, with apple/banana/guava/orange × good/bad).
+
+**Goal:** one small CNN that, from one Pi Camera photo,
+1. names the **fruit**: apple, banana, lime, orange, pomegranate,
+2. grades its **quality**: good, mixed, bad (→ action ACCEPT / INSPECT / REJECT),
+3. shows **two heatmaps** (Grad-CAM / Grad-CAM++): what made it say this fruit, what made it say this quality,
+4. runs **on the Pi 5 CPU**, compressed (INT8 quantization + pruning experiments), in a **Streamlit** dashboard.
+
+The brief's four objectives and how each is met:
+
+| Objective | Status | Evidence |
+|---|---|---|
+| Shared backbone + two heads | done | `bundle.json`, models in `bundle/models/` |
+| Pruning + post-training quantization | done | 10 variants compared; INT8 deployed |
+| Dual Grad-CAM | done | closed-form Grad-CAM/++ in `fruitqc_engine.py` |
+| Streamlit dashboard with live camera | done | `app.py`, systemd service `fruitqc` |
+| **Works on real camera images** | **not yet** | see "Open problems" |
+
+---
+
+## 1. Where things are
+
+This Pi holds only the app, the trained models and the field captures. Training notebook, dataset, report and full
+results are on Yaman's Mac (`~/Desktop/project/archive/fruitqc`) and on Google Drive (`My Drive/BATU/archive/fruitqc`).
+**The Mac copy of `pi_app/` is the source of truth.** When you change a file here, tell Yaman exactly which files
+changed (or show `diff`) so they can be copied back.
+
+### On the Pi (`/home/batu`, user `batu`, hostname `BATU`)
+
+| Path | What |
+|---|---|
+| `~/fruitqc/CLAUDE.md` | this file |
+| `~/fruitqc/pi_app/` | the app; also the service's working directory |
+| `pi_app/app.py` | Streamlit dashboard (4 modes, see §6) |
+| `pi_app/fruitqc_engine.py` | `Bundle`, `Engine`: ONNX Runtime inference, decision rule, closed-form CAMs, overlays |
+| `pi_app/sources.py` | `PiCameraSource`, `WebcamSource`, `FolderSource`, `open_source(spec)`, `LiveWorker` thread |
+| `pi_app/guided.py` | `SessionLog`: saves captures, decisions, labelled copies, `session_log.csv` |
+| `pi_app/benchmark.py` | speed, RAM, accuracy (`--testset`, `--field`) |
+| `pi_app/selftest.py` | one-command health check: packages, model speed, camera + colour cast, service, captures |
+| `pi_app/fit_unfamiliar.py` | fits the "unfamiliar image" thresholds → `bundle/unfamiliar.json` (run on ARM; needs the dataset) |
+| `pi_app/run.sh` | starts Streamlit on 0.0.0.0:8501; reads `local.env` |
+| `pi_app/local.env` | per-device settings: `FRUITQC_SOURCE=picamera:noir` |
+| `pi_app/install_pi.sh` | first-time setup (apt only if picamera2/venv missing, then pip) |
+| `pi_app/.venv/` | Python 3.13 venv with system site-packages (picamera2 comes from apt) |
+| `pi_app/bundle/` | `bundle.json`, `device_eval.json`, `unfamiliar.json`, `models/*.onnx`, `models/*_heads.npz` |
+| `pi_app/captures/` | field data: `all/<id>.jpg`, `<fruit>_<quality>/<id>.jpg + .json`, `session_log.csv` |
+| `pi_app/tests/` | pytest suite, if it was copied over (check) |
+| `~/fruitqc/benchmark_results/` | Pi 5 benchmark output from 2026-10-05 |
+| `~/fruitqc/backup_oct5/` | older app.py / sources.py |
+| `/etc/systemd/system/fruitqc.service` | the service (User=batu, WorkingDirectory=pi_app, ExecStart=run.sh) |
+
+### On the Mac (`~/Desktop/project/archive/fruitqc`), for reference
+
+| Path | What |
+|---|---|
+| `data_prep/prepare_data.py` | builds the clean dataset + `manifest.csv` + `data/fruitnet_clean.zip` |
+| `training/train_fruitqc.ipynb` | the whole experiment (built by `build_notebook.py` from `train_fruitqc.py`); runs on Colab |
+| `runs/v1/bundle/` | the bundle that is deployed here |
+| `runs/v1/pi5/benchmark_summary.md`, `runs/v1/mac_arm64/benchmark.md` | Pi speed, ARM accuracy |
+| `report/run_all_models.py`, `report/build_report.py` | tables + 2-page PDF progress report for the tutor |
+| `report/results/` | `all_models.md`, `deployed_per_class.md`, `confusion_deployed.json`, `mistakes.csv/.jpg` |
+| `demo_mac.sh` | runs the dashboard on the Mac with demo photos |
+
+---
+
+## 2. Dataset (FruitNet, cleaned)
+
+- 17,097 phone photos, 15 classes (5 fruits × 3 qualities), mostly 256 px. Split **by group**: train 11,999 /
+  val 2,533 / test 2,565 (test = 1,555 good, 885 bad, 125 mixed; 921 photo groups).
+- **Near-duplicates** (augmented copies, burst shots) were grouped with a perceptual hash so a group never crosses
+  splits. With a random split 75 % of test images have a near-twin in train; the measured inflation was only
+  ~0.5 points, so do **not** claim the paper's numbers are inflated by leakage.
+- Quirks: Pomegranate_Good holds all grayscale and all huge images (shortcut risk → grayscale augmentation used);
+  "mixed" = several fruits in one picture, often on grass or blue backgrounds (background shortcut risk);
+  the dataset's "Lemon" folders are the lime class.
+- Both splits still come from the same photo sessions, so real generalisation can only be shown with **field photos
+  from this Pi camera**. That is the main remaining job.
+
+## 3. Models and training (done on Colab, not here)
+
+- Shared backbone → global average pool → two linear heads (`fruit_logits` 5, `quality_logits` 3). ONNX input
+  `image`: uint8 RGB, shape [1, 224, 224, 3]; normalisation is inside the model. Outputs also `features` (for CAMs).
+- Pre-processing everywhere: centred square crop of the frame → resize to 224×224.
+- Experiments: EfficientNet-Lite0 and MobileNetV3-Large (timm, ImageNet-pretrained) with recipe "ours"
+  (AdamW, backbone lr 5e-4, heads 3e-3, wd 1e-2, 25 epochs, 1 warm-up + cosine, label smoothing 0.1, balanced
+  sampling, batch 64); the paper's CNN from scratch with the paper's recipe (Adam + cyclic LR, 50 epochs), on both the
+  group split and a random split. Best epoch chosen on validation; one softmax **temperature per head** fitted on
+  validation (calibration).
+- Decision rule (`Engine.decide`): joint confidence = p(fruit) × p(quality); below `min_confidence` (0.5 for the
+  deployed model, slider "Uncertain below" in the app) → **UNCERTAIN**; else good→ACCEPT, mixed→INSPECT, bad→REJECT.
+- **Temperatures are floored at 1.0 in the engine** (Nov 13). The notebook's fit hit its lower bound (0.2) for the fruit
+  head because validation fruit accuracy was 100 %, so every answer looked ~100 % sure (a chart scored 99 % "banana /
+  good"). With T ≥ 1 correct validation answers still have joint confidence ≥ 0.83. Fix the search range in the next run.
+- **UNFAMILIAR** (Nov 13): energy score `-logsumexp(fruit_logits)` above the variant's threshold in `unfamiliar.json`
+  (99th percentile of validation → ~1 % of real fruit flagged; 100 % of solid colours / noise / gradients flagged for
+  all but the 50 %-pruned models, whose thresholds are ignored). Beats UNCERTAIN. Checkbox "Flag unfamiliar images".
+  Field photos may score high too (domain gap) — the score is logged per capture so the limit can be re-judged.
+
+## 4. Compression
+
+- **INT8**: ONNX Runtime static quantization, QDQ, S8S8, Percentile 99.99 calibration on 256 training images.
+  INT8 accuracy measured on Colab's x86 CPUs is **wrong** (saturation without VNNI): always measure on ARM (Mac or
+  this Pi). `benchmark.py --testset` writes `bundle/device_eval.json`, which the app shows.
+- **Pruning**: structured channel pruning (Torch-Pruning, L2 magnitude), 30 % and 50 %, one-shot, then a 10-epoch
+  fine-tune. Costs much more accuracy than INT8.
+
+## 5. Explainability
+
+- Because the heads are linear on pooled features, Grad-CAM and Grad-CAM++ have a **closed form**: weights come
+  from the head matrix (`*_heads.npz`) and the `features` output; no backward pass. Verified equal to autograd
+  Grad-CAM. Map is 7×7, upsampled and overlaid with a JET colour map.
+- Real advantage to claim: works with inference-only runtimes, INT8 models and NPUs. Do not claim a big compute
+  saving (backward pass at the last layer is cheap anyway).
+- The paper CNN's heatmaps light up borders and grass; ours stay on the fruit (good thesis figure).
+
+---
+
+## 6. The app
+
+Start: `run.sh` → `streamlit run app.py -- --bundle bundle --source $FRUITQC_SOURCE`.
+App arguments: `--bundle`, `--source`, `--threads` (default cores − 1), `--captures` (default `captures`).
+
+Modes (sidebar "Input"):
+1. **Guided capture** (default): live preview → **Capture** → result (labels, confidences, two heatmaps) →
+   **Continue** (prediction was right, logged `accepted`), **Redo** (logged `retaken`, not labelled),
+   **Mark as wrong** → choose true fruit + quality (logged `corrected`; "other" = not one of the 5 fruits).
+2. **Live camera**: grades every frame continuously, with smoothing.
+3. **Upload images**, 4. **Browser snapshot** (phone camera through the browser).
+
+Sidebar: model variant, Grad-CAM / Grad-CAM++, heatmap opacity, uncertainty threshold, camera source text box,
+"Swap red/blue", **↻ Restart camera** (re-opens the source after changing it), "Photos & log" (download).
+
+Camera source specs: `auto` (Pi Camera if found, else webcam) · `picamera` · `picamera:noir` · `webcam[:N]` ·
+`folder:/path` (cycles through images; useful for testing without the camera).
+
+Internals worth knowing:
+- `LiveWorker` owns the camera in a background thread; the page only reads `latest_frame()` / `snapshot()`.
+  It is a `st.cache_resource`, so **it is shared by all browser tabs/viewers** and keeps running across page reloads.
+  Two people using the dashboard at once share the camera but each has their own capture state.
+- Refreshing images are embedded as data-URI JPEGs (`img_html()`), not `st.image`, because per-frame media files
+  were aborted and the preview stayed blank. Preview fragment refreshes every 0.3 s, live mode 0.4 s.
+- `SessionLog` columns in `captures/session_log.csv`:
+  `time, capture_id, decision, model, pred_fruit, pred_fruit_conf, pred_quality, pred_quality_conf, joint_conf,
+  action, uncertain, unfamiliar, unfamiliar_score, true_fruit, true_quality, fruit_correct, quality_correct, model_ms,
+  image, full_image, session, light, background, camera, mode`. An older CSV is upgraded in place on the first new
+  row (backup `session_log.csv.bak-<time>`). `all/<id>_full.jpg` is the whole camera frame. The sidebar's
+  "Capture conditions" fill session/light/background — **split field photos by `session` when fine-tuning**.
+  "Collect field images" in Live mode writes to the same log. `log.orphans()` lists captures without a decision.
+- Tabs: the worker is shared; each tab sends `heartbeat(session_id, analyze)` and the model runs on every frame while
+  any live tab is open. Stop in one tab does not stop the camera for another.
+  Accepted and corrected captures are also copied to `captures/<true_fruit>_<true_quality>/`, which is exactly the
+  layout `benchmark.py --field captures` reads. Retaken and "other" captures stay only in `all/`.
+
+## 7. Operating the Pi
+
+- Dashboard: http://<pi-ip>:8501 on the LAN, http://100.86.148.39:8501 over Tailscale (Mac is 100.71.100.58).
+- Restart after code changes: `sudo systemctl restart fruitqc`. **sudo needs Yaman's password: ask him to type it.
+  Never try to obtain, guess, store or bypass it.**
+- Status / logs: `systemctl status fruitqc --no-pager`, `journalctl -u fruitqc -n 100 --no-pager`.
+  A healthy start prints `camera: sensor mode (1640, 1232), 10-bit, output (640, 480), tuning noir`.
+- **Only one process can use the camera.** "Device or resource busy" means the service holds it. For camera
+  experiments ask Yaman to `sudo systemctl stop fruitqc` (and start it again afterwards), or test with
+  `--source folder:...`.
+- Port 8501 taken (e.g. a manual `./run.sh` still running) makes the service fail: `pkill -f "streamlit run"`, then restart.
+- Tests: `cd ~/fruitqc/pi_app && FRUITQC_TEST_BUNDLE=bundle .venv/bin/python -m pytest tests -q` (20+ tests on the Mac).
+- Benchmarks: `.venv/bin/python benchmark.py` (speed of all variants), `--field captures` (accuracy on labelled
+  field photos), `--testset <fruitnet_clean folder>` (accuracy on the test set; the dataset is not on the Pi).
+- The Pi's clock was wrong once after boot; check `date` before trusting timestamps.
+
+### Camera facts (learned the hard way)
+
+- Sensor reports as `imx219` (Camera Module v2 size, fixed focus) but behaves like **NoIR** (no IR filter): with
+  the standard tuning everything is magenta, white paper looks pink. Fixed with `picamera:noir`
+  (loads `/usr/share/libcamera/ipa/rpi/pisp/imx219_noir.json`), set in `local.env`. Colours are better but still
+  a little washed out; under lamps with strong infrared (incandescent, sunlight) expect a remaining tint.
+- The 640×480 sensor mode is a **centre crop** (looked zoomed). `pick_sensor_mode()` picks the smallest mode that
+  keeps the full sensor area (1640×1232) and the ISP scales it down to 640×480.
+- Fixed focus: put the fruit about 25–30 cm from the lens; the model sees only the centre square.
+- `capture_array()` with format "RGB888" returns B,G,R order; `PiCameraSource.read()` reverses it.
+
+---
+
+## 8. Results so far
+
+Leak-free test set (2,565 images), measured on ARM. "Both right" = fruit and quality both correct, with 95 % range
+from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
+
+| variant | size | both right [95 %] | fruit F1 | quality F1 | bad caught | Pi 5 ms |
+|---|---|---|---|---|---|---|
+| **EfficientNet-Lite0 int8 (deployed)** | **3.8 MB** | **99.4 % [98.3, 99.9]** | 0.999 | 0.994 | 99.9 % | **6.9** (24.3 with heatmaps) |
+| EfficientNet-Lite0 fp32 | 13.5 MB | 99.5 % [98.4, 99.9] | 1.000 | 0.995 | 99.9 % | 19.7 |
+| MobileNetV3-Large int8 | 3.5 MB | 98.9 % [97.9, 99.5] | 0.998 | 0.989 | 98.9 % | 8.9 |
+| MobileNetV3-Large fp32 | 11.9 MB | 99.5 % | 1.000 | 0.995 | 99.9 % | 14.1 |
+| FruitQ-GradeX CNN int8 | 0.6 MB | 95.5 % | 0.977 | 0.934 | 98.4 % | 7.6 |
+| FruitQ-GradeX CNN fp32 | 2.1 MB | 95.2 % | 0.976 | 0.933 | 98.5 % | 19.3 |
+| EffNet-Lite0 pruned 30 % int8 | 2.0 MB | 96.1 % | 0.980 | 0.948 | 98.4 % | 4.5 |
+| EffNet-Lite0 pruned 50 % int8 | 1.2 MB | 88.8 % | 0.925 | 0.888 | 96.6 % | 3.6 |
+
+- INT8: −0.03 to −0.6 points on ARM, ~3× faster, ~3.5× smaller. Pruning: about −3.4 (30 %) and −10 (50 %) points.
+- Our re-implementation of the paper CNN gets 98.1 % fruit accuracy (paper: 97.7 %) → faithful baseline.
+- Deployed model's 16 test errors: 10 pomegranate (one scene + its augmented copies), 4 orange, 1 lime→orange
+  (the only fruit error), 1 mixed banana.
+- Live loop on the Pi: 11 ms per frame for model + both heatmaps; 30 FPS with the camera (camera-limited).
+  CPU stayed under 57 °C, no throttling.
+
+## 9. Timeline
+
+- Oct 2: dataset audit, plan. Oct 4–5: training run v1 on Colab, ARM re-evaluation, first Pi deployment + benchmark.
+- Oct 18: 2-page progress report PDF for the tutor (`report/FruitQC_progress_report.pdf` on the Mac).
+- Oct 19: guided-capture screen deployed; data-URI preview fix; zoom fix; NoIR colour fix (`local.env`);
+  first real-camera captures. Pi then went offline (last seen around Oct 20).
+- Nov 13 (Mac only, **not yet on the Pi**): temperature floor + UNFAMILIAR check (`unfamiliar.json` fitted on the Mac's
+  ARM CPU), richer capture log (full frame, conditions), live-mode saver merged into the log, camera restart race fixed,
+  per-tab heartbeats, `selftest.py`, git repository started. 28 tests pass. Deploy = `git pull` on the Pi (once the
+  remote exists) + `sudo systemctl restart fruitqc`, then `selftest.py --no-camera`.
+- Nov: Claude Code being installed on the Pi to continue from here.
+
+---
+
+## 10. Open problems and next steps (in this order)
+
+### 10.1 Real-camera accuracy is poor (most important)
+Even after the colour fix, a pale pomegranate was called **"apple / good" at 100 %**. By Oct 19 the log had
+18 captures, 9 corrected by hand. Likely a domain gap: training photos are phone pictures (other colours,
+light, backgrounds, distance). First job when you start:
+
+```bash
+cd ~/fruitqc/pi_app && .venv/bin/python - <<'PY'
+import csv, collections
+rows = list(csv.DictReader(open("captures/session_log.csv")))
+print(len(rows), "captures", collections.Counter(r["decision"] for r in rows))
+lab = [r for r in rows if r["true_fruit"]]
+print("labelled", len(lab), "fruit right", sum(r["fruit_correct"] == "1" for r in lab),
+      "quality right", sum(r["quality_correct"] == "1" for r in lab))
+print(collections.Counter((r["true_fruit"] + "/" + r["true_quality"], r["pred_fruit"] + "/" + r["pred_quality"])
+                          for r in lab if r["fruit_correct"] != "1" or r["quality_correct"] != "1"))
+PY
+```
+
+Then look at the wrong images (`captures/all/<capture_id>.jpg`) and the heatmaps: is it colour, background,
+distance/size, or the fruit itself (e.g. a pale pomegranate variety that looks unlike the dataset's red ones)?
+
+### 10.2 Collect field photos
+About 30 per fruit × quality (≈450) with the Guided capture screen. Protocol:
+- one fruit centred at 25–30 cm (for "mixed": a few fruits of different quality together, as in the dataset);
+- vary background (table, white paper, cloth), light (daylight, lamp) and the fruit's side;
+- label only what Yaman is sure of; use Redo for blurred or badly framed shots;
+- note the session (date/place) so photos of the same session stay together when splitting later.
+
+### 10.3 Measure field accuracy
+`benchmark.py --field captures` → the key new thesis number next to the 99.4 %. Report it per class, with the
+confusion matrix and a few heatmaps of failures.
+
+### 10.4 Fine-tune on field photos (on Colab)
+- **Keep a held-out field test set** (e.g. one third of the photos, split by session, never used for training);
+  otherwise the before/after comparison means nothing.
+- Fine-tune the deployed EfficientNet-Lite0 on FruitNet train + field train photos (the notebook has a
+  "finetune" recipe: AdamW, 10 epochs, lower learning rates), re-quantize to INT8, re-measure on ARM, redeploy the
+  bundle here. Prepare files and step-by-step instructions for Yaman; training does not run on the Pi.
+- Thesis result: test-set accuracy, field accuracy before, field accuracy after.
+
+### 10.5 Optional
+- "No fruit" check: done as UNFAMILIAR (energy score). Still worth a 6th "background" class in the next training run.
+- Re-fit `unfamiliar.json` on the Pi itself once the dataset's validation images are copied there, or at least check
+  the field captures' `unfamiliar_score` distribution against the thresholds (real fruit should mostly stay below).
+- Add Pi speed and field accuracy to the report; a short next-steps paragraph.
+
+---
+
+## 11. Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Whole picture pink/magenta | not using NoIR tuning: check journal for `tuning noir`; `local.env` must exist |
+| Picture looks zoomed in | old sources.py without `pick_sensor_mode`; journal must show sensor mode (1640, 1232) |
+| Oranges look blue | R/B swapped: tick "Swap red/blue" or check `read()` reversal |
+| Preview blank / frozen | press ↻ Restart camera; check journal for camera errors; only one camera user allowed |
+| Service `failed` | port 8501 in use or Python error: `journalctl -u fruitqc -n 50 --no-pager` |
+| "Device or resource busy" | the service holds the camera; stop it first (needs sudo → Yaman) |
+| Dashboard unreachable from the Mac | Pi off/offline, or Tailscale off on either side: `tailscale status` |
+| Strange timestamps | Pi clock not synced yet: `date`, `timedatectl` |
+
+## 12. Working rules
+
+- Small, tested changes. Run the tests after editing Python files; restart the service only after they pass.
+- **Never delete or rewrite** `captures/` or `session_log.csv`: it is the field dataset. Back up before any
+  migration.
+- Do not log fake or guessed labels. If unsure what fruit/quality a capture is, use Redo or ask Yaman.
+- Do not change system, network or security settings, and do not install system (apt) packages without asking.
+  pip installs into `pi_app/.venv` are fine after telling Yaman what and why.
+- Keep the old file before replacing it (`cp x.py x.py.bak` or `~/fruitqc/backup_*/`).
+- When reporting numbers, say where they were measured (Mac ARM, Pi, Colab x86) and on which data
+  (FruitNet test set vs field photos).
+- At the end of a work session, update §9 (timeline) and §10 (open problems) of this file.

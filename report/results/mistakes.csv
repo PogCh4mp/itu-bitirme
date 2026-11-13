@@ -1,0 +1,17 @@
+image,true_fruit,true_quality,predicted_fruit,predicted_quality,confidence
+images/orange_good/IMG_2567.jpg,orange,good,orange,bad,0.53
+images/orange_good/IMG_2573.jpg,orange,good,orange,bad,0.84
+images/orange_good/IMG_2616.jpg,orange,good,orange,bad,0.82
+images/pomegranate_good/IMG20200728181713.jpg,pomegranate,good,pomegranate,bad,0.85
+images/pomegranate_good/IMG20200728181713_27272.jpg,pomegranate,good,pomegranate,bad,0.84
+images/pomegranate_good/IMG20200728181713_27273.jpg,pomegranate,good,pomegranate,bad,0.51
+images/pomegranate_good/IMG20200728181713_27274.jpg,pomegranate,good,pomegranate,bad,0.54
+images/pomegranate_good/IMG20200728181713_27275.jpg,pomegranate,good,pomegranate,bad,0.73
+images/pomegranate_good/IMG20200728181714.jpg,pomegranate,good,pomegranate,bad,0.86
+images/pomegranate_good/IMG20200728181714_27276.jpg,pomegranate,good,pomegranate,bad,0.85
+images/pomegranate_good/IMG20200728181714_27277.jpg,pomegranate,good,pomegranate,bad,0.75
+images/pomegranate_good/IMG20200728181714_27278.jpg,pomegranate,good,pomegranate,bad,0.83
+images/pomegranate_good/IMG20200728181714_27279.jpg,pomegranate,good,pomegranate,bad,0.83
+images/lime_bad/IMG_20190923_183715.jpg,lime,bad,orange,bad,0.45
+images/orange_bad/IMG_2560.jpg,orange,bad,orange,good,0.87
+images/banana_mixed/IMG20200730132804.jpg,banana,mixed,banana,good,0.72

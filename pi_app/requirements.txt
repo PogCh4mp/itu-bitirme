@@ -1,0 +1,5 @@
+# Raspberry Pi: picamera2 comes from apt (python3-picamera2); the venv is created with --system-site-packages.
+streamlit>=1.50
+onnxruntime>=1.17
+pillow>=9.0
+numpy>=1.23

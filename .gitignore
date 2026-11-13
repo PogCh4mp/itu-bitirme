@@ -1,0 +1,28 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.claude/
+
+# the dataset (download/prepare it with data_prep/prepare_data.py) and training checkpoints
+data/
+runs/*/checkpoints/
+runs/*/logits/
+
+# zipped copies of things that exist unzipped in the repo
+*.zip
+
+# photos taken with the camera and demo output (the field dataset is backed up separately, not versioned)
+pi_app/captures/
+demo_captures/
+pi_app/benchmark_results/
+
+# per-device settings and secrets
+pi_app/local.env
+*.bak
+*.bak-*
+
+# superseded first export of run v1 (kept on disk and on Drive, not versioned)
+runs/v1/first_export/

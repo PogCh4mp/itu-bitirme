@@ -1,0 +1,46 @@
+FRUIT
+              precision    recall  f1-score   support
+
+       apple      0.997     1.000     0.999       344
+      banana      1.000     1.000     1.000       382
+        lime      1.000     1.000     1.000       300
+      orange      1.000     1.000     1.000       407
+ pomegranate      1.000     0.999     1.000      1132
+
+    accuracy                          1.000      2565
+   macro avg      0.999     1.000     1.000      2565
+weighted avg      1.000     1.000     1.000      2565
+
+QUALITY
+              precision    recall  f1-score   support
+
+        good      0.999     0.993     0.996      1555
+       mixed      1.000     0.992     0.996       125
+         bad      0.988     0.999     0.993       885
+
+    accuracy                          0.995      2565
+   macro avg      0.995     0.995     0.995      2565
+weighted avg      0.995     0.995     0.995      2565
+
+FRUIT × QUALITY
+                   precision    recall  f1-score   support
+
+       apple_good      1.000     1.000     1.000       181
+      apple_mixed      1.000     1.000     1.000        13
+        apple_bad      0.993     1.000     0.997       150
+      banana_good      0.995     1.000     0.997       191
+     banana_mixed      1.000     0.972     0.986        36
+       banana_bad      1.000     1.000     1.000       155
+        lime_good      1.000     1.000     1.000        76
+       lime_mixed      1.000     1.000     1.000        44
+         lime_bad      1.000     1.000     1.000       180
+      orange_good      0.994     0.983     0.989       177
+     orange_mixed      1.000     1.000     1.000        21
+       orange_bad      0.986     0.995     0.990       209
+ pomegranate_good      1.000     0.991     0.996       930
+pomegranate_mixed      1.000     1.000     1.000        11
+  pomegranate_bad      0.965     1.000     0.982       191
+
+         accuracy                          0.995      2565
+        macro avg      0.996     0.996     0.996      2565
+     weighted avg      0.995     0.995     0.995      2565

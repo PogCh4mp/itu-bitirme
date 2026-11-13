@@ -1,0 +1,1017 @@
+{
+  "name": "fruitqc",
+  "created": "2026-10-05 09:21:52",
+  "run": "v1",
+  "labels": {
+    "fruits": [
+      "apple",
+      "banana",
+      "lime",
+      "orange",
+      "pomegranate"
+    ],
+    "qualities": [
+      "good",
+      "mixed",
+      "bad"
+    ]
+  },
+  "input": {
+    "name": "image",
+    "shape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "dtype": "uint8",
+    "color": "RGB",
+    "preprocess": "crop the camera frame to a centred square, resize to 224x224; normalisation is inside the model"
+  },
+  "outputs": [
+    "fruit_logits",
+    "quality_logits",
+    "features"
+  ],
+  "cam": {
+    "methods": [
+      "gradcam",
+      "gradcampp"
+    ],
+    "eps": 1e-07,
+    "how": "maps = cam_maps(features[0], W) with W from the variant's heads npz (closed form, no backward pass)"
+  },
+  "deploy_family": "effnet_lite0",
+  "recommended": "effnet_lite0_fp32",
+  "variants": [
+    {
+      "name": "effnet_lite0_fp32",
+      "experiment": "effnet_lite0",
+      "title": "EfficientNet-Lite0",
+      "precision": "fp32",
+      "onnx": "models/effnet_lite0_fp32.onnx",
+      "heads": "models/effnet_lite0_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 13.480421,
+      "params": 3381256,
+      "macs": 390075336,
+      "latency_ms_here": 4.073390999906223,
+      "latency_p95_ms_here": 5.743970150001587,
+      "temperature": {
+        "fruit": 0.2,
+        "quality": 0.38985565985830434
+      },
+      "min_confidence": 0.5,
+      "test": {
+        "fruit_acc": 1.0,
+        "fruit_macro_f1": 1.0,
+        "fruit_bal_acc": 1.0,
+        "quality_acc": 0.9945419103313841,
+        "quality_macro_f1": 0.9947228455459071,
+        "quality_bal_acc": 0.9943843382321774,
+        "exact_match": 0.9945419103313841,
+        "combo_macro_f1": 0.995782028620617,
+        "bad_recall": 0.9988700564971752,
+        "good_bad_swap": 0.005327868852459016
+      },
+      "binary_quality_acc_shared": 0.9971777986829727,
+      "drop_points_vs_deploy_fp32": 0.0
+    },
+    {
+      "name": "effnet_lite0_int8",
+      "experiment": "effnet_lite0",
+      "title": "EfficientNet-Lite0",
+      "precision": "int8",
+      "onnx": "models/effnet_lite0_int8.onnx",
+      "heads": "models/effnet_lite0_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 3.813865,
+      "params": 3381256,
+      "macs": 390075336,
+      "latency_ms_here": 8.324835500047811,
+      "latency_p95_ms_here": 8.705880599870852,
+      "temperature": {
+        "fruit": 0.2,
+        "quality": 0.38985565985830434
+      },
+      "min_confidence": 0.5,
+      "test": {
+        "fruit_acc": 0.9816764132553606,
+        "fruit_macro_f1": 0.9728389102882964,
+        "fruit_bal_acc": 0.970221902648807,
+        "quality_acc": 0.9875243664717349,
+        "quality_macro_f1": 0.9882303286510764,
+        "quality_bal_acc": 0.9856392295069062,
+        "exact_match": 0.969980506822612,
+        "combo_macro_f1": 0.9716181560302602,
+        "bad_recall": 0.9819209039548022,
+        "good_bad_swap": 0.012295081967213115
+      },
+      "binary_quality_acc_shared": 0.9840075258701787,
+      "drop_points_vs_deploy_fp32": 2.716108971170361
+    },
+    {
+      "name": "mobilenetv3_fp32",
+      "experiment": "mobilenetv3",
+      "title": "MobileNetV3-Large",
+      "precision": "fp32",
+      "onnx": "models/mobilenetv3_fp32.onnx",
+      "heads": "models/mobilenetv3_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 11.909316,
+      "params": 4209720,
+      "macs": 216409120,
+      "latency_ms_here": 3.1485384999996313,
+      "latency_p95_ms_here": 4.307718900008695,
+      "temperature": {
+        "fruit": 0.3694255430443145,
+        "quality": 0.39407531217248726
+      },
+      "min_confidence": 0.5,
+      "test": {
+        "fruit_acc": 0.9996101364522417,
+        "fruit_macro_f1": 0.9996213459790777,
+        "fruit_bal_acc": 0.9998233215547703,
+        "quality_acc": 0.9949317738791423,
+        "quality_macro_f1": 0.9950167222144929,
+        "quality_bal_acc": 0.9945987005044175,
+        "exact_match": 0.9949317738791423,
+        "combo_macro_f1": 0.9957853539224785,
+        "bad_recall": 0.9988700564971752,
+        "good_bad_swap": 0.004918032786885246
+      },
+      "binary_quality_acc_shared": 0.9962370649106302,
+      "drop_points_vs_deploy_fp32": 0.03786540209222977
+    },
+    {
+      "name": "mobilenetv3_int8",
+      "experiment": "mobilenetv3",
+      "title": "MobileNetV3-Large",
+      "precision": "int8",
+      "onnx": "models/mobilenetv3_int8.onnx",
+      "heads": "models/mobilenetv3_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 3.463752,
+      "params": 4209720,
+      "macs": 216409120,
+      "latency_ms_here": 15.669032499999958,
+      "latency_p95_ms_here": 18.490555350058454,
+      "temperature": {
+        "fruit": 0.3694255430443145,
+        "quality": 0.39407531217248726
+      },
+      "min_confidence": 0.5,
+      "test": {
+        "fruit_acc": 0.9992202729044835,
+        "fruit_macro_f1": 0.9989964146140518,
+        "fruit_bal_acc": 0.9987519379844961,
+        "quality_acc": 0.9902534113060428,
+        "quality_macro_f1": 0.989198308699807,
+        "quality_bal_acc": 0.9907280687412574,
+        "exact_match": 0.9894736842105263,
+        "combo_macro_f1": 0.9887572768087501,
+        "bad_recall": 0.9898305084745763,
+        "good_bad_swap": 0.009016393442622951
+      },
+      "binary_quality_acc_shared": 0.9887111947318908,
+      "drop_points_vs_deploy_fp32": 0.5524536846100103
+    },
+    {
+      "name": "paper_cnn_fp32",
+      "experiment": "paper_cnn",
+      "title": "FruitQ-GradeX CNN",
+      "precision": "fp32",
+      "onnx": "models/paper_cnn_fp32.onnx",
+      "heads": null,
+      "closed_form_cam": false,
+      "size_mb": 2.100384,
+      "params": 525064,
+      "macs": 752173576,
+      "latency_ms_here": 4.153188499913085,
+      "latency_p95_ms_here": 4.691315699915322,
+      "temperature": {
+        "fruit": 0.8194177816850717,
+        "quality": 0.7279074309983943
+      },
+      "min_confidence": 0.905,
+      "test": {
+        "fruit_acc": 0.9812865497076023,
+        "fruit_macro_f1": 0.9755140207100533,
+        "fruit_bal_acc": 0.9784432084614515,
+        "quality_acc": 0.9688109161793372,
+        "quality_macro_f1": 0.9332087001322126,
+        "quality_bal_acc": 0.9488613487867944,
+        "exact_match": 0.9516569200779728,
+        "combo_macro_f1": 0.9031366485482522,
+        "bad_recall": 0.9853107344632769,
+        "good_bad_swap": 0.01680327868852459
+      },
+      "binary_quality_acc_shared": 0.9708372530573848,
+      "drop_points_vs_deploy_fp32": 6.151414541369449
+    },
+    {
+      "name": "paper_cnn_int8",
+      "experiment": "paper_cnn",
+      "title": "FruitQ-GradeX CNN",
+      "precision": "int8",
+      "onnx": "models/paper_cnn_int8.onnx",
+      "heads": null,
+      "closed_form_cam": false,
+      "size_mb": 0.556489,
+      "params": 525064,
+      "macs": 752173576,
+      "latency_ms_here": 6.02413399985835,
+      "latency_p95_ms_here": 7.461579999949205,
+      "temperature": {
+        "fruit": 0.8194177816850717,
+        "quality": 0.7279074309983943
+      },
+      "min_confidence": 0.905,
+      "test": {
+        "fruit_acc": 0.7793372319688109,
+        "fruit_macro_f1": 0.682073087362282,
+        "fruit_bal_acc": 0.6750326433793225,
+        "quality_acc": 0.7134502923976608,
+        "quality_macro_f1": 0.6205306035936209,
+        "quality_bal_acc": 0.6495046051555943,
+        "exact_match": 0.6093567251461989,
+        "combo_macro_f1": 0.4694384205999544,
+        "bad_recall": 0.2542372881355932,
+        "good_bad_swap": 0.2610655737704918
+      },
+      "binary_quality_acc_shared": 0.5945437441204139,
+      "drop_points_vs_deploy_fp32": 38.51851851851852
+    },
+    {
+      "name": "effnet_lite0_p30_fp32",
+      "experiment": "effnet_lite0_p30",
+      "title": "EfficientNet-Lite0 pruned 30%",
+      "precision": "fp32",
+      "onnx": "models/effnet_lite0_p30_fp32.onnx",
+      "heads": "models/effnet_lite0_p30_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 6.518437,
+      "params": 1634280,
+      "macs": 183894376,
+      "latency_ms_here": 4.080482999938795,
+      "latency_p95_ms_here": 4.204359599987129,
+      "temperature": {
+        "fruit": 0.556149481778125,
+        "quality": 0.5443030496249611
+      },
+      "min_confidence": 0.875,
+      "test": {
+        "fruit_acc": 0.9832358674463938,
+        "fruit_macro_f1": 0.9806854140180441,
+        "fruit_bal_acc": 0.9827136240160911,
+        "quality_acc": 0.9750487329434698,
+        "quality_macro_f1": 0.9438657627948194,
+        "quality_bal_acc": 0.977301045773006,
+        "exact_match": 0.9610136452241715,
+        "combo_macro_f1": 0.9202642840822751,
+        "bad_recall": 0.9887005649717514,
+        "good_bad_swap": 0.011065573770491803
+      },
+      "binary_quality_acc_shared": 0.9868297271872061,
+      "drop_points_vs_deploy_fp32": 5.085708275108769
+    },
+    {
+      "name": "effnet_lite0_p30_int8",
+      "experiment": "effnet_lite0_p30",
+      "title": "EfficientNet-Lite0 pruned 30%",
+      "precision": "int8",
+      "onnx": "models/effnet_lite0_p30_int8.onnx",
+      "heads": "models/effnet_lite0_p30_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 1.969501,
+      "params": 1634280,
+      "macs": 183894376,
+      "latency_ms_here": 6.2082739999596015,
+      "latency_p95_ms_here": 6.647913950041583,
+      "temperature": {
+        "fruit": 0.556149481778125,
+        "quality": 0.5443030496249611
+      },
+      "min_confidence": 0.875,
+      "test": {
+        "fruit_acc": 0.9212475633528265,
+        "fruit_macro_f1": 0.8919688549221544,
+        "fruit_bal_acc": 0.892682455373419,
+        "quality_acc": 0.8908382066276803,
+        "quality_macro_f1": 0.8531069217056769,
+        "quality_bal_acc": 0.8959270926057127,
+        "exact_match": 0.8475633528265107,
+        "combo_macro_f1": 0.7540417784697495,
+        "bad_recall": 0.7615819209039548,
+        "good_bad_swap": 0.08811475409836066
+      },
+      "binary_quality_acc_shared": 0.8626528692380057,
+      "drop_points_vs_deploy_fp32": 14.697855750487332
+    },
+    {
+      "name": "effnet_lite0_p50_fp32",
+      "experiment": "effnet_lite0_p50",
+      "title": "EfficientNet-Lite0 pruned 50%",
+      "precision": "fp32",
+      "onnx": "models/effnet_lite0_p50_fp32.onnx",
+      "heads": "models/effnet_lite0_p50_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 3.602569,
+      "params": 901288,
+      "macs": 105736936,
+      "latency_ms_here": 3.2550309999805904,
+      "latency_p95_ms_here": 3.4095042498393013,
+      "temperature": {
+        "fruit": 0.7124024161100652,
+        "quality": 0.5682537444814875
+      },
+      "min_confidence": 0.985,
+      "test": {
+        "fruit_acc": 0.9419103313840156,
+        "fruit_macro_f1": 0.9318455835891223,
+        "fruit_bal_acc": 0.9355694867367742,
+        "quality_acc": 0.9446393762183236,
+        "quality_macro_f1": 0.8912196450049964,
+        "quality_bal_acc": 0.9633756850206794,
+        "exact_match": 0.8947368421052632,
+        "combo_macro_f1": 0.819256299293672,
+        "bad_recall": 0.9740112994350283,
+        "good_bad_swap": 0.025819672131147543
+      },
+      "binary_quality_acc_shared": 0.9680150517403575,
+      "drop_points_vs_deploy_fp32": 10.350320054091068
+    },
+    {
+      "name": "effnet_lite0_p50_int8",
+      "experiment": "effnet_lite0_p50",
+      "title": "EfficientNet-Lite0 pruned 50%",
+      "precision": "int8",
+      "onnx": "models/effnet_lite0_p50_int8.onnx",
+      "heads": "models/effnet_lite0_p50_heads.npz",
+      "closed_form_cam": true,
+      "size_mb": 1.175904,
+      "params": 901288,
+      "macs": 105736936,
+      "latency_ms_here": 5.250064499932705,
+      "latency_p95_ms_here": 5.50395650000155,
+      "temperature": {
+        "fruit": 0.7124024161100652,
+        "quality": 0.5682537444814875
+      },
+      "min_confidence": 0.985,
+      "test": {
+        "fruit_acc": 0.7832358674463937,
+        "fruit_macro_f1": 0.7325172227737117,
+        "fruit_bal_acc": 0.7157380107044575,
+        "quality_acc": 0.7789473684210526,
+        "quality_macro_f1": 0.7138083829871734,
+        "quality_bal_acc": 0.7849982257585942,
+        "exact_match": 0.6846003898635478,
+        "combo_macro_f1": 0.5724098624827613,
+        "bad_recall": 0.4858757062146893,
+        "good_bad_swap": 0.1819672131147541
+      },
+      "binary_quality_acc_shared": 0.7168391345249294,
+      "drop_points_vs_deploy_fp32": 30.99415204678363
+    }
+  ],
+  "experiments": {
+    "effnet_lite0": {
+      "id": "effnet_lite0",
+      "split": "group",
+      "title": "EfficientNet-Lite0",
+      "arch": "efficientnet_lite0.ra_in1k",
+      "recipe": "ours",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "best_epoch": 17,
+      "epochs_run": 25,
+      "train_minutes": 49.98255394299825,
+      "temperature": {
+        "fruit": 0.2,
+        "quality": 0.38985565985830434
+      },
+      "min_confidence": 0.5,
+      "val": {
+        "fruit_acc": 1.0,
+        "fruit_macro_f1": 1.0,
+        "fruit_bal_acc": 1.0,
+        "quality_acc": 0.9988156336360048,
+        "quality_macro_f1": 0.9966944190278403,
+        "quality_bal_acc": 0.996786015391247,
+        "exact_match": 0.9988156336360048,
+        "combo_macro_f1": 0.9962104554870607,
+        "bad_recall": 0.9988095238095238,
+        "good_bad_swap": 0.0004158004158004158
+      },
+      "test": {
+        "fruit_acc": 1.0,
+        "fruit_macro_f1": 1.0,
+        "fruit_bal_acc": 1.0,
+        "quality_acc": 0.9945419103313841,
+        "quality_macro_f1": 0.9947228455459071,
+        "quality_bal_acc": 0.9943843382321774,
+        "exact_match": 0.9945419103313841,
+        "combo_macro_f1": 0.995782028620617,
+        "bad_recall": 0.9988700564971752,
+        "good_bad_swap": 0.005327868852459016
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          1.0,
+          1.0
+        ],
+        "fruit_macro_f1": [
+          1.0,
+          1.0
+        ],
+        "fruit_bal_acc": [
+          1.0,
+          1.0
+        ],
+        "quality_acc": [
+          0.9838272797982417,
+          0.9993171651981428
+        ],
+        "quality_macro_f1": [
+          0.9861521404147185,
+          0.9994398488689861
+        ],
+        "quality_bal_acc": [
+          0.9862697136317538,
+          0.9995711417165541
+        ],
+        "exact_match": [
+          0.9838272797982417,
+          0.9993171651981428
+        ],
+        "combo_macro_f1": [
+          0.9895114212337899,
+          0.9994017456479344
+        ],
+        "bad_recall": [
+          0.9960620795744903,
+          1.0
+        ],
+        "good_bad_swap": [
+          0.0003961965134706815,
+          0.016709381913479832
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.0813669057733599,
+        "quality_raw": 0.06132406732957031,
+        "fruit": 0.00017730882990429973,
+        "quality": 0.00511163861198504
+      },
+      "binary_quality_acc_shared": 0.9971777986829727,
+      "macs": 390075336,
+      "params": 3381256
+    },
+    "mobilenetv3": {
+      "id": "mobilenetv3",
+      "split": "group",
+      "title": "MobileNetV3-Large",
+      "arch": "mobilenetv3_large_100.ra_in1k",
+      "recipe": "ours",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "best_epoch": 15,
+      "epochs_run": 23,
+      "train_minutes": 45.55041594107946,
+      "temperature": {
+        "fruit": 0.3694255430443145,
+        "quality": 0.39407531217248726
+      },
+      "min_confidence": 0.5,
+      "val": {
+        "fruit_acc": 0.9992104224240032,
+        "fruit_macro_f1": 0.9988839571593935,
+        "fruit_bal_acc": 0.9988250517598344,
+        "quality_acc": 0.9992104224240032,
+        "quality_macro_f1": 0.9993901820579136,
+        "quality_bal_acc": 0.9993901820579136,
+        "exact_match": 0.9984208448480063,
+        "combo_macro_f1": 0.9981829704329073,
+        "bad_recall": 0.9988095238095238,
+        "good_bad_swap": 0.0008316008316008316
+      },
+      "test": {
+        "fruit_acc": 0.9996101364522417,
+        "fruit_macro_f1": 0.9996213459790777,
+        "fruit_bal_acc": 0.9998233215547703,
+        "quality_acc": 0.9949317738791423,
+        "quality_macro_f1": 0.9950167222144929,
+        "quality_bal_acc": 0.9945987005044175,
+        "exact_match": 0.9949317738791423,
+        "combo_macro_f1": 0.9957853539224785,
+        "bad_recall": 0.9988700564971752,
+        "good_bad_swap": 0.004918032786885246
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          0.998494471758768,
+          1.0
+        ],
+        "fruit_macro_f1": [
+          0.9985774857657249,
+          1.0
+        ],
+        "fruit_bal_acc": [
+          0.9993463247367913,
+          1.0
+        ],
+        "quality_acc": [
+          0.9862851320522162,
+          0.9992110686791538
+        ],
+        "quality_macro_f1": [
+          0.9877586313735535,
+          0.9991757633723469
+        ],
+        "quality_bal_acc": [
+          0.9872249566126285,
+          0.9993459991225594
+        ],
+        "exact_match": [
+          0.9862851320522162,
+          0.9992110686791538
+        ],
+        "combo_macro_f1": [
+          0.9900683748781836,
+          0.9990952527295137
+        ],
+        "bad_recall": [
+          0.9960620795744903,
+          1.0
+        ],
+        "good_bad_swap": [
+          0.00042024839377035526,
+          0.013952440665612598
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.07844926474387186,
+        "quality_raw": 0.062368316724751224,
+        "fruit": 0.0004997610348707054,
+        "quality": 0.004616901563157346
+      },
+      "binary_quality_acc_shared": 0.9962370649106302,
+      "macs": 216409120,
+      "params": 4209720
+    },
+    "paper_cnn": {
+      "id": "paper_cnn",
+      "split": "group",
+      "title": "FruitQ-GradeX CNN",
+      "arch": "paper_cnn",
+      "recipe": "paper",
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "best_epoch": 43,
+      "epochs_run": 50,
+      "train_minutes": 51.40352958838145,
+      "temperature": {
+        "fruit": 0.8194177816850717,
+        "quality": 0.7279074309983943
+      },
+      "min_confidence": 0.905,
+      "val": {
+        "fruit_acc": 0.9790761942360837,
+        "fruit_macro_f1": 0.9748523603986003,
+        "fruit_bal_acc": 0.9771960731366571,
+        "quality_acc": 0.9735491512041058,
+        "quality_macro_f1": 0.932598057321596,
+        "quality_bal_acc": 0.9471043948729653,
+        "exact_match": 0.9542045005921832,
+        "combo_macro_f1": 0.9019152838910652,
+        "bad_recall": 0.9821428571428571,
+        "good_bad_swap": 0.009563409563409564
+      },
+      "test": {
+        "fruit_acc": 0.9812865497076023,
+        "fruit_macro_f1": 0.9755140207100533,
+        "fruit_bal_acc": 0.9784432084614515,
+        "quality_acc": 0.9688109161793372,
+        "quality_macro_f1": 0.9332087001322126,
+        "quality_bal_acc": 0.9488613487867944,
+        "exact_match": 0.9516569200779728,
+        "combo_macro_f1": 0.9031366485482522,
+        "bad_recall": 0.9853107344632769,
+        "good_bad_swap": 0.01680327868852459
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          0.9713849675696299,
+          0.9891446371242317
+        ],
+        "fruit_macro_f1": [
+          0.9624955839485815,
+          0.9854293465301065
+        ],
+        "fruit_bal_acc": [
+          0.967889893962828,
+          0.9869823849969285
+        ],
+        "quality_acc": [
+          0.9577180343534876,
+          0.978315421686747
+        ],
+        "quality_macro_f1": [
+          0.9086176842762734,
+          0.9549464901665583
+        ],
+        "quality_bal_acc": [
+          0.9224227646132817,
+          0.9715927946199522
+        ],
+        "exact_match": [
+          0.9372588547761392,
+          0.9647920104214512
+        ],
+        "combo_macro_f1": [
+          0.8699014559811568,
+          0.9280792950723665
+        ],
+        "bad_recall": [
+          0.9711278503481863,
+          0.9950596536147511
+        ],
+        "good_bad_swap": [
+          0.00988864972518801,
+          0.025598800938434606
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.013137240402879773,
+        "quality_raw": 0.008418354455955351,
+        "fruit": 0.007520763997213669,
+        "quality": 0.009449873542227927
+      },
+      "binary_quality_acc_shared": 0.9708372530573848,
+      "macs": 752173576,
+      "params": 525064
+    },
+    "paper_cnn_random": {
+      "id": "paper_cnn_random",
+      "split": "random",
+      "title": "FruitQ-GradeX CNN (random split)",
+      "arch": "paper_cnn",
+      "recipe": "paper",
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "best_epoch": 43,
+      "epochs_run": 50,
+      "train_minutes": 51.397332259019215,
+      "temperature": {
+        "fruit": 0.7437499033142263,
+        "quality": 0.8106436767564771
+      },
+      "min_confidence": 0.805,
+      "val": {
+        "fruit_acc": 0.9910331384015595,
+        "fruit_macro_f1": 0.9884759082813626,
+        "fruit_bal_acc": 0.9873589695311704,
+        "quality_acc": 0.9695906432748538,
+        "quality_macro_f1": 0.9344095459241611,
+        "quality_bal_acc": 0.9536475433011242,
+        "exact_match": 0.9614035087719298,
+        "combo_macro_f1": 0.910952831231688,
+        "bad_recall": 0.9764428739693758,
+        "good_bad_swap": 0.014014839241549877
+      },
+      "test": {
+        "fruit_acc": 0.9867446393762184,
+        "fruit_macro_f1": 0.9827602086240752,
+        "fruit_bal_acc": 0.9817047001229563,
+        "quality_acc": 0.9680311890838207,
+        "quality_macro_f1": 0.9311542884552808,
+        "quality_bal_acc": 0.9518958212682405,
+        "exact_match": 0.9571150097465887,
+        "combo_macro_f1": 0.9144873955374078,
+        "bad_recall": 0.9705535924617197,
+        "good_bad_swap": 0.01483924154987634
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          0.9820171306270074,
+          0.9910924350547684
+        ],
+        "fruit_macro_f1": [
+          0.9767619866960287,
+          0.9883610824366075
+        ],
+        "fruit_bal_acc": [
+          0.9752996844210581,
+          0.987458847686224
+        ],
+        "quality_acc": [
+          0.9602738836784853,
+          0.9752651542045101
+        ],
+        "quality_macro_f1": [
+          0.9115713912846436,
+          0.94847083660832
+        ],
+        "quality_bal_acc": [
+          0.9335825632557313,
+          0.968233670701448
+        ],
+        "exact_match": [
+          0.9480198060527342,
+          0.9653699865455311
+        ],
+        "combo_macro_f1": [
+          0.8927060159563422,
+          0.932548264130467
+        ],
+        "bad_recall": [
+          0.9571944968100815,
+          0.9823905638257869
+        ],
+        "good_bad_swap": [
+          0.009703788308691855,
+          0.020800790516475216
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.010850094122263839,
+        "quality_raw": 0.005851316696021989,
+        "fruit": 0.005846086278064017,
+        "quality": 0.0074589154757487034
+      },
+      "binary_quality_acc_shared": 0.9689320388349515,
+      "macs": 752173576,
+      "params": 525064
+    },
+    "effnet_lite0_p30": {
+      "id": "effnet_lite0_p30",
+      "split": "group",
+      "title": "EfficientNet-Lite0 pruned 30%",
+      "arch": "efficientnet_lite0.ra_in1k",
+      "recipe": "finetune",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "prune_ratio": 0.3,
+      "val_before_finetune": {
+        "fruit_acc": 0.1326490327674694,
+        "fruit_macro_f1": 0.04684559079818752,
+        "fruit_bal_acc": 0.2,
+        "quality_acc": 0.6178444532175287,
+        "quality_macro_f1": 0.25459573775825606,
+        "quality_bal_acc": 0.3333333333333333,
+        "exact_match": 0.052901697591788394,
+        "combo_macro_f1": 0.006699162604674415,
+        "bad_recall": 0.0,
+        "good_bad_swap": 0.3492723492723493
+      },
+      "best_epoch": 10,
+      "epochs_run": 10,
+      "train_minutes": 21.714803795019787,
+      "temperature": {
+        "fruit": 0.556149481778125,
+        "quality": 0.5443030496249611
+      },
+      "min_confidence": 0.875,
+      "val": {
+        "fruit_acc": 0.9822345045400711,
+        "fruit_macro_f1": 0.9814425817594963,
+        "fruit_bal_acc": 0.9846651975863014,
+        "quality_acc": 0.9826292933280695,
+        "quality_macro_f1": 0.9652540422791936,
+        "quality_bal_acc": 0.9851119954105177,
+        "exact_match": 0.9707856296881169,
+        "combo_macro_f1": 0.949086496760324,
+        "bad_recall": 0.9797619047619047,
+        "good_bad_swap": 0.009563409563409564
+      },
+      "test": {
+        "fruit_acc": 0.9832358674463938,
+        "fruit_macro_f1": 0.9806854140180441,
+        "fruit_bal_acc": 0.9827136240160911,
+        "quality_acc": 0.9750487329434698,
+        "quality_macro_f1": 0.9438657627948194,
+        "quality_bal_acc": 0.977301045773006,
+        "exact_match": 0.9610136452241715,
+        "combo_macro_f1": 0.9202642840822751,
+        "bad_recall": 0.9887005649717514,
+        "good_bad_swap": 0.011065573770491803
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          0.9728641518798331,
+          0.9912669955968114
+        ],
+        "fruit_macro_f1": [
+          0.9694953457885654,
+          0.9893079861860279
+        ],
+        "fruit_bal_acc": [
+          0.9744634834873789,
+          0.9898316516102128
+        ],
+        "quality_acc": [
+          0.9605693207804213,
+          0.9864556811576741
+        ],
+        "quality_macro_f1": [
+          0.9112347044696482,
+          0.972613020211258
+        ],
+        "quality_bal_acc": [
+          0.9598950281441376,
+          0.9891928860182919
+        ],
+        "exact_match": [
+          0.9426105010332849,
+          0.9744756063734706
+        ],
+        "combo_macro_f1": [
+          0.8910697947691878,
+          0.9522628468743399
+        ],
+        "bad_recall": [
+          0.979001286211231,
+          0.9957584428846359
+        ],
+        "good_bad_swap": [
+          0.00438023416548521,
+          0.02234028282525974
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.08378174181802464,
+        "quality_raw": 0.06624155769571229,
+        "fruit": 0.009183431078351276,
+        "quality": 0.00866386764927912
+      },
+      "binary_quality_acc_shared": 0.9868297271872061,
+      "macs": 183894376,
+      "params": 1634280
+    },
+    "effnet_lite0_p50": {
+      "id": "effnet_lite0_p50",
+      "split": "group",
+      "title": "EfficientNet-Lite0 pruned 50%",
+      "arch": "efficientnet_lite0.ra_in1k",
+      "recipe": "finetune",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "prune_ratio": 0.5,
+      "val_before_finetune": {
+        "fruit_acc": 0.1326490327674694,
+        "fruit_macro_f1": 0.04684559079818752,
+        "fruit_bal_acc": 0.2,
+        "quality_acc": 0.6178444532175287,
+        "quality_macro_f1": 0.25459573775825606,
+        "quality_bal_acc": 0.3333333333333333,
+        "exact_match": 0.052901697591788394,
+        "combo_macro_f1": 0.006699162604674415,
+        "bad_recall": 0.0,
+        "good_bad_swap": 0.3492723492723493
+      },
+      "best_epoch": 7,
+      "epochs_run": 10,
+      "train_minutes": 20.850459440549216,
+      "temperature": {
+        "fruit": 0.7124024161100652,
+        "quality": 0.5682537444814875
+      },
+      "min_confidence": 0.985,
+      "val": {
+        "fruit_acc": 0.9190682984603237,
+        "fruit_macro_f1": 0.918693243924999,
+        "fruit_bal_acc": 0.925408095346018,
+        "quality_acc": 0.9538097118041847,
+        "quality_macro_f1": 0.9103271049362132,
+        "quality_bal_acc": 0.9657017026725493,
+        "exact_match": 0.88748519542045,
+        "combo_macro_f1": 0.8332906077681337,
+        "bad_recall": 0.9702380952380952,
+        "good_bad_swap": 0.02286902286902287
+      },
+      "test": {
+        "fruit_acc": 0.9419103313840156,
+        "fruit_macro_f1": 0.9318455835891223,
+        "fruit_bal_acc": 0.9355694867367742,
+        "quality_acc": 0.9446393762183236,
+        "quality_macro_f1": 0.8912196450049964,
+        "quality_bal_acc": 0.9633756850206794,
+        "exact_match": 0.8947368421052632,
+        "combo_macro_f1": 0.819256299293672,
+        "bad_recall": 0.9740112994350283,
+        "good_bad_swap": 0.025819672131147543
+      },
+      "test_ci95": {
+        "fruit_acc": [
+          0.9249298136566171,
+          0.9566407943460983
+        ],
+        "fruit_macro_f1": [
+          0.9119910471299049,
+          0.9474914385497022
+        ],
+        "fruit_bal_acc": [
+          0.9165749524836192,
+          0.951214711436382
+        ],
+        "quality_acc": [
+          0.9262934240754997,
+          0.960993465925582
+        ],
+        "quality_macro_f1": [
+          0.8549922130287217,
+          0.926027556477396
+        ],
+        "quality_bal_acc": [
+          0.9510174588365012,
+          0.974302516473182
+        ],
+        "exact_match": [
+          0.8708803718711856,
+          0.9165766888150609
+        ],
+        "combo_macro_f1": [
+          0.7815029418629765,
+          0.853530831505114
+        ],
+        "bad_recall": [
+          0.9595504556507262,
+          0.9859579210688133
+        ],
+        "good_bad_swap": [
+          0.01578267301565324,
+          0.03848518833535844
+        ]
+      },
+      "ece": {
+        "fruit_raw": 0.07757742983555933,
+        "quality_raw": 0.06653115219540068,
+        "fruit": 0.017607789569430887,
+        "quality": 0.013370953386987152
+      },
+      "binary_quality_acc_shared": 0.9680150517403575,
+      "macs": 105736936,
+      "params": 901288
+    }
+  },
+  "leakage": {
+    "share_test_with_near_duplicate_in_train": {
+      "group": 0.0,
+      "random": 0.7508771929824561
+    }
+  },
+  "paper_reported": {
+    "fruit_acc": 0.9771,
+    "quality_acc": 0.9918,
+    "setup": "apple/banana/guava/orange \u00d7 good/bad, random 80/20 split, validation set reported"
+  }
+}

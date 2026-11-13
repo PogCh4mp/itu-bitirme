@@ -1,0 +1,4 @@
+# Laptop testing: webcam source + tests
+-r requirements.txt
+opencv-python-headless
+pytest

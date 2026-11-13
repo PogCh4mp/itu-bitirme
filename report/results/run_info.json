@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-18T17:29:11",
+  "machine": "Darwin arm64",
+  "onnxruntime": "1.31.0",
+  "test_images": 2565,
+  "photo_groups": 921,
+  "deployed": "effnet_lite0_int8",
+  "mistakes_deployed": 16,
+  "bundle_created": "2026-10-05 09:21:52"
+}

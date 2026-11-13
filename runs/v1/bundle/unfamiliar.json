@@ -1,0 +1,92 @@
+{
+  "score": "energy = -logsumexp(fruit_logits); higher = less familiar",
+  "percentile": 99.0,
+  "fit": {
+    "data": "../data/fruitnet_clean",
+    "n_val": 2533,
+    "machine": "Darwin arm64",
+    "date": "2026-11-13T12:10:45"
+  },
+  "variants": {
+    "effnet_lite0_fp32": {
+      "threshold": -2.3856,
+      "val_median": -2.8122,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "effnet_lite0_int8": {
+      "threshold": -2.3518,
+      "val_median": -2.8228,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "mobilenetv3_fp32": {
+      "threshold": -2.7605,
+      "val_median": -3.0919,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "mobilenetv3_int8": {
+      "threshold": -2.0984,
+      "val_median": -3.0293,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "effnet_lite0_p30_fp32": {
+      "threshold": -1.6724,
+      "val_median": -2.757,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "effnet_lite0_p30_int8": {
+      "threshold": -1.6599,
+      "val_median": -2.7531,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 1.0,
+        "noise": 1.0,
+        "wall-like gradients": 1.0
+      }
+    },
+    "effnet_lite0_p50_fp32": {
+      "threshold": -1.2536,
+      "val_median": -2.7148,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 0.0,
+        "noise": 0.0,
+        "wall-like gradients": 0.0
+      }
+    },
+    "effnet_lite0_p50_int8": {
+      "threshold": -1.26,
+      "val_median": -2.7001,
+      "val_flagged": 0.0103,
+      "synthetic_flagged": {
+        "solid colours": 0.0,
+        "noise": 0.0,
+        "wall-like gradients": 0.0
+      }
+    }
+  }
+}
