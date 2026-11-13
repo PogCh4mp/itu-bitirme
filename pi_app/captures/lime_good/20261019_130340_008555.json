@@ -1,0 +1,13 @@
+{
+  "true": {
+    "fruit": "lime",
+    "quality": "good"
+  },
+  "predicted": {
+    "fruit": "orange",
+    "quality": "good",
+    "confidence": 0.44340407848358154,
+    "uncertain": true
+  },
+  "variant": "effnet_lite0_int8"
+}
