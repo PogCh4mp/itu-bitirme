@@ -1,0 +1,21 @@
+# Claude Code in a tmux session with Remote Control, started at boot.
+# Install (needs sudo, see CLAUDE.md §7):
+#   sudo cp /home/batu/fruitqc/pi_app/claude-tmux.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now claude-tmux
+[Unit]
+Description=Claude Code (tmux + Remote Control) for FruitQC
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=batu
+Group=batu
+WorkingDirectory=/home/batu/fruitqc
+Environment=HOME=/home/batu
+ExecStart=/home/batu/fruitqc/pi_app/start_claude.sh
+ExecStop=/usr/bin/tmux kill-session -t claude
+
+[Install]
+WantedBy=multi-user.target

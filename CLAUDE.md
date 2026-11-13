@@ -56,6 +56,7 @@ changed (or show `diff`) so they can be copied back.
 | `~/fruitqc/benchmark_results/` | Pi 5 benchmark output from 2026-10-05 |
 | `~/fruitqc/backup_oct5/` | older app.py / sources.py |
 | `/etc/systemd/system/fruitqc.service` | the service (User=batu, WorkingDirectory=pi_app, ExecStart=run.sh) |
+| `pi_app/start_claude.sh`, `pi_app/claude-tmux.service` | start Claude Code in tmux with Remote Control at boot (see §7) |
 
 ### On the Mac (`~/Desktop/project/archive/fruitqc`), for reference
 
@@ -175,6 +176,25 @@ Internals worth knowing:
   field photos), `--testset <fruitnet_clean folder>` (accuracy on the test set; the dataset is not on the Pi).
 - The Pi's clock was wrong once after boot; check `date` before trusting timestamps.
 
+### Claude Code at boot (Remote Control from the phone)
+
+- `pi_app/start_claude.sh` starts `claude --remote-control pi-fruitqc` in a detached tmux session named `claude`
+  (working dir `~/fruitqc`), after waiting for DNS. It does nothing if that tmux session already exists, so it is safe
+  to run by hand. Env overrides: `CLAUDE_TMUX_SESSION`, `CLAUDE_PROJECT_DIR`, `CLAUDE_RC_NAME`, `CLAUDE_WAIT_NET`.
+- `pi_app/claude-tmux.service` is a system unit (User=batu, After=network-online.target) that runs the script.
+  Remote Control is enabled by the flag, so **no `/remote-control` command is needed after a reboot**; the session
+  appears in the Claude app under the name `pi-fruitqc`. Install once (sudo → Yaman types the password):
+
+  ```bash
+  sudo cp ~/fruitqc/pi_app/claude-tmux.service /etc/systemd/system/
+  sudo systemctl daemon-reload && sudo systemctl enable --now claude-tmux
+  ```
+
+- Check: `systemctl status claude-tmux --no-pager`, `tmux ls`, `tmux attach -t claude` (detach with Ctrl-b d).
+  If Claude exits, the tmux window stays open with the exit code so the error can be read.
+  Stop/restart: `sudo systemctl restart claude-tmux` (kills and recreates the tmux session).
+- Claude Code must already be logged in as user `batu` (`~/.claude.json`); the unit cannot do the login.
+
 ### Camera facts (learned the hard way)
 
 - Sensor reports as `imx219` (Camera Module v2 size, fixed focus) but behaves like **NoIR** (no IR filter): with
@@ -225,6 +245,8 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   Verified on the real camera: an empty table now gives UNFAMILIAR (it used to be "apple 93 %").
   Deploy from now on = `git pull` in `~/fruitqc` + `sudo systemctl restart fruitqc` (Yaman types the password)
   + `selftest.py --no-camera`. Git credentials are stored on the Pi (`credential.helper store`).
+- Nov 13 (later): `pi_app/start_claude.sh` + `pi_app/claude-tmux.service` so Claude Code starts in tmux with Remote
+  Control at boot (§7); the Pi can be driven from the phone without logging in. Needs a one-time `sudo` install.
 
 ---
 
