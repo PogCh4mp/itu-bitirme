@@ -29,7 +29,8 @@ The brief's four objectives and how each is met:
 ## 1. Where things are
 
 This Pi holds only the app, the trained models and the field captures. Training notebook, dataset, report and full
-results are on Yaman's Mac (`~/Desktop/project/archive/fruitqc`) and on Google Drive (`My Drive/BATU/archive/fruitqc`).
+results are on Yaman's Mac (`~/Desktop/Academic/bitirme/archive/fruitqc`, moved there on Nov 14; the Mac venv had to be
+rebuilt after the move) and on Google Drive (`My Drive/BATU/archive/fruitqc`).
 **The Mac copy of `pi_app/` is the source of truth.** When you change a file here, tell Yaman exactly which files
 changed (or show `diff`) so they can be copied back.
 
@@ -58,7 +59,7 @@ changed (or show `diff`) so they can be copied back.
 | `/etc/systemd/system/fruitqc.service` | the service (User=batu, WorkingDirectory=pi_app, ExecStart=run.sh) |
 | `pi_app/start_claude.sh`, `pi_app/claude-tmux.service` | start Claude Code in tmux with Remote Control at boot (see §7) |
 
-### On the Mac (`~/Desktop/project/archive/fruitqc`), for reference
+### On the Mac (`~/Desktop/Academic/bitirme/archive/fruitqc`), for reference
 
 | Path | What |
 |---|---|
