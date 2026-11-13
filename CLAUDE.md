@@ -217,11 +217,14 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 - Oct 18: 2-page progress report PDF for the tutor (`report/FruitQC_progress_report.pdf` on the Mac).
 - Oct 19: guided-capture screen deployed; data-URI preview fix; zoom fix; NoIR colour fix (`local.env`);
   first real-camera captures. Pi then went offline (last seen around Oct 20).
-- Nov 13 (Mac only, **not yet on the Pi**): temperature floor + UNFAMILIAR check (`unfamiliar.json` fitted on the Mac's
+- Nov 13: temperature floor + UNFAMILIAR check (`unfamiliar.json` fitted on the Mac's
   ARM CPU), richer capture log (full frame, conditions), live-mode saver merged into the log, camera restart race fixed,
-  per-tab heartbeats, `selftest.py`, git repository started. 28 tests pass. Deploy = `git pull` on the Pi (once the
-  remote exists) + `sudo systemctl restart fruitqc`, then `selftest.py --no-camera`.
-- Nov: Claude Code being installed on the Pi to continue from here.
+  per-tab heartbeats, `selftest.py`. 28 tests pass. **Deployed to the Pi the same day** via GitHub
+  (private repo `PogCh4mp/fruitqc`, branch `main`; the Pi's pre-git code + captures are backed up on branch
+  `pi-snapshot`; the old folder is `~/fruitqc_old`). Claude Code runs on the Pi in tmux session `claude`.
+  Verified on the real camera: an empty table now gives UNFAMILIAR (it used to be "apple 93 %").
+  Deploy from now on = `git pull` in `~/fruitqc` + `sudo systemctl restart fruitqc` (Yaman types the password)
+  + `selftest.py --no-camera`. Git credentials are stored on the Pi (`credential.helper store`).
 
 ---
 
