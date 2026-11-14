@@ -14,6 +14,7 @@ running on a Raspberry Pi 5 with a Pi Camera. Needs only `onnxruntime`, `numpy`,
 | `selftest.py` | One-command health check: packages, model speed, camera and colour cast, service, captures |
 | `fit_unfamiliar.py` | Fits the thresholds for the UNFAMILIAR ("no fruit here") check → `bundle/unfamiliar.json` |
 | `install_pi.sh`, `run.sh` | Setup and start scripts |
+| `backup_captures.sh`, `fruitqc-backup.service`, `fruitqc-backup.timer` | Daily 23:30 backup of `captures/` to the GitHub branch `pi-data` (see §5) |
 
 ## 1. Set up the Pi (once)
 
@@ -85,6 +86,23 @@ that gap:
 
 The table then also shows exact-match accuracy on your own images. The same folder can be used to fine-tune
 the model if the gap is large.
+
+## 5. Back up the field photos
+
+`backup_captures.sh` copies `captures/` into a second git worktree (`~/fruitqc-data`, branch `pi-data`), commits only
+if something changed (message `captures backup <date> (<n> rows)`) and pushes. It never deletes anything, neither in
+`captures/` nor in the backup. On `pi-data` the files are at `captures/session_log.csv`, `captures/all/...`,
+`captures/<fruit>_<quality>/...`.
+
+Install the daily timer once (needs sudo):
+
+```bash
+sudo cp ~/fruitqc/pi_app/fruitqc-backup.service ~/fruitqc/pi_app/fruitqc-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now fruitqc-backup.timer
+```
+
+Check: `systemctl list-timers fruitqc-backup --no-pager`, `journalctl -u fruitqc-backup -n 20 --no-pager`,
+`git log --oneline origin/pi-data | head`. Run a backup now: `~/fruitqc/pi_app/backup_captures.sh`.
 
 ## Testing on a laptop
 

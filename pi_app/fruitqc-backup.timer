@@ -1,0 +1,11 @@
+# Daily at 23:30; Persistent=true runs a missed backup after the Pi was off.
+[Unit]
+Description=FruitQC: daily backup of field captures (23:30)
+
+[Timer]
+OnCalendar=*-*-* 23:30:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

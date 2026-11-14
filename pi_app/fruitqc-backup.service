@@ -1,0 +1,17 @@
+# Backs up pi_app/captures/ to the GitHub branch pi-data (run by fruitqc-backup.timer).
+# Install (needs sudo, see CLAUDE.md §7):
+#   sudo cp /home/batu/fruitqc/pi_app/fruitqc-backup.service /home/batu/fruitqc/pi_app/fruitqc-backup.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now fruitqc-backup.timer
+[Unit]
+Description=FruitQC: back up field captures to GitHub branch pi-data
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=batu
+Group=batu
+WorkingDirectory=/home/batu/fruitqc
+Environment=HOME=/home/batu
+ExecStart=/home/batu/fruitqc/pi_app/backup_captures.sh
+Nice=10
