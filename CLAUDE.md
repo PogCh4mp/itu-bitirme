@@ -273,7 +273,7 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 - Nov 14: reboot test passed: `claude-tmux.service` enabled, session visible as `pi-fruitqc` after the 00:53 reboot, no
   `/remote-control` needed. Project folder on the Mac moved to `~/Desktop/Academic/bitirme/archive/fruitqc` (venv rebuilt).
   Daily backup of `captures/` to GitHub branch `pi-data` (`backup_captures.sh` + `fruitqc-backup.timer`, 23:30; written by
-  the Pi session on branch `pi-backup`, merged); first backup 8fd9d05 (19 rows, 61 files). Timer install still pending (sudo).
+  the Pi session on branch `pi-backup`, merged); first backup 8fd9d05 (19 rows, 61 files). Timer installed by Yaman the same day (first automatic run 23:30).
 
 ---
 
@@ -332,7 +332,7 @@ confusion matrix and a few heatmaps of failures.
 
 | # | Task | Who | When / condition |
 |---|---|---|---|
-| 1 | Install the backup timer (two `sudo` commands, §7) | Yaman, at the Pi or on Pi Connect | first chance |
+| 1 | ~~Install the backup timer~~ **done Nov 14** | Yaman | — |
 | 2 | **Field captures**: ~30 per fruit × quality (≈450); several days, lights (daylight/lamp), backgrounds; session name starts with the date; label only sure cases, Redo otherwise | Yaman | weeks, 10–15 min per evening |
 | 3 | After every capture day: log analysis (§10.1) and share of real fruit flagged UNFAMILIAR | Pi session, from the phone | after each session |
 | 4 | **Field accuracy**: `benchmark.py --field captures`, per class, confusion matrix, failure heatmaps → the thesis number next to 99.4 % | Pi session | at ~100 photos |
