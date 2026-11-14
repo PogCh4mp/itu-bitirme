@@ -137,8 +137,13 @@ Modes (sidebar "Input"):
 2. **Live camera**: grades every frame continuously, with smoothing.
 3. **Upload images**, 4. **Browser snapshot** (phone camera through the browser).
 
-Sidebar: model variant, Grad-CAM / Grad-CAM++, heatmap opacity, uncertainty threshold, camera source text box,
-"Swap red/blue", **↻ Restart camera** (re-opens the source after changing it), "Photos & log" (download).
+Sidebar (top to bottom): language switch English / Türkçe (`--lang`, `FRUITQC_LANG` in `local.env`; texts live in
+`i18n.py`, the log and folder names stay English), Input mode, **Capture conditions** (session / light / background,
+expanded), camera source text box, "Swap red/blue", **↻ Restart camera**, expander "Model & heatmaps" (variant,
+Grad-CAM / Grad-CAM++, opacity, uncertainty threshold, unfamiliar check), "Photos & log" (download).
+Result screen: three pictures across the width, verdict card beside the probability bars, one caption with timings.
+Radio/selectbox widgets with translated options go through `choice()` (key includes the language, value kept in
+`session_state["val_<name>"]`), because the browser keeps stale option labels otherwise.
 
 Camera source specs: `auto` (Pi Camera if found, else webcam) · `picamera` · `picamera:noir` · `webcam[:N]` ·
 `folder:/path` (cycles through images; useful for testing without the camera).

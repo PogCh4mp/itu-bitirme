@@ -45,7 +45,10 @@ Open `http://<pi>.local:8501` from any phone or laptop on the same network (or `
 on the Pi's own screen). Press **Start**.
 
 Other sources: `./run.sh --source webcam` (USB webcam), `./run.sh --source folder:/path/to/images` (demo
-without a camera). The model, heatmap method, opacity, smoothing and the "uncertain" threshold are in the sidebar.
+without a camera). The sidebar has the language switch (English / Türkçe; start-up default `--lang tr` or
+`FRUITQC_LANG=tr` in `local.env`), the input mode, the capture conditions, the camera source and, under
+"Model & heatmaps", the model variant, heatmap method, opacity and the "uncertain" threshold. The log, the labels and the
+folder names always stay in English whatever the language.
 
 **Check the colours once:** show an orange. If it looks blue, tick **Swap red/blue** in the sidebar.
 
