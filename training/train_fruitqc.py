@@ -1344,10 +1344,13 @@ def split_field_sessions(session_counts):
     alphabetically, value = number of labelled photos in that session. Return the test sessions as a list (or set) of
     names; return an empty list when there is only one session (the caller then splits that session by time instead).
 
-    TODO(human): decide the rule. Roughly FIELD_TEST_SHARE of the sessions should be test, every session must stay whole,
-    and the test set should be as varied as possible (different days/lights), not just the biggest session.
+    Rule (Yaman, Nov 14): the LAST sessions by name — session names start with the date, so the newest capture days are the
+    test set ("a new day = a real test"). About FIELD_TEST_SHARE of the sessions, at least one, never all of them.
     """
-    raise NotImplementedError("TODO(human): choose the test sessions")
+    if len(session_counts) < 2:
+        return []
+    n_test = min(len(session_counts) - 1, max(1, round(len(session_counts) * FIELD_TEST_SHARE)))
+    return list(session_counts.index[-n_test:])
 
 
 def split_field(f):
