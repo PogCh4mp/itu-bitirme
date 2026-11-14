@@ -67,7 +67,7 @@ changed (or show `diff`) so they can be copied back.
 | `training/train_fruitqc.ipynb` | the whole experiment (built by `build_notebook.py` from `train_fruitqc.py`); runs on Colab |
 | `runs/v1/bundle/` | the bundle that is deployed here |
 | `runs/v1/pi5/benchmark_summary.md`, `runs/v1/mac_arm64/benchmark.md` | Pi speed, ARM accuracy |
-| `report/run_all_models.py`, `report/build_report.py` | tables + 2-page PDF progress report for the tutor |
+| `report/run_all_models.py` | re-evaluates every model on the test set → `report/results/` (thesis tables) |
 | `report/results/` | `all_models.md`, `deployed_per_class.md`, `confusion_deployed.json`, `mistakes.csv/.jpg` |
 | `demo_mac.sh` | runs the dashboard on the Mac with demo photos |
 
@@ -257,7 +257,7 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 ## 9. Timeline
 
 - Oct 2: dataset audit, plan. Oct 4–5: training run v1 on Colab, ARM re-evaluation, first Pi deployment + benchmark.
-- Oct 18: 2-page progress report PDF for the tutor (`report/FruitQC_progress_report.pdf` on the Mac).
+- Oct 18: 2-page progress report PDF (deleted Nov 14: not going to the tutor; `report/results/` kept for the thesis).
 - Oct 19: guided-capture screen deployed; data-URI preview fix; zoom fix; NoIR colour fix (`local.env`);
   first real-camera captures. Pi then went offline (last seen around Oct 20).
 - Nov 13: temperature floor + UNFAMILIAR check (`unfamiliar.json` fitted on the Mac's
@@ -339,7 +339,7 @@ confusion matrix and a few heatmaps of failures.
 | 5 | **Colab notebook §12 fine-tune**: `pi-data` zip → Drive `archive/fruitqc/field/captures`, run; `bundle_field.zip` → `pi_app/bundle`, tests, push; Pi: pull + restart | Yaman (Colab), Mac session (bundle) | ≥ 40 labelled train photos, ≥ 2 sessions |
 | 6 | After fine-tuning: `--testset` and `--field` on the Pi with the new INT8 variant; before/after table | Pi session | after 5 |
 | 7 | **Camera Module 3 (standard)**: buy; on arrival delete the noir line in `local.env`, check selftest's colour line, continue captures with it | Yaman | optional, the earlier the better |
-| 8 | **Thesis text / report**: method (group split, closed-form Grad-CAM, INT8 vs pruning), results (§8), field before/after, UNFAMILIAR, Pi speed; update `report/build_report.py` | Mac session + Yaman | once results settle |
+| 8 | **Thesis text**: method (group split, closed-form Grad-CAM, INT8 vs pruning), results (§8), field before/after, UNFAMILIAR, Pi speed (tables from `report/results/`) | Mac session + Yaman | once results settle |
 | 9 | Small: sudoers rule for passwordless `systemctl restart fruitqc` (optional), fixed white balance/exposure, re-fit `unfamiliar.json` on the Pi | Pi session | when idle |
 | 10 | **Demo**: live camera + dual heatmaps + UNFAMILIAR; fallback `folder:` source with demo photos | Yaman + Mac session | 1–2 weeks before the deadline |
 
