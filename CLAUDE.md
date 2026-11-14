@@ -323,6 +323,24 @@ confusion matrix and a few heatmaps of failures.
   the field captures' `unfamiliar_score` distribution against the thresholds (real fruit should mostly stay below).
 - Add Pi speed and field accuracy to the report; a short next-steps paragraph.
 
+### 10.6 Roadmap (agreed with Yaman on Nov 14, in priority order)
+
+| # | Task | Who | When / condition |
+|---|---|---|---|
+| 1 | Install the backup timer (two `sudo` commands, §7) | Yaman, at the Pi or on Pi Connect | first chance |
+| 2 | **Field captures**: ~30 per fruit × quality (≈450); several days, lights (daylight/lamp), backgrounds; session name starts with the date; label only sure cases, Redo otherwise | Yaman | weeks, 10–15 min per evening |
+| 3 | After every capture day: log analysis (§10.1) and share of real fruit flagged UNFAMILIAR | Pi session, from the phone | after each session |
+| 4 | **Field accuracy**: `benchmark.py --field captures`, per class, confusion matrix, failure heatmaps → the thesis number next to 99.4 % | Pi session | at ~100 photos |
+| 5 | **Colab notebook §12 fine-tune**: `pi-data` zip → Drive `archive/fruitqc/field/captures`, run; `bundle_field.zip` → `pi_app/bundle`, tests, push; Pi: pull + restart | Yaman (Colab), Mac session (bundle) | ≥ 40 labelled train photos, ≥ 2 sessions |
+| 6 | After fine-tuning: `--testset` and `--field` on the Pi with the new INT8 variant; before/after table | Pi session | after 5 |
+| 7 | **Camera Module 3 (standard)**: buy; on arrival delete the noir line in `local.env`, check selftest's colour line, continue captures with it | Yaman | optional, the earlier the better |
+| 8 | **Thesis text / report**: method (group split, closed-form Grad-CAM, INT8 vs pruning), results (§8), field before/after, UNFAMILIAR, Pi speed; update `report/build_report.py` | Mac session + Yaman | once results settle |
+| 9 | Small: sudoers rule for passwordless `systemctl restart fruitqc` (optional), fixed white balance/exposure, re-fit `unfamiliar.json` on the Pi | Pi session | when idle |
+| 10 | **Demo**: live camera + dual heatmaps + UNFAMILIAR; fallback `folder:` source with demo photos | Yaman + Mac session | 1–2 weeks before the deadline |
+
+Critical path **2 → 5 → 6 → 8**: nothing else moves without photos. Photos taken with the NoIR camera stay useful, but a
+second set may be needed after the camera upgrade because of the colour cast.
+
 ---
 
 ## 11. Troubleshooting
