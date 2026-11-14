@@ -70,6 +70,7 @@ changed (or show `diff`) so they can be copied back.
 | `report/run_all_models.py` | re-evaluates every model on the test set → `report/results/` (thesis tables) |
 | `report/results/` | `all_models.md`, `deployed_per_class.md`, `confusion_deployed.json`, `mistakes.csv/.jpg` |
 | `demo_mac.sh` | runs the dashboard on the Mac with demo photos |
+| `thesis/thesis_outline.md` | thesis outline + working draft (English, Markdown → pandoc); `[FIELD RESULT PENDING]` marks the field-study gaps |
 
 ---
 
