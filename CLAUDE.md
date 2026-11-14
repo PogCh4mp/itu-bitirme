@@ -196,6 +196,23 @@ Internals worth knowing:
   Stop/restart: `sudo systemctl restart claude-tmux` (kills and recreates the tmux session).
 - Claude Code must already be logged in as user `batu` (`~/.claude.json`); the unit cannot do the login.
 
+### Daily backup of the field photos (branch `pi-data`)
+
+- `pi_app/backup_captures.sh` copies `pi_app/captures/` into a second worktree (`~/fruitqc-data`, orphan branch
+  `pi-data`: `captures/session_log.csv`, `captures/all/…`, `captures/<fruit>_<quality>/…`), commits only when
+  something changed and pushes with the stored credentials. It never deletes anything (rsync without `--delete`).
+  `fruitqc-backup.timer` runs it daily at 23:30 (`Persistent=true`: a missed run happens after the next boot).
+  Install once (sudo → Yaman types the password):
+
+  ```bash
+  sudo cp ~/fruitqc/pi_app/fruitqc-backup.service ~/fruitqc/pi_app/fruitqc-backup.timer /etc/systemd/system/
+  sudo systemctl daemon-reload && sudo systemctl enable --now fruitqc-backup.timer
+  ```
+
+- Check: `systemctl list-timers fruitqc-backup --no-pager`, `journalctl -u fruitqc-backup -n 20 --no-pager`,
+  `git log --oneline origin/pi-data | head`. Run one now: `~/fruitqc/pi_app/backup_captures.sh`.
+- The Colab notebook's field-photo section reads this branch (download it as a zip from GitHub or clone it on Drive).
+
 ### Camera facts (learned the hard way)
 
 - Sensor reports as `imx219` (Camera Module v2 size, fixed focus) but behaves like **NoIR** (no IR filter): with
@@ -248,6 +265,10 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   + `selftest.py --no-camera`. Git credentials are stored on the Pi (`credential.helper store`).
 - Nov 13 (later): `pi_app/start_claude.sh` + `pi_app/claude-tmux.service` so Claude Code starts in tmux with Remote
   Control at boot (§7); the Pi can be driven from the phone without logging in. Needs a one-time `sudo` install.
+- Nov 14: reboot test passed: `claude-tmux.service` enabled, session visible as `pi-fruitqc` after the 00:53 reboot, no
+  `/remote-control` needed. Project folder on the Mac moved to `~/Desktop/Academic/bitirme/archive/fruitqc` (venv rebuilt).
+  Daily backup of `captures/` to GitHub branch `pi-data` (`backup_captures.sh` + `fruitqc-backup.timer`, 23:30; written by
+  the Pi session on branch `pi-backup`, merged); first backup 8fd9d05 (19 rows, 61 files). Timer install still pending (sudo).
 
 ---
 
