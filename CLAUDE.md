@@ -309,9 +309,12 @@ confusion matrix and a few heatmaps of failures.
 ### 10.4 Fine-tune on field photos (on Colab)
 - **Keep a held-out field test set** (e.g. one third of the photos, split by session, never used for training);
   otherwise the before/after comparison means nothing.
-- Fine-tune the deployed EfficientNet-Lite0 on FruitNet train + field train photos (the notebook has a
-  "finetune" recipe: AdamW, 10 epochs, lower learning rates), re-quantize to INT8, re-measure on ARM, redeploy the
-  bundle here. Prepare files and step-by-step instructions for Yaman; training does not run on the Pi.
+- **Notebook section 12 does this** (Nov 14): finds the `pi-data` captures (Drive `archive/fruitqc/field/captures`
+  or `$FRUITQC_FIELD`), holds out whole sessions (`split_field_sessions`), measures the deployed INT8 model, fine-tunes
+  with recipe `finetune_field` (FruitNet-train + field-train repeated to ~15 %), re-exports FP32/INT8 as
+  `effnet_lite0_field_*`, re-fits temperatures (now floored at 1.0) and the UNFAMILIAR threshold, and writes
+  `runs/<run>/bundle_field/` + zip → unzip over `pi_app/bundle/`, test, commit, push, `git pull` here.
+  Needs ≥ 40 labelled field photos in the train split to fine-tune; below that it only measures.
 - Thesis result: test-set accuracy, field accuracy before, field accuracy after.
 
 ### 10.5 Optional

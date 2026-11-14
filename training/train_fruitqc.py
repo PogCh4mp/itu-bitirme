@@ -590,7 +590,10 @@ def bootstrap_ci(yf, pf, yq, pq, groups, n):
 
 
 def fit_temperature(logits, y):
-    temps = np.exp(np.linspace(np.log(0.2), np.log(5.0), 300))
+    # T >= 1 only: calibration may soften probabilities, never sharpen them. Run v1 let T go down to 0.2; with 100 %
+    # validation fruit accuracy the search hit that bound and every answer on the Pi looked ~100 % sure (fixed in the
+    # engine with max(1, T) on Nov 13; here the search range itself is fixed for the next run).
+    temps = np.exp(np.linspace(np.log(1.0), np.log(5.0), 300))
     nll = [-np.log(softmax(logits / t)[np.arange(len(y)), y] + 1e-12).mean() for t in temps]
     return float(temps[int(np.argmin(nll))])
 
@@ -1265,3 +1268,305 @@ if IN_COLAB:
     from google.colab import files
 
     files.download(zip_path)
+
+# %% [markdown]
+# ## 12. Field photos from the Pi: accuracy before and after fine-tuning
+# The test set above comes from the same phone photo sessions as the training set. The real question for the thesis is
+# how the model does on **this Pi camera**, so the Pi app logs every labelled capture (`pi_app/captures/session_log.csv`,
+# backed up daily on the GitHub branch `pi-data`). This section:
+# 1. loads the labelled field photos (decisions `accepted` / `corrected`, one of the 5 fruits × 3 qualities),
+# 2. holds out whole **capture sessions** as a field test set (a session = same day, light, background, fruit; splitting
+#    randomly would leak the scene into the test set — the same trap as the near-duplicates in FruitNet),
+# 3. measures the **deployed INT8 model** on them ("before"),
+# 4. fine-tunes the deployed network on FruitNet-train + the field-train photos (repeated so they count), re-exports
+#    FP32 + INT8, re-fits temperatures and the UNFAMILIAR threshold ("after"),
+# 5. writes `bundle_field/` (+ zip): the normal bundle plus the new variants, ready for `pi_app/bundle/`.
+#
+# **Where it looks for the photos** (first hit wins): `$FRUITQC_FIELD`, on Drive `archive/fruitqc/field/captures` or
+# `archive/fruitqc/pi-data/captures` (download the `pi-data` branch as a zip from GitHub → unzip → copy its
+# `captures/` folder there), `/content/pi-data/captures`, locally `../pi_app/captures`.
+# With no field photos the section only prints a notice; with fewer than `FIELD_MIN_TRAIN` labelled photos it measures
+# but does not fine-tune.
+
+# %%
+FIELD_MIN_TRAIN = 40  # fewer labelled field photos in the train split than this: measure only, don't fine-tune
+FIELD_TEST_SHARE = 1 / 3  # share of the capture sessions kept as the field test set
+FIELD_SHARE_IN_TRAIN = 0.15  # field photos are repeated until they are about this share of the fine-tuning set
+FIELD_ID = f"{DEPLOY}_field"
+RECIPES["finetune_field"] = dict(RECIPES["finetune"], epochs=8, lr_backbone=1e-4, lr_heads=5e-4)  # gentler than pruning recovery
+
+
+def field_candidates():
+    if os.environ.get("FRUITQC_FIELD"):
+        yield os.environ["FRUITQC_FIELD"]
+    if IN_COLAB:
+        for proj in ("BATU/archive/fruitqc", "archive/fruitqc", "fruitqc"):
+            for sub in ("field/captures", "pi-data/captures", "field", "captures"):
+                yield f"/content/drive/MyDrive/{proj}/{sub}"
+        yield "/content/pi-data/captures"
+        yield "/content/captures"
+    yield from ["../pi_app/captures", "../field/captures", "../../fruitqc-pi-data/captures", "captures"]
+
+
+def find_field():
+    for c in field_candidates():
+        if os.path.isfile(os.path.join(c, "session_log.csv")):
+            return Path(c).resolve()
+    return None
+
+
+def load_field(folder):
+    """Labelled field photos as a frame with the same columns the training code uses (path, fruit_id, quality_id,
+    label15, group) plus the Pi's own prediction. `group` = the capture session, so a session never crosses splits."""
+    log = pd.read_csv(folder / "session_log.csv", dtype=str, keep_default_na=False)
+    keep = (log["decision"].isin(["accepted", "corrected"]) & log["true_fruit"].isin(FRUITS)
+            & log["true_quality"].isin(QUALITIES) & (log["image"] != ""))
+    f = log[keep].drop_duplicates("capture_id", keep="last").copy()
+    f["path"] = [str(folder / p) for p in f["image"]]  # the square crop the model saw; absolute, so DATA / path = path
+    missing = [not os.path.isfile(p) for p in f["path"]]
+    if any(missing):
+        print(f"field: {sum(missing)} logged images are missing on disk, skipped")
+        f = f[[not m for m in missing]]
+    f["fruit"], f["quality"] = f["true_fruit"], f["true_quality"]
+    f["fruit_id"] = f["fruit"].map(FRUITS.index).astype(int)
+    f["quality_id"] = f["quality"].map(QUALITIES.index).astype(int)
+    f["label15"] = f["fruit_id"] * len(QUALITIES) + f["quality_id"]
+    f["session"] = np.where(f["session"].str.len() > 0, f["session"], f["time"].str[:10])  # old rows: the capture date
+    f["group"] = "field:" + f["session"]
+    f["pi_pred_ok"] = (f["pred_fruit"] == f["fruit"]) & (f["pred_quality"] == f["quality"])
+    return f.sort_values("time").reset_index(drop=True)
+
+
+def split_field_sessions(session_counts):
+    """Which capture sessions form the held-out field TEST set.
+
+    `session_counts` is a pandas Series: index = session name (e.g. "2026-11-13", "2026-11-20 kitchen lamp"), sorted
+    alphabetically, value = number of labelled photos in that session. Return the test sessions as a list (or set) of
+    names; return an empty list when there is only one session (the caller then splits that session by time instead).
+
+    TODO(human): decide the rule. Roughly FIELD_TEST_SHARE of the sessions should be test, every session must stay whole,
+    and the test set should be as varied as possible (different days/lights), not just the biggest session.
+    """
+    raise NotImplementedError("TODO(human): choose the test sessions")
+
+
+def split_field(f):
+    f = f.copy()
+    counts = f.groupby("session").size().sort_index()
+    test_sessions = set(split_field_sessions(counts))
+    unknown = test_sessions - set(counts.index)
+    assert not unknown, f"split_field_sessions returned unknown sessions: {unknown}"
+    if test_sessions and test_sessions != set(counts.index):
+        f["field_split"] = np.where(f["session"].isin(test_sessions), "test", "train")
+        how = f"{len(test_sessions)} of {len(counts)} sessions"
+    else:  # a single session: the last third of it by capture time (weaker: same scene, later photos)
+        n_test = max(1, round(len(f) * FIELD_TEST_SHARE))
+        f["field_split"] = ["train"] * (len(f) - n_test) + ["test"] * n_test
+        how = f"last {n_test} photos by time (only {len(counts)} session — weak split, collect more sessions!)"
+    print(f"field split: {how} -> train {int((f.field_split == 'train').sum())}, test {int((f.field_split == 'test').sum())}")
+    return f
+
+
+def logsumexp_energy(lf):
+    m = lf.max(1, keepdims=True)
+    return -(m[:, 0] + np.log(np.exp(lf - m).sum(1)))
+
+
+def load_unfamiliar():
+    for c in (BUNDLE / "unfamiliar.json", Path("../pi_app/bundle/unfamiliar.json"), Path("../runs/v1/bundle/unfamiliar.json")):
+        if c.is_file():
+            return json.loads(c.read_text())
+    return {"score": "energy = -logsumexp(fruit_logits); higher = less familiar", "percentile": 99.0, "variants": {}}
+
+
+def field_row(name, lf, lq, frame, temps, threshold=None):
+    """One table row: metrics on `frame` with calibrated probabilities, plus how many photos UNFAMILIAR would reject."""
+    t_f, t_q = max(1.0, temps["fruit"]), max(1.0, temps["quality"])
+    pf, pq = softmax(lf / t_f), softmax(lq / t_q)
+    yf, yq = frame.fruit_id.to_numpy(), frame.quality_id.to_numpy()
+    m = metric_suite(yf, pf.argmax(1), yq, pq.argmax(1))
+    energy = logsumexp_energy(lf)
+    row = {"n": len(frame), "exact match": m["exact_match"], "fruit acc": m["fruit_acc"], "quality acc": m["quality_acc"],
+           "bad recall": m["bad_recall"], "good↔bad swap": m["good_bad_swap"],
+           "mean joint conf": float((pf.max(1) * pq.max(1)).mean()),
+           "flagged UNFAMILIAR": float((energy > threshold).mean()) if threshold is not None else float("nan")}
+    if frame.group.nunique() >= 3:
+        lo, hi = bootstrap_ci(yf, pf.argmax(1), yq, pq.argmax(1), frame.group, 300)["exact_match"]
+        row["exact match 95% CI (by session)"] = f"[{lo:.3f}, {hi:.3f}]"
+    return name, row, pf.argmax(1), pq.argmax(1), energy
+
+
+def confusion_frame(frame, pf_lab, pq_lab):
+    true = frame.fruit + "/" + frame.quality
+    pred = pd.Series([f"{FRUITS[a]}/{QUALITIES[b]}" for a, b in zip(pf_lab, pq_lab)], index=frame.index)
+    return pd.crosstab(true.rename("true"), pred.rename("predicted"))
+
+
+FIELD_DIR = find_field()
+FIELD = load_field(FIELD_DIR) if FIELD_DIR else None
+if FIELD is None:
+    print("No field photos found (see the markdown above for where to put them) — section 12 skipped.")
+elif len(FIELD) == 0:
+    print(f"{FIELD_DIR}: session_log.csv has no accepted/corrected captures with a known label — nothing to measure yet.")
+else:
+    FIELD = split_field(FIELD)
+    print(f"field photos: {FIELD_DIR}  {len(FIELD)} labelled, {FIELD.session.nunique()} sessions, "
+          f"Pi's own answers right on {FIELD.pi_pred_ok.mean():.0%}")
+    print(FIELD.pivot_table(index=["fruit", "quality"], columns="field_split", values="path", aggfunc="count").fillna(0).astype(int).to_string())
+    FOUT = OUT / "field"
+    FOUT.mkdir(exist_ok=True)
+    FIELD.to_csv(FOUT / "field_photos.csv", index=False)
+
+# %% [markdown]
+# ### Before: the deployed INT8 model on the field photos
+
+# %%
+if FIELD is not None and len(FIELD):
+    field_u8 = uint8_images(FIELD)
+    te_field = FIELD[FIELD.field_split == "test"]
+    tr_field = FIELD[FIELD.field_split == "train"]
+    UNFAM = load_unfamiliar()
+    deployed = next(v for v in VARIANTS if v["name"] == f"{DEPLOY}_int8")
+    thr_before = UNFAM["variants"].get(deployed["name"], {}).get("threshold")
+    lf_all, lq_all = run_onnx(BUNDLE / deployed["onnx"], field_u8)
+    FIELD_ROWS, FIELD_PRED = {}, {}
+    for scope, frame, idx in (("all field photos", FIELD, slice(None)), ("field test", te_field, te_field.index.to_numpy())):
+        name, row, pf_lab, pq_lab, energy = field_row(deployed["name"], lf_all[idx], lq_all[idx], frame, deployed["temperature"], thr_before)
+        FIELD_ROWS[(name, scope)] = row
+        FIELD_PRED[(name, scope)] = (pf_lab, pq_lab, energy)
+    FIELD["energy_before"] = logsumexp_energy(lf_all)
+    cf = confusion_frame(FIELD, *FIELD_PRED[(deployed["name"], "all field photos")][:2])
+    cf.index.name = "before (true \\ predicted)"
+    save_table(cf, "field_confusion_before")
+    if thr_before is not None:
+        print(f"UNFAMILIAR threshold {thr_before:.3f}: {(FIELD.energy_before > thr_before).mean():.0%} of real field photos would "
+              f"be flagged (should be a few %; much more = domain gap, re-fit the threshold after fine-tuning)")
+    print(pd.DataFrame({k[1]: v for k, v in FIELD_ROWS.items()}).T.to_string())
+
+# %% [markdown]
+# ### Fine-tune on FruitNet-train + field-train, re-export, measure after
+# Checkpoints are still chosen on the **FruitNet validation set**, so the field test photos never influence training or
+# model selection, and a drop on FruitNet (forgetting) shows up immediately.
+
+# %%
+if FIELD is not None and len(FIELD) and len(tr_field) < FIELD_MIN_TRAIN:
+    print(f"only {len(tr_field)} labelled field photos in the train split (< {FIELD_MIN_TRAIN}): no fine-tuning yet. "
+          f"Collect more with the Guided capture screen (target ≈ 30 per fruit × quality), then run this section again.")
+elif FIELD is not None and len(FIELD):
+    d = EXP / FIELD_ID
+    d.mkdir(exist_ok=True)
+    mean, std = NORM[DEPLOY]
+    NORM[FIELD_ID] = (mean, std)
+    train_tf, eval_tf = make_transforms("ours", mean, std)
+    if (d / "result.json").exists():
+        model = copy.deepcopy(MODELS[DEPLOY])
+        model.load_state_dict(torch.load(d / "best.pt", map_location=device)["model"])
+        MODELS[FIELD_ID], RESULTS[FIELD_ID] = model.to(device).eval(), json.loads((d / "result.json").read_text())
+        print(f"{FIELD_ID}: loaded finished experiment")
+    else:
+        reps = int(np.clip(round(FIELD_SHARE_IN_TRAIN * len(tr_g) / ((1 - FIELD_SHARE_IN_TRAIN) * len(tr_field))), 1, 40))
+        train_frame = pd.concat([tr_g, pd.concat([tr_field] * reps)], ignore_index=True)
+        print(f"=== {FIELD_ID}: fine-tune {DEPLOY} on {len(tr_g)} FruitNet + {len(tr_field)} field photos × {reps} ===")
+        model = copy.deepcopy(MODELS[DEPLOY])
+        hist, best_epoch, minutes = train(model, "finetune_field", train_frame, get_split("group", "val"), train_tf, eval_tf, d / "best.pt")
+        hist.to_csv(d / "history.csv", index=False)
+        plot_history(hist, best_epoch, f"{EXPERIMENTS[DEPLOY]['title']} + field", FIG / f"training_{FIELD_ID}.png")
+        MODELS[FIELD_ID] = model
+        RESULTS[FIELD_ID] = evaluate(model, FIELD_ID, "group", eval_tf, dict(
+            title=f"{EXPERIMENTS[DEPLOY]['title']} fine-tuned on field photos", arch=EXPERIMENTS[DEPLOY]["arch"],
+            recipe="finetune_field", mean=mean, std=std, best_epoch=best_epoch, epochs_run=len(hist), train_minutes=minutes,
+            field=dict(folder=str(FIELD_DIR), n_train=len(tr_field), n_test=len(te_field), repeats=reps,
+                       train_sessions=sorted(tr_field.session.unique()), test_sessions=sorted(te_field.session.unique()))))
+    r = RESULTS[FIELD_ID]
+    print(f"FruitNet test after fine-tuning: exact {r['test']['exact_match']:.4f} (deployed model: "
+          f"{RESULTS[DEPLOY]['test']['exact_match']:.4f}) — a drop here means forgetting")
+
+    # export FP32 + INT8 like the other variants; INT8 calibration also sees field photos
+    cpu_model = copy.deepcopy(MODELS[FIELD_ID]).cpu().eval()
+    FB = OUT / "bundle_field"
+    shutil.copytree(BUNDLE, FB, dirs_exist_ok=True)
+    fp32, int8 = FB / "models" / f"{FIELD_ID}_fp32.onnx", FB / "models" / f"{FIELD_ID}_int8.onnx"
+    onnx_export(ExportModel(cpu_model, mean, std).eval(), fp32)
+    pre = OUT / f"{FIELD_ID}_pre.onnx"
+    quant_pre_process(str(fp32), str(pre))
+    calib_field = np.concatenate([calib_u8, field_u8[tr_field.index.to_numpy()][:64]])
+    quantize_static(str(pre), str(int8), CalibReader(calib_field), quant_format=QuantFormat.QDQ, per_channel=True,
+                    activation_type=QuantType.QInt8, weight_type=QuantType.QInt8,
+                    calibrate_method=CalibrationMethod.Percentile, extra_options={"CalibPercentile": 99.99})
+    pre.unlink()
+    heads = f"models/{FIELD_ID}_heads.npz"
+    np.savez(FB / heads, fruit_W=cpu_model.fruit_head.weight.detach().numpy(), fruit_b=cpu_model.fruit_head.bias.detach().numpy(),
+             quality_W=cpu_model.quality_head.weight.detach().numpy(), quality_b=cpu_model.quality_head.bias.detach().numpy())
+
+    # UNFAMILIAR thresholds for the new variants: 99th percentile of the energy on FruitNet validation (as fit_unfamiliar.py)
+    va_g = get_split("group", "val").iloc[::2]
+    val_u8 = uint8_images(va_g)
+    FIELD_VARIANTS = []
+    for precision, path in (("fp32", fp32), ("int8", int8)):
+        name = f"{FIELD_ID}_{precision}"
+        lf_va, _ = run_onnx(path, val_u8)
+        e_va = logsumexp_energy(lf_va)
+        thr = float(np.percentile(e_va, UNFAM.get("percentile", 99.0)))
+        UNFAM["variants"][name] = {"threshold": thr, "val_median": float(np.median(e_va)), "val_flagged": float((e_va > thr).mean()),
+                                   "fit": {"n_val": len(va_g), "date": time.strftime("%Y-%m-%dT%H:%M:%S"), "machine": platform.platform()}}
+        lf_t, lq_t = run_onnx(path, test_u8)
+        m = metric_suite(yf_test, lf_t.argmax(1), yq_test, lq_t.argmax(1))
+        med, p95 = latency_ms(path, test_u8[:1])
+        FIELD_VARIANTS.append(dict(
+            name=name, experiment=FIELD_ID, title=r["title"], precision=precision, onnx=f"models/{path.name}", heads=heads,
+            closed_form_cam=True, size_mb=os.path.getsize(path) / 1e6, params=r["params"], macs=r["macs"],
+            latency_ms_here=med, latency_p95_ms_here=p95, temperature=r["temperature"], min_confidence=r["min_confidence"],
+            test=m, binary_quality_acc_shared=paper_comparable(yf_test, yq_test, lq_t),
+            drop_points_vs_deploy_fp32=max((base[k] - m[k]) * 100 for k in ("exact_match", "fruit_macro_f1", "quality_macro_f1"))))
+        lf_f, lq_f = run_onnx(path, field_u8)
+        for scope, frame, idx in (("all field photos", FIELD, slice(None)), ("field test", te_field, te_field.index.to_numpy())):
+            _, row, pf_lab, pq_lab, energy = field_row(name, lf_f[idx], lq_f[idx], frame, r["temperature"], thr)
+            FIELD_ROWS[(name, scope)] = row
+            FIELD_PRED[(name, scope)] = (pf_lab, pq_lab, energy)
+        print(f"  {precision}: FruitNet test exact {m['exact_match']:.4f}; field test exact {FIELD_ROWS[(name, 'field test')]['exact match']:.3f}")
+    FIELD["energy_after"] = FIELD_PRED[(f"{FIELD_ID}_int8", "all field photos")][2]
+
+    # tables + figure: before vs after
+    tbl = pd.DataFrame(FIELD_ROWS).T
+    tbl.index = pd.MultiIndex.from_tuples(tbl.index, names=["variant", "photos"])
+    save_table(tbl, "field_before_after")
+    cf = confusion_frame(FIELD, *FIELD_PRED[(f"{FIELD_ID}_int8", "all field photos")][:2])
+    cf.index.name = "after (true \\ predicted)"
+    save_table(cf, "field_confusion_after")
+
+    show_idx = te_field.index.to_numpy()[:24]
+    bf, af = FIELD_PRED[(deployed["name"], "field test")], FIELD_PRED[(f"{FIELD_ID}_int8", "field test")]
+    cols = 6
+    fig, axes = plt.subplots(math.ceil(len(show_idx) / cols), cols, figsize=(2.6 * cols, 3.0 * math.ceil(len(show_idx) / cols)))
+    for ax in np.ravel(axes):
+        ax.axis("off")
+    for k, idx in enumerate(show_idx):
+        ax = np.ravel(axes)[k]
+        rowf = FIELD.loc[idx]
+        pos = int(np.nonzero(te_field.index.to_numpy() == idx)[0][0])
+        b = f"{FRUITS[bf[0][pos]]}/{QUALITIES[bf[1][pos]]}"
+        a = f"{FRUITS[af[0][pos]]}/{QUALITIES[af[1][pos]]}"
+        ok = a == f"{rowf.fruit}/{rowf.quality}"
+        ax.imshow(field_u8[idx])
+        ax.set_title(f"true {rowf.fruit}/{rowf.quality}\nbefore {b}\nafter {a}", fontsize=7, color="black" if ok else "red")
+    fig.suptitle(f"field test photos ({te_field.session.nunique()} held-out sessions): deployed INT8 vs fine-tuned INT8; red = still wrong")
+    show(fig, FIG / "field_before_after.png")
+
+    # bundle_field: the deployed bundle + the new variants, recommended = fine-tuned INT8
+    bj = json.loads((FB / "bundle.json").read_text())
+    bj["variants"] = [v for v in bj["variants"] if v["experiment"] != FIELD_ID] + jsonable(FIELD_VARIANTS)
+    bj["experiments"][FIELD_ID] = jsonable(r)
+    bj["recommended"] = f"{FIELD_ID}_int8"
+    bj["field"] = jsonable(dict(folder=str(FIELD_DIR), n_labelled=len(FIELD), sessions=sorted(FIELD.session.unique()),
+                                test_sessions=sorted(te_field.session.unique()), before_after=tbl.reset_index().to_dict("records")))
+    bj["created"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    (FB / "bundle.json").write_text(json.dumps(bj, indent=2))
+    (FB / "unfamiliar.json").write_text(json.dumps(jsonable(UNFAM), indent=2))
+    FIELD.to_csv(FOUT / "field_photos.csv", index=False)
+    shutil.copytree(OUT / "report", FB / "report", dirs_exist_ok=True)
+    zip_field = shutil.make_archive(str(OUT / "fruitqc_bundle_field"), "zip", FB)
+    print(f"\nbundle with the fine-tuned model: {zip_field} ({os.path.getsize(zip_field) / 1e6:.1f} MB)")
+    print("Deploy: unzip over pi_app/bundle/ on the Mac (keeps the old variants, adds *_field_*), run the pi_app tests, commit, "
+          "push; on the Pi: git pull + sudo systemctl restart fruitqc; then benchmark.py --field captures and --testset on the Pi.")
+    if IN_COLAB:
+        files.download(zip_field)
