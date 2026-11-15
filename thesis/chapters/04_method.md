@@ -86,7 +86,7 @@ quality head, the harder of the two, from being under-trained.
 
 Two recipes were used. The recipe "ours" trains the pretrained backbones; the recipe "paper" reproduces the baseline.
 
-**Recipe "ours."** AdamW with a learning rate of 5 × 10⁻⁴ for the backbone and 3 × 10⁻³ for the heads, weight decay
+**Recipe "ours."** AdamW (Loshchilov & Hutter, 2019) with a learning rate of 5 × 10⁻⁴ for the backbone and 3 × 10⁻³ for the heads, weight decay
 10⁻², batch size 64, 25 epochs, one epoch of linear warm-up followed by a cosine decay to zero, mixed precision on
 the GPU. Early stopping with a patience of 8 epochs. Training images are drawn with a weighted sampler whose weight
 for image $i$ is
@@ -100,11 +100,13 @@ near-duplicate group (§3.2). The first factor balances the classes (pomegranate
 the second stops a burst of twenty near-identical photos from counting twenty times. The square root is a compromise
 between full balancing and the natural distribution.
 
-Augmentation for "ours": random resized crop (scale 0.6–1.0, aspect 3:4–4:3), horizontal and vertical flips, rotation
+Augmentation for "ours" (Figure 4.2): random resized crop (scale 0.6–1.0, aspect 3:4–4:3), horizontal and vertical flips, rotation
 of up to 20° with probability 0.3, colour jitter (brightness 0.3, contrast 0.3, saturation 0.2, hue 0.02), random
 grayscale with probability 0.1, and Gaussian blur with probability 0.2. Random grayscale is there for a specific
 reason found in the data audit: every grayscale photo in FruitNet is a good pomegranate, so without this augmentation
 "grayscale" would be a shortcut feature for that class.
+
+![Figure 4.2 — Augmentation: eight training images as stored (top), under recipe "ours" (middle) and under the paper's recipe (bottom).](figures/fig4_2_augmentation.png)
 
 **Recipe "paper."** Adam with a triangular cyclic learning rate (Smith, 2017) between 10⁻⁵ and 10⁻³ (step size 2000 iterations),
 batch size 32, 50 epochs, no early stopping, loss weights (1.5, 1.0), and the paper's Keras-style augmentation:
@@ -241,7 +243,7 @@ with autograd in PyTorch, exactly as in the original work.
 Because the two heads share $A$ but have different weight matrices, the two maps answer different questions about the
 same pixels. The fruit map weights channels that separate fruits (shape, colour, texture of the skin); the quality map
 weights channels that separate good from bad (dark spots, wrinkles, mould). On a bruised banana the fruit map covers
-the whole fruit, the quality map concentrates on the bruise (Figure 6.x). Showing both lets the operator see not only
+the whole fruit, the quality map concentrates on the bruise (Figure 6.5). Showing both lets the operator see not only
 *where* the network looked but *for which decision*.
 
 ## 4.6 Compression for a CPU-only device
@@ -250,7 +252,7 @@ the whole fruit, the quality map concentrates on the bruise (Figure 6.x). Showin
 
 The FP32 ONNX model is quantized statically with ONNX Runtime's quantization tool: weights per channel, activations
 per tensor, both as signed 8-bit integers in the QDQ (quantize–dequantize) format, with calibration on 256 training
-images (17 per class, 255 in all) and the activation ranges taken at the 99.99th percentile of the calibration statistics rather
+images (17 per class, 255 in all, the integer division of the 256 planned) and the activation ranges taken at the 99.99th percentile of the calibration statistics rather
 than the min–max. Three details were decided by measurement:
 
 - **Signed activations (S8S8).** This is ONNX Runtime's recommended QDQ setting; the exported files were checked to
@@ -284,9 +286,9 @@ than FP32 on an x86 laptop and three times faster on ARM; the Pi's own benchmark
 ## 4.7 Unfamiliar-image check
 
 A classifier trained on five fruits answers "one of the five" for every input, including an empty table or a wall. The
-softmax confidence does not reliably reveal this (Hendrycks & Gimpel, 2017; Liu et al., 2020), and temperature
+softmax confidence does not reliably reveal this (Hendrycks & Gimpel, 2017; W. Liu et al., 2020), and temperature
 scaling, which is fitted on in-distribution images only, is not designed to. The system therefore uses the
-energy score of Liu et al. (2020) on the fruit logits,
+energy score of W. Liu et al. (2020) on the fruit logits,
 
 $$
 E(x) = -\log \sum_{k=1}^{5} \exp\big(z^{f}_k(x)\big),

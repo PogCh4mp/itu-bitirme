@@ -5,6 +5,8 @@ and reproduced. The method itself is in Chapter 4; the data in Chapter 3.
 
 ## 5.1 Experiments
 
+Table 5.1 lists the experiments; the identifiers are used throughout Chapter 6.
+
 **Table 5.1 — Experiments. All use the FruitNet working copy of §3.2; "group" is the leak-free split, "random" the
 paper's protocol.**
 
@@ -62,7 +64,7 @@ structured pruning, ONNX opset 17, ONNX Runtime's static quantization tool. Seed
 to 42; GPU non-determinism remains, so repeated runs differ in the last decimal.
 
 **Accuracy of exported models** was measured with ONNX Runtime on an ARM CPU (Apple M-series laptop, macOS,
-onnxruntime 1.30–1.32), because INT8 accuracy on Colab's x86 CPUs without VNNI is not representative (§4.6.1,
+onnxruntime 1.30–1.31), because INT8 accuracy on Colab's x86 CPUs without VNNI is not representative (§4.6.1,
 Table 6.6). FP32 ONNX outputs were checked against the PyTorch logits (maximum absolute difference of order 10⁻⁵).
 
 **Latency and memory** were measured on the deployment device: Raspberry Pi 5 Model B (Broadcom BCM2712,

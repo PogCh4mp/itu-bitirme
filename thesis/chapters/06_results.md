@@ -13,7 +13,7 @@ one photograph count as one piece of evidence.
 The FruitQ-GradeX CNN, re-implemented as described in §4.2.1 and trained with the paper's recipe on the group split,
 reaches 98.1 % fruit accuracy and 96.9 % quality accuracy on the test split (Tables 6.1 and 6.2), with the best validation
 epoch at 43 of 50, the same epoch the paper reports. The paper gives 97.7 % fruit and 99.2 % quality accuracy on its
-own validation set, for four fruits × two qualities. The fruit number is reproduced within a point. The quality number
+20 % evaluation split (which it calls the test set, §1.3), for four fruits × two qualities. The fruit number is reproduced within a point. The quality number
 is not directly comparable: the paper has no *mixed* class, and mixed images are the hardest quality class
 (Table 6.4). On the closest like-for-like measure, good-vs-bad accuracy on the three fruits shared with the paper
 (apple, banana, orange) with mixed images excluded, the re-implementation reaches 97.1 %. The reproduction is
@@ -61,7 +61,7 @@ dataset is the absence of a cross-session test, which §6.8 addresses.
 EfficientNet-Lite0 was chosen as the family to deploy. The two pretrained backbones tie on accuracy; MobileNetV3 has
 fewer MACs but, as §6.4 shows, loses 0.6 points under INT8 quantization and is slower than EfficientNet-Lite0 INT8 on
 the Pi's CPU. No ablation was run to isolate the cause; the result is consistent with the reason EfficientNet-Lite
-removed squeeze-and-excitation and swish in the first place (Liu, 2020). The notebook, which ran on an x86 CPU,
+removed squeeze-and-excitation and swish in the first place (R. Liu, 2020). The notebook, which ran on an x86 CPU,
 recommended the FP32 model, because INT8 appeared 2.7 points worse there; the re-evaluation on ARM reversed that
 choice. Within the EfficientNet-Lite0 family the selection rule of §4.6.3 (fewest MACs within one point of the FP32 model, INT8
 preferred) picks the unpruned INT8 model: 3.8 MB, 99.4 % both-right, 0.08 points below FP32.
@@ -88,12 +88,12 @@ preferred) picks the unpruned INT8 model: 3.8 MB, 99.4 % both-right, 0.08 points
 | orange | 98 % (174/177) | 100 % (21/21) | 100 % (208/209) |
 | pomegranate | 99 % (920/930) | 100 % (11/11) | 100 % (191/191) |
 
-Fruit recognition is essentially solved on this data: one error in 2,565 images. Quality is where the remaining
+Fruit recognition is essentially solved on this data (Table 6.3, Figure 6.1): one error in 2,565 images. Quality is where the remaining
 errors are, and they are of the safe kind. Bad fruit is caught 99.9 % of the time (one miss in 885) at the cost of
 some good fruit being called bad (bad precision 98.6 %); good↔bad swaps are 0.57 % of the good and bad images.
 The asymmetry is what the checkpoint-selection rule of §4.3 asks for.
 
-![Figure 6.1 — Confusion matrices of the deployed model, fruit and quality.](figures/confusion_effnet_lite0.png)
+![Figure 6.1 — Confusion matrices of EfficientNet-Lite0 (FP32, test split), fruit and quality; the INT8 model differs in two images (Table 6.3).](figures/confusion_effnet_lite0.png)
 
 ### 6.3.3 The sixteen errors
 
@@ -131,7 +131,7 @@ its meaning. With both temperatures floored at 1.0 the deployed probabilities ar
 (fruit) and 0.061 (quality) on the test split; the next training run restricts the search to T ≥ 1 from the start.
 The calibration curves are shown in Figure 6.3. (Temperatures and ECE values are from the run's `bundle.json`.)
 
-![Figure 6.3 — Reliability diagrams of the deployed model before and after temperature scaling.](figures/calibration_effnet_lite0.png)
+![Figure 6.3 — Reliability diagrams of EfficientNet-Lite0 (FP32) before and after temperature scaling, as fitted by the notebook (unconstrained search).](figures/calibration_effnet_lite0.png)
 
 ## 6.4 Compression: quantization vs. pruning
 
@@ -151,16 +151,16 @@ The calibration curves are shown in Figure 6.3. (Temperatures and ECE values are
 | EffNet-Lite0 pruned 50 % FP32 | 3.6 | 0.11 | 89.5 % [87.1, 91.7] | 0.932 | 0.891 | 97.4 % | 10.0 | 10.4 | 7.7 |
 | EffNet-Lite0 pruned 50 % INT8 | 1.2 | 0.11 | 88.8 % [86.4, 91.2] | 0.925 | 0.888 | 96.6 % | 10.6 | 10.7 | 3.6 |
 
-Three findings:
+Figure 6.4 plots the same ten variants. Three findings:
 
 1. **INT8 quantization is almost free in accuracy and large in speed.** EfficientNet-Lite0 loses 0.08 points and
    becomes 2.9× faster (19.7 → 6.9 ms) and 3.5× smaller (13.5 → 3.8 MB). The baseline CNN loses nothing (its
-   INT8 result is 0.3 points *higher*, within noise). MobileNetV3 loses 0.55 points and gains only 1.6× in speed,
+   INT8 result is 0.3 points *higher*, within noise). MobileNetV3 loses 0.6 points of exact match and gains only 1.6× in speed,
    consistent with the layers EfficientNet-Lite removed for exactly this reason (§6.3.1); this is why EfficientNet-Lite0,
    not the model with the fewest MACs, is the one deployed.
 2. **Structured pruning costs far more than it saves.** Removing 30 % of the channels halves the MACs but costs
    3.4 points of exact match even after fine-tuning (5.1 points of quality macro-F1, the metric that suffers most);
-   50 % costs 10.6 points of exact match. On a backbone that is already designed for mobile use,
+   50 % costs 10.6 points of exact match for the INT8 variant (10.0 for FP32). On a backbone that is already designed for mobile use,
    there is little redundancy left to prune at this data scale, and the quality head, the harder task, is the first to
    suffer (quality F1 0.995 → 0.944 → 0.891 while fruit F1 stays above 0.93). Pruning followed by INT8 does reach
    4.5 ms, but a 96.1 % model at 4.5 ms is not a better trade than a 99.4 % model at 6.9 ms when the camera delivers a
@@ -180,7 +180,7 @@ Three findings:
 | EffNet-Lite0 pruned 30 % | 84.8 % | 96.1 % |
 | EffNet-Lite0 pruned 50 % | 68.5 % | 88.8 % |
 
-![Figure 6.4 — Accuracy vs. latency of all ten variants, and the compression ladder of the deployed family. The latency axis is the training machine's and is indicative only; Table 6.5 has the Pi's.](figures/compression.png)
+![Figure 6.4 — Left: exact-match accuracy on the test split (ARM) against latency on the Raspberry Pi 5 for all ten variants (marker size = ONNX file size). Right: size, Pi latency and accuracy along the EfficientNet-Lite0 compression ladder. Drawn from `report/results/all_models.csv` and the Pi benchmark.](figures/fig6_4_compression.png)
 
 ## 6.5 Latency and resources on the Raspberry Pi 5
 

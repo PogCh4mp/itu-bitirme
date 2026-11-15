@@ -16,7 +16,7 @@ labelled "Lemon" contain the lime class; they are mapped to *lime* throughout.
 
 The archive holds 19,526 images; the five fruits used here account for 17,097 of them (the remaining 2,429 are
 guava). The preparation of §3.2 removes none: it relabels, resizes the oversized images and groups near-duplicates,
-so the working copy has the same 17,097 images in 15 classes (five fruits × three qualities). Table 3.1 gives the class counts and the split. Three properties of the distribution shape the
+so the working copy has the same 17,097 images in 15 classes (five fruits × three qualities). Table 3.1 gives the class counts and the split, Figure 3.1 one example per class. Three properties of the distribution shape the
 training and evaluation decisions of Chapter 4:
 
 - **Class imbalance.** Good pomegranate alone is 5,940 images, 35 % of the dataset; the five *mixed* classes together
