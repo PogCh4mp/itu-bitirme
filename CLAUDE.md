@@ -347,6 +347,22 @@ confusion matrix and a few heatmaps of failures.
 Critical path **2 → 5 → 6 → 8**: nothing else moves without photos. Photos taken with the NoIR camera stay useful, but a
 second set may be needed after the camera upgrade because of the colour cast.
 
+### 10.7 Thesis work split (from Nov 15: two Mac sessions + the Pi)
+
+`thesis/thesis_outline.md` is the plan; chapters live in `thesis/chapters/NN_name.md`, English only, Markdown
+(pandoc later). Written so far: 01, 03, 04, 05, 06 (§6.7–6.8 pending the field study). Numbers come from
+`report/results/` and `runs/v1/bundle/report/`; never type a number that is not in those files or in §8 here.
+
+| Session | Owns (only these files) | Tasks |
+|---|---|---|
+| **Terminal session** (second account, `claude` in `~/Desktop/Academic/bitirme`) | `thesis/chapters/02_background.md`, `thesis/references.md` (or `.bib`) | Chapter 2 with **verified** citations (search the web, record DOI/URL for each; no invented references); then Chapter 7 skeleton (`07_discussion.md`) |
+| **Desktop-app session** ("mac") | `thesis/figures/`, `thesis/build.sh` (pandoc), `thesis/chapters/01,03,04,05,06`, `thesis_outline.md`, this file | Figures 3.1 / 4.1 / dashboard screenshots, pandoc build, edits to the written chapters from Yaman's feedback, §6.7–6.8 when field data arrives |
+| **Pi session** (`pi-fruitqc`) | `pi_app/` only | field log analysis, benchmarks (§10.6 tasks 3, 4, 6, 9) |
+
+Rules: pull before you start (`git pull`), commit only your own files, push after each finished piece; if you must
+touch another session's file, say so in the commit message and tell Yaman. Both Mac sessions may message each other
+(ListAgents / SendMessage) to hand over facts, not to delegate blocked actions.
+
 ---
 
 ## 11. Troubleshooting
