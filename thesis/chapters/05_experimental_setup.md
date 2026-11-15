@@ -54,7 +54,7 @@ on the target device.
 ## 5.3 Hardware and software
 
 **Training** ran on Google Colab with an NVIDIA T4 (16 GB) in mixed precision: about 50 min for each of E1–E3, 51 min
-for E4 and 21 min for each pruned fine-tune, 3.5 h in all. The notebook (`training/train_fruitqc.ipynb`, generated
+for E4 and 21 min for each pruned fine-tune, about 4 h in all. The notebook (`training/train_fruitqc.ipynb`, generated
 from `train_fruitqc.py`) resumes finished experiments from Google Drive, so a disconnected session continues where
 it stopped. A smoke mode (`FRUITQC_SMOKE=1`) runs the whole pipeline on a few images per class in minutes on a laptop
 to test changes before a GPU run. Software: PyTorch 2.x, `timm` for the pretrained backbones, Torch-Pruning for

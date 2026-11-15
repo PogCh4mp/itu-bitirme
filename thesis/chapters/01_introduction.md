@@ -77,7 +77,7 @@ This thesis makes the following contributions. Each is supported by a measuremen
 4. **A compression study with device-side measurement.** Ten variants (two backbones and the baseline, each in FP32
    and INT8; two structured-pruning ratios) are compared on accuracy, size, operations and latency on the Pi. On this
    task INT8 quantization is nearly free in accuracy and worth a threefold speed-up, while structured pruning costs
-   5–10 points; and INT8 accuracy measured on an x86 CPU without VNNI instructions is shown to be misleading by up to
+   3.4 points (30 % of channels) and 10.6 points (50 %) of exact-match accuracy; and INT8 accuracy measured on an x86 CPU without VNNI instructions is shown to be misleading by up to
    35 points, so that all INT8 results are measured on ARM.
 5. **A deployed, explainable sorting station.** A Raspberry Pi 5 with a camera runs a Streamlit dashboard with a
    guided capture loop, live grading, both heatmaps, calibrated confidences with an UNCERTAIN action, and an

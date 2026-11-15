@@ -7,7 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p out
 chapters=(chapters/0[0-9]_*.md)
-common=(--from markdown+tex_math_dollars --toc --number-sections --resource-path=.:figures
+[ -f references.md ] && chapters+=(references.md)
+common=(--from markdown+tex_math_dollars --toc --resource-path=.:figures
         --metadata title="Lightweight Multi-Task Deep Learning and Explainable AI for Automated Fruit Sorting on Edge Devices"
         --metadata lang=en)
 if [ "${1:-docx}" = "pdf" ]; then

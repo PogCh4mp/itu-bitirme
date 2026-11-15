@@ -49,7 +49,7 @@ feature map.
 
 Two backbones were trained and compared, both taken from the `timm` library with ImageNet weights:
 
-- **EfficientNet-Lite0** (K = 320 channels, 3.4 M parameters, 0.39 GMACs at 224 × 224). The "Lite" family removes the
+- **EfficientNet-Lite0** (K = 1280 channels after the final 1 × 1 convolution, 3.4 M parameters, 0.39 GMACs at 224 × 224). The "Lite" family removes the
   squeeze-and-excitation blocks and replaces swish by ReLU6, precisely so that the network quantizes well and runs fast
   on mobile CPUs without special kernels.
 - **MobileNetV3-Large** (K = 960, 4.2 M parameters, 0.22 GMACs). It has fewer multiply-accumulates but uses hard-swish
@@ -245,17 +245,18 @@ the whole fruit, the quality map concentrates on the bruise (Figure 6.x). Showin
 
 The FP32 ONNX model is quantized statically with ONNX Runtime's quantization tool: weights per channel, activations
 per tensor, both as signed 8-bit integers in the QDQ (quantize–dequantize) format, with calibration on 256 training
-images (17 per class) and the activation ranges taken at the 99.99th percentile of the calibration statistics rather
+images (17 per class, 255 in all) and the activation ranges taken at the 99.99th percentile of the calibration statistics rather
 than the min–max. Three details were decided by measurement:
 
-- **Signed activations (S8S8), not U8S8.** On x86 CPUs without the VNNI instruction set, which is what Google Colab
-  provides, U8S8 kernels saturate and INT8 accuracy collapses (the baseline CNN fell to 61 %). The same model on an ARM
-  CPU, Apple silicon or the Pi, gave 95 %. S8S8 avoids the problem and is ONNX Runtime's recommended setting.
+- **Signed activations (S8S8).** This is ONNX Runtime's recommended QDQ setting; the exported files were checked to
+  carry INT8 zero-points for both activations and weights. It does *not* protect against the second point.
+- **Measure where the model runs.** On the x86 CPUs without the VNNI instruction set that Google Colab provides, the
+  integer kernels saturate and the accuracy of the very same INT8 files collapses (the baseline CNN fell to 61 %,
+  Table 6.6); on an ARM CPU, Apple silicon or the Pi, the same file gives 95 %. Every INT8 accuracy in this thesis is
+  therefore measured on an ARM CPU (the Mac for the full test set, the Pi for latency), never on Colab, and the
+  notebook prints a warning to that effect when it detects an x86 host.
 - **Percentile calibration, not MinMax.** For MobileNetV3 it reduced the INT8 accuracy loss on ARM from 2.6 to 0.6
   points; for EfficientNet-Lite0 and the baseline the two were equivalent.
-- **Measure where the model runs.** Every INT8 accuracy in this thesis is measured on an ARM CPU (the Mac for the full
-  test set, the Pi for latency), never on Colab. The notebook prints a warning to that effect when it detects an x86
-  host.
 
 ### 4.6.2 Structured channel pruning
 

@@ -11,7 +11,7 @@ one photograph count as one piece of evidence.
 ## 6.1 Reproduction of the baseline
 
 The FruitQ-GradeX CNN, re-implemented as described in §4.2.1 and trained with the paper's recipe on the group split,
-reaches 98.1 % fruit accuracy and 96.9 % quality accuracy on the test split (Table 6.1), with the best validation
+reaches 98.1 % fruit accuracy and 96.9 % quality accuracy on the test split (Tables 6.1 and 6.2), with the best validation
 epoch at 43 of 50, the same epoch the paper reports. The paper gives 97.7 % fruit and 99.2 % quality accuracy on its
 own validation set, for four fruits × two qualities. The fruit number is reproduced within a point. The quality number
 is not directly comparable: the paper has no *mixed* class, and mixed images are the hardest quality class
@@ -22,12 +22,12 @@ due to the models, not to a weak re-implementation.
 
 **Table 6.1 — Experiments E1–E4: test-split results (FP32, PyTorch). CI = 95 % group-bootstrap interval.**
 
-| model | split | params (M) | MACs (G) | fruit macro-F1 [CI] | quality macro-F1 [CI] | both right [CI] | bad recall | good↔bad swap | good/bad acc, shared fruits | train (min, T4) |
-|---|---|---:|---:|---|---|---|---:|---:|---:|---:|
-| E1 EfficientNet-Lite0 | group | 3.38 | 0.39 | 1.000 [1.000, 1.000] | 0.995 [0.986, 0.999] | 99.5 % [98.4, 99.9] | 99.9 % | 0.53 % | 99.7 % | 50 |
-| E2 MobileNetV3-Large | group | 4.21 | 0.22 | 1.000 [0.999, 1.000] | 0.995 [0.988, 0.999] | 99.5 % [98.6, 99.9] | 99.9 % | 0.49 % | 99.6 % | 46 |
-| E3 FruitQ-GradeX CNN | group | 0.53 | 0.75 | 0.976 [0.962, 0.985] | 0.933 [0.909, 0.955] | 95.2 % [93.7, 96.5] | 98.5 % | 1.68 % | 97.1 % | 51 |
-| E4 FruitQ-GradeX CNN | random | 0.53 | 0.75 | 0.983 [0.977, 0.988] | 0.931 [0.912, 0.948] | 95.7 % [94.8, 96.5] | 97.1 % | 1.48 % | 96.9 % | 51 |
+| model | split | params (M) | MACs (G) | fruit acc | quality acc | fruit macro-F1 [CI] | quality macro-F1 [CI] | both right [CI] | bad recall | good↔bad swap | good/bad acc, shared fruits | train (min, T4) |
+|---|---|---:|---:|---:|---:|---|---|---|---:|---:|---:|---:|
+| E1 EfficientNet-Lite0 | group | 3.38 | 0.39 | 100.0 % | 99.5 % | 1.000 [1.000, 1.000] | 0.995 [0.986, 0.999] | 99.5 % [98.4, 99.9] | 99.9 % | 0.53 % | 99.7 % | 50 |
+| E2 MobileNetV3-Large | group | 4.21 | 0.22 | 99.96 % | 99.5 % | 1.000 [0.999, 1.000] | 0.995 [0.988, 0.999] | 99.5 % [98.6, 99.9] | 99.9 % | 0.49 % | 99.6 % | 46 |
+| E3 FruitQ-GradeX CNN | group | 0.53 | 0.75 | 98.1 % | 96.9 % | 0.976 [0.962, 0.985] | 0.933 [0.909, 0.955] | 95.2 % [93.7, 96.5] | 98.5 % | 1.68 % | 97.1 % | 51 |
+| E4 FruitQ-GradeX CNN | random | 0.53 | 0.75 | 98.7 % | 96.8 % | 0.983 [0.977, 0.988] | 0.931 [0.912, 0.948] | 95.7 % [94.8, 96.5] | 97.1 % | 1.48 % | 96.9 % | 51 |
 
 The two pretrained backbones (E1, E2) are indistinguishable on this test split: both reach 99.5 % both-right with
 overlapping intervals, a perfect fruit macro-F1 and 99.9 % recall of bad fruit. They beat the baseline CNN by
@@ -104,7 +104,7 @@ Figure 6.2:
   In terms of distinct photographs this is one mistake, not ten. The fruit has a dull, blotchy skin that the quality
   heatmap highlights; whether it is good is arguable.
 - **3 good oranges called bad** and **1 bad orange called good**, all with joint confidence between 0.53 and 0.87;
-  two of the three good ones would be flagged UNCERTAIN at a threshold of 0.85.
+  all three good ones would be flagged UNCERTAIN at a threshold of 0.85.
 - **1 bad lime called a bad orange** at 0.45 confidence, the only fruit error in the test split. It is a yellowed,
   rotting lime; the quality was right. At the default threshold of 0.5 this image is reported UNCERTAIN, not as a
   wrong answer.
@@ -135,18 +135,18 @@ and of the next training run, whose search is restricted to T ≥ 1]`
 **Table 6.5 — Compression ladder. Accuracy on the test split measured on an ARM CPU; latency on the Raspberry Pi 5
 (4 threads, batch 1, median of 100 runs).**
 
-| variant | size (MB) | MACs (G) | both right [CI] | fruit F1 | quality F1 | bad recall | drop vs. FP32 (pts) | Pi 5 (ms) |
-|---|---:|---:|---|---:|---:|---:|---:|---:|
-| EfficientNet-Lite0 FP32 | 13.5 | 0.39 | 99.5 % [98.4, 99.9] | 1.000 | 0.995 | 99.9 % | 0.00 | 19.7 |
-| **EfficientNet-Lite0 INT8** | **3.8** | 0.39 | **99.4 % [98.3, 99.9]** | 0.999 | 0.994 | 99.9 % | 0.08 | **6.9** |
-| MobileNetV3-Large FP32 | 11.9 | 0.22 | 99.5 % [98.6, 99.9] | 1.000 | 0.995 | 99.9 % | 0.04 | 14.1 |
-| MobileNetV3-Large INT8 | 3.5 | 0.22 | 98.9 % [97.9, 99.5] | 0.998 | 0.989 | 98.9 % | 0.55 | 8.9 |
-| FruitQ-GradeX CNN FP32 | 2.1 | 0.75 | 95.2 % [93.7, 96.5] | 0.976 | 0.933 | 98.5 % | 6.15 | 19.3 |
-| FruitQ-GradeX CNN INT8 | 0.6 | 0.75 | 95.5 % [94.1, 96.7] | 0.977 | 0.934 | 98.4 % | 6.08 | 7.6 |
-| EffNet-Lite0 pruned 30 % FP32 | 6.5 | 0.18 | 96.1 % [94.3, 97.4] | 0.981 | 0.944 | 98.9 % | 5.09 | 11.2 |
-| EffNet-Lite0 pruned 30 % INT8 | 2.0 | 0.18 | 96.1 % [94.3, 97.4] | 0.980 | 0.948 | 98.4 % | 5.08 | 4.5 |
-| EffNet-Lite0 pruned 50 % FP32 | 3.6 | 0.11 | 89.5 % [87.1, 91.7] | 0.932 | 0.891 | 97.4 % | 10.35 | 7.7 |
-| EffNet-Lite0 pruned 50 % INT8 | 1.2 | 0.11 | 88.8 % [86.4, 91.2] | 0.925 | 0.888 | 96.6 % | 10.67 | 3.6 |
+| variant | size (MB) | MACs (G) | both right [CI] | fruit F1 | quality F1 | bad recall | exact-match drop vs. FP32 (pts) | largest drop over the three metrics (pts) | Pi 5 (ms) |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| EfficientNet-Lite0 FP32 | 13.5 | 0.39 | 99.5 % [98.4, 99.9] | 1.000 | 0.995 | 99.9 % | 0.0 | 0.0 | 19.7 |
+| **EfficientNet-Lite0 INT8** | **3.8** | 0.39 | **99.4 % [98.3, 99.9]** | 0.999 | 0.994 | 99.9 % | 0.1 | 0.1 | **6.9** |
+| MobileNetV3-Large FP32 | 11.9 | 0.22 | 99.5 % [98.6, 99.9] | 1.000 | 0.995 | 99.9 % | 0.0 | 0.0 | 14.1 |
+| MobileNetV3-Large INT8 | 3.5 | 0.22 | 98.9 % [97.9, 99.5] | 0.998 | 0.989 | 98.9 % | 0.5 | 0.6 | 8.9 |
+| FruitQ-GradeX CNN FP32 | 2.1 | 0.75 | 95.2 % [93.7, 96.5] | 0.976 | 0.933 | 98.5 % | 4.3 | 6.2 | 19.3 |
+| FruitQ-GradeX CNN INT8 | 0.6 | 0.75 | 95.5 % [94.1, 96.7] | 0.977 | 0.934 | 98.4 % | 4.0 | 6.1 | 7.6 |
+| EffNet-Lite0 pruned 30 % FP32 | 6.5 | 0.18 | 96.1 % [94.3, 97.4] | 0.981 | 0.944 | 98.9 % | 3.4 | 5.1 | 11.2 |
+| EffNet-Lite0 pruned 30 % INT8 | 2.0 | 0.18 | 96.1 % [94.3, 97.4] | 0.980 | 0.948 | 98.4 % | 3.4 | 5.1 | 4.5 |
+| EffNet-Lite0 pruned 50 % FP32 | 3.6 | 0.11 | 89.5 % [87.1, 91.7] | 0.932 | 0.891 | 97.4 % | 10.0 | 10.4 | 7.7 |
+| EffNet-Lite0 pruned 50 % INT8 | 1.2 | 0.11 | 88.8 % [86.4, 91.2] | 0.925 | 0.888 | 96.6 % | 10.6 | 10.7 | 3.6 |
 
 Three findings:
 
@@ -156,13 +156,14 @@ Three findings:
    the consequence of hard-swish and squeeze-and-excitation under integer arithmetic; this is why EfficientNet-Lite0,
    not the model with the fewest MACs, is the one deployed.
 2. **Structured pruning costs far more than it saves.** Removing 30 % of the channels halves the MACs but costs
-   5.1 points even after fine-tuning; 50 % costs 10.4 points. On a backbone that is already designed for mobile use,
+   3.4 points of exact match even after fine-tuning (5.1 points of quality macro-F1, the metric that suffers most);
+   50 % costs 10.6 points of exact match. On a backbone that is already designed for mobile use,
    there is little redundancy left to prune at this data scale, and the quality head, the harder task, is the first to
    suffer (quality F1 0.995 → 0.944 → 0.891 while fruit F1 stays above 0.93). Pruning followed by INT8 does reach
    4.5 ms, but a 96.1 % model at 4.5 ms is not a better trade than a 99.4 % model at 6.9 ms when the camera delivers a
    frame every 33 ms anyway.
-3. **INT8 accuracy must be measured on the target architecture.** Table 6.6 shows the same INT8 files evaluated on the
-   Colab x86 CPU without VNNI and on ARM. On x86 the baseline CNN falls to 60.9 % and the pruned EfficientNets to
+3. **INT8 accuracy must be measured on the target architecture.** Table 6.6 shows the same INT8 files (S8S8 QDQ,
+   checked) evaluated on the Colab x86 CPU without VNNI and on ARM. On x86 the baseline CNN falls to 60.9 % and the pruned EfficientNets to
    84.8 % and 68.5 %, numbers that would have led to the wrong conclusions about both quantization and pruning. The
    ARM numbers are the ones a Raspberry Pi actually produces.
 
