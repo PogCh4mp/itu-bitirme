@@ -74,12 +74,14 @@ What was checked and found correct is listed at the end, so that it does not nee
   `references.md` if the mac session wants them cited:
   - AdamW (§4.3): Loshchilov, I., & Hutter, F. (2019). Decoupled weight decay regularization. ICLR 2019.
     https://arxiv.org/abs/1711.05101
-  - Label smoothing (§4.2.3): Szegedy et al. (2016), already entry 38.
+  - Label smoothing (§4.2.3): Szegedy et al. (2016), already in the list.
   - Hard-swish / squeeze-and-excitation / ReLU6 statements in §4.2.1: Howard et al. (2019), Hu et al. (2018), Liu (2020),
     already in the list.
   - Shortcut features (§3.2.1): Geirhos et al. (2020), already in the list.
   - Near-duplicate leakage (§3.2.3): Barz & Denzler (2020), already in the list.
-- Not verified, so marked here rather than guessed: cyclic learning rate (§4.3, "paper" recipe) `[CITATION NEEDED]`;
+- Cyclic learning rate (§4.3, "paper" recipe): Smith (2017), WACV, verified and added to `references.md` on the
+  second pass, together with Loshchilov & Hutter (2019) for AdamW.
+- Not verified, so marked here rather than guessed:
   `timm`, PyTorch, ONNX, Streamlit, Picamera2 software citations `[CITATION NEEDED]` if the department wants software
   cited.
 
@@ -100,3 +102,134 @@ What was checked and found correct is listed at the end, so that it does not nee
 - §5.5 "28 tests": the suite was run on the Mac on 2026-11-15, 28 passed.
 - §6.6.2 "28 × 28 feature map" of the baseline CNN is consistent with the code (pooling after three of the four blocks
   before the map is taken).
+
+---
+
+# Second pass (2026-11-15, against commit `5446c4c`): B items resolved with repository facts
+
+For each item: the fact, where it comes from, and a sentence to paste. Items that need Yaman or a measurement are
+listed at the end and are not given a made-up sentence.
+
+**B5 — §1.3, "results on the validation set that was also used to choose the model".**
+Fact: `bundle.json → paper_reported.setup` records "random 80/20 split, validation set reported"; the paper's abstract
+calls it "the test set".
+> The paper splits the images at random into 80 % for training and 20 % for evaluation and reports its results on
+> that 20 %, which it calls the test set but which was also the set used to choose the model; there is no third,
+> untouched split.
+
+**B6 — §1.3, the near-duplicate sentence.**
+Fact: 75.1 % is `leakage.md`, measured on this thesis's random split (E4), five fruits.
+> FruitNet contains thousands of pre-augmented copies and burst shots, so a random split places near-duplicates of
+> most evaluation images in the training set (75.1 % of them in a random split of the images used in this thesis).
+
+**B7 — §3.1, "After the cleaning described in §3.2 the working copy holds 17,097 images".**
+Fact: `FruitNetDataset.zip` holds 19,526 image files, 2,429 of them guava (counted in the archive today);
+19,526 − 2,429 = 17,097.
+> The archive holds 19,526 images; the five fruits used here account for 17,097 of them (the remaining 2,429 are
+> guava). The preparation of §3.2 removes none: it relabels, resizes the oversized images and groups near-duplicates,
+> so the working copy has the same 17,097 images in 15 classes (five fruits × three qualities).
+
+**B9 — §3.1, "(median 256 × 256)".**
+Fact: the data article's table gives 256 × 256 for good and bad and 256 × 192 for mixed-quality images (PMC full text).
+> The native size is 256 pixels on the long side (median 256 × 256; the data article lists the mixed-quality images
+> as 256 × 192).
+
+**B4 — §3.2.3, "like most work on FruitNet".**
+Fact: Chapter 2, Table 2.1.
+> The baseline paper draws a random stratified split of the image files, and none of the FruitNet studies reviewed in
+> §2.7 reports keeping near-duplicates on one side of its split.
+
+**B20 — §3.3.5, "paler pomegranates than the Indian ones in FruitNet".**
+Fact: one fruit, §6.8.
+> local fruit varieties (the pale pomegranate of §6.8 is one example);
+
+**B3 — §4.5.1, "INT8 graphs have no meaningful gradients at all. This is why the baseline system, and most
+'explainable' demonstrators, run the full training framework".**
+> …do not expose gradients, and a graph of integer operations is not differentiable in the usual sense. The baseline
+> system therefore computes its heatmaps in the training framework on the serving machine.
+
+**B11 — §4.5.2, Grad-CAM++.**
+Fact: `pi_app/fruitqc_engine.py`, `cam_maps`: `weights = (h*w) * max(g, 0) * g**2 / (2*g**2 + s*g**3 + eps)`, `eps = 1e-7`.
+> These are the Grad-CAM++ expressions for an exponential output, $Y_c = \exp(z_c)$, the case in which the higher
+> derivatives are powers of the first (§2.5). A small constant (10⁻⁷) is added to the denominator in the
+> implementation so that a channel with $g_k = 0$ contributes zero instead of an undefined value.
+
+**B12 — §4.5.3 "add about 5 ms to a 7 ms prediction", and §6.6.1.**
+Facts: `benchmark_summary.md` (6.9 ms model; 11.3 ms model + both maps, no drawing; 24.3 ms with overlays);
+`gradcam_cost.md` (0.54 ms on x86).
+> Three figures for the cost of the heatmaps appear in this thesis and measure different things. Computing both maps
+> adds 4.4 ms to the 6.9 ms prediction on the Raspberry Pi 5 (11.3 ms per frame in the live loop). Drawing them, that
+> is, up-sampling the 7 × 7 maps to display size, colour-mapping and blending two overlays, brings the full per-frame
+> path to 24.3 ms (Table 6.7). On the x86 training machine the maps alone add 0.5 ms (Table 6.8).
+
+**B13 — Table 6.8 caption.**
+> **Table 6.8 — Cost of one prediction with two heatmaps (x86 CPU, batch 1). The rows are two different networks in
+> two different runtimes; the table shows that the overhead of the maps is small in both, not which system is
+> faster.**
+and print the overheads as 1.87 and 0.54 ms (`gradcam_cost.md`: 1.8708, 0.5364) so that they agree with the other columns.
+
+**B14 — §6.3.1 (and §6.4 finding 1), "because its hard-swish and squeeze-and-excitation layers do not map onto fast
+integer kernels".**
+> …and is slower than EfficientNet-Lite0 INT8 on the Pi's CPU. No ablation was run to isolate the cause; the result
+> is consistent with the reason EfficientNet-Lite removed squeeze-and-excitation and swish in the first place
+> (Liu, 2020).
+
+**B16 — §6.3.4, "Label smoothing … is the usual cause."**
+> Label smoothing, which pulls the training targets towards uniform, is known to change a network's calibration
+> (Müller et al., 2019) and is the likely cause.
+
+**B17 — §6.3.4 numbers. Confirmed, no change needed.**
+`bundle.json → experiments.effnet_lite0`: temperature fruit 0.200, quality 0.390; ECE raw 0.0814 / 0.0613, after
+scaling 0.0002 / 0.0051. Cite `bundle.json` as the source, since `result.json` is not in the repository. For the
+`[TODO]` in the same paragraph: the ECE "with T floored at 1" equals the raw ECE, 0.081 and 0.061, because T = 1 leaves
+the logits unchanged; no new measurement is needed.
+> With both temperatures floored at 1.0 the deployed probabilities are the raw ones, with an ECE of 0.081 (fruit)
+> and 0.061 (quality) on the test split.
+
+**B18 — §6.8, "right on 9 of them". Confirmed, wording can be exact.**
+Fact: `captures/session_log.csv` on branch `origin/pi-data`: 19 rows; 18 from 2026-10-19, of which 9 accepted and 9
+corrected; 1 from 2026-11-13, retaken, reported UNFAMILIAR.
+> The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave a first
+> indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, …
+
+**B19 — §4.7, "and after calibration even less so".**
+> The softmax confidence does not reliably reveal this (Hendrycks & Gimpel, 2017; Liu et al., 2020), and
+> temperature scaling, which is fitted on in-distribution images only, is not designed to.
+
+**B21 — §5.2, "Targets set before training".**
+Fact: I found the targets only in the thesis text, not in a dated file.
+> Design targets, used only to check that the deployed model is fit for purpose:
+(If a dated plan exists — the Oct 2 audit/plan in CLAUDE.md §9 — name it instead.)
+
+**B22 — §1.4 item 4.**
+> Ten variants (two backbones and the baseline, each in FP32 and INT8, and two structured-pruning ratios of the
+> deployed backbone, again each in FP32 and INT8) …
+
+**B23 — Table 6.7, two missing rows** (`benchmark_summary.md`):
+
+| variant | model only (ms) | p95 (ms) | frames / s | crop + model + both heatmaps + overlays (ms) | peak RAM (MB) |
+|---|---:|---:|---:|---:|---:|
+| EffNet-Lite0 pruned 30 % FP32 | 11.2 | 13.4 | 90 | 28.2 | 96 |
+| EffNet-Lite0 pruned 50 % FP32 | 7.7 | 9.2 | 130 | 24.9 | 89 |
+
+**B25 — §6.3.1, the notebook's own recommendation.**
+Fact: `bundle.json → recommended` is `effnet_lite0_fp32`; `compression.md` (x86) shows INT8 2.7 points below FP32 there.
+> The notebook, which ran on an x86 CPU, recommended the FP32 model, because INT8 appeared 2.7 points worse there;
+> the re-evaluation on ARM reversed that choice.
+
+**C items with facts.**
+- Epochs (§5 or Table 6.1), from `bundle.json`: E1 best epoch 17 of 25 run; E2 best 15, stopped early after 23; E3 and
+  E4 best 43 of 50; pruned 30 % best 10 of 10, pruned 50 % best 7 of 10. Pruned fine-tunes took 21.7 and 20.9 min.
+- Other models' temperatures, if §6.3.4 wants them: MobileNetV3 0.37 / 0.39; baseline CNN 0.82 / 0.73.
+
+**B10 — parameter counts: arithmetic only, still needs a check with torch.**
+`count_macs_params` uses Torch-Pruning's counter on the whole module. MobileNetV3: 4,209,720 parameters, of which the
+two heads on 960 features are 8 × 960 + 8 = 7,688. Whether the remaining 4,202,032 include timm's `conv_head`
+(960 → 1280), which `forward_features` does not execute, cannot be decided without loading the model; the Mac venv has
+no torch. Mac session or Colab: `sum(p.numel() for n, p in model.named_parameters() if "conv_head" in n)`.
+If it is non-zero, report the count without it and say so.
+
+**Not resolvable from the repository (need Yaman or a measurement):**
+- B1 price of the hardware; B2 size of a PyTorch install on the Pi (measure or drop "200 MB"); B8 the data article's
+  definition of *mixed* (I found the folder name only); B15 look at `orange_bad/IMG_2560.jpg`; B24 the machine-readable
+  Pi benchmark file is on the Pi, not in the repository.

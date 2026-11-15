@@ -51,8 +51,8 @@ components that quantize badly (§2.2). MobileNetV3, which keeps them, lost 0.55
 speed, so that the network with the fewest operations was not the fastest on the device. `[TODO: this is an
 association, not an ablation; say so, or cite the per-layer evidence if the mac session has it.]`
 
-**Why pruning was expensive.** Removing 30 % of the channels halved the operations and cost `[TODO: one metric, see
-review note A3: 3.4 points of exact match / 5.1 points of quality macro-F1]`; 50 % cost about ten points. Three
+**Why pruning was expensive.** Removing 30 % of the channels halved the operations and cost 3.4 points of exact match;
+50 % cost 10.6 points (INT8 variants, Table 6.5), with the quality head losing the most. Three
 explanations are plausible and the experiments do not separate them: (a) a mobile backbone found by architecture
 search has little redundancy left; (b) the pruning was one-shot with a 10-epoch fine-tune, whereas iterative
 schedules and longer fine-tuning usually recover more; (c) magnitude importance was computed without regard to
@@ -64,8 +64,8 @@ recipe, on this backbone and dataset*, quantization dominates pruning. It is not
 processor or with several cameras; on the Raspberry Pi 5 they buy nothing that the application can use.
 
 **Measure on the target.** INT8 accuracy measured on the training machine's x86 CPU differed from the same
-measurement on ARM by up to 35 points (Table 6.6) `[TODO: explanation depends on review note A5 — U8S8 or S8S8
-files]`. Had the selection been made on those numbers, the thesis would have concluded that quantization destroys
+measurement on ARM by up to 35 points (Table 6.6). The files use signed 8-bit activations and weights, the setting ONNX Runtime
+recommends, and they were still wrong on an x86 CPU without VNNI instructions and correct on ARM. Had the selection been made on those numbers, the thesis would have concluded that quantization destroys
 the baseline CNN and the pruned models. The general lesson is methodological: accuracy after quantization is a
 property of the model *and* the kernel implementation, and belongs in the device benchmark, not in the training
 notebook.
@@ -90,8 +90,8 @@ right kind.
 
 **What the maps did and did not establish.** The maps stay on the fruit for the proposed model and wander to
 borders and grass for the baseline (Figure 6.6), and the quality map concentrates on visible defects. This is
-qualitative evidence from selected images. `[TODO: decide whether to add a quantitative check, e.g. share of map
-energy inside a fruit mask on a sample, or a deletion test; otherwise state plainly that the claim is qualitative.]`
+qualitative evidence from selected images; no quantitative test of the maps (for example the share of map energy
+inside a fruit mask, or a deletion test) was carried out, and the claim should be read accordingly.
 In particular the maps do not rule out the two shortcuts found in the audit (§3.2.1); the grayscale shortcut was
 addressed by augmentation, not verified by the maps. `[FIELD RESULT PENDING: do the maps of field failures show the
 model looking at the fruit and misjudging it, or looking at the background?]`
