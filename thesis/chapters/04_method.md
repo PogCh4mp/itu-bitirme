@@ -20,7 +20,7 @@ does not look like any fruit the network knows. Finally, the network's last feat
 two class-discriminative heatmaps, one for the predicted fruit and one for the predicted quality, which are overlaid
 on the crop and shown next to the decision in the dashboard.
 
-*Figure 4.1 — Processing pipeline from camera frame to decision and heatmaps.* `[TODO: draw]`
+![Figure 4.1 — Processing pipeline from camera frame to decision and heatmaps. Solid arrows: the prediction path; dashed: the energy check; dotted: the head weights reused by the closed-form heatmaps. `[TODO: tidy the layout]`](figures/fig4_1_pipeline.png)
 
 Two properties of this pipeline matter for the rest of the chapter. First, everything after the camera runs inside
 one ONNX Runtime session on the CPU: image normalisation is part of the exported graph, the heatmaps are computed from
