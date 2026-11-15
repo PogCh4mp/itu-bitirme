@@ -196,7 +196,11 @@ $$
 \mathrm{CAM}^{f}_{c} = \mathrm{ReLU}\Big(\sum_k W^{f}_{ck}\,A_k\Big)
 $$
 
-up to the positive constant $1/hw$, which disappears when the map is normalised for display. The quality heatmap is
+up to the positive constant $1/hw$, which disappears when the map is normalised for display. This is the class
+activation map of Zhou et al. (2016) passed through a ReLU; the Grad-CAM paper itself notes that Grad-CAM reduces to
+CAM for architectures that end in global average pooling and one linear layer (Selvaraju et al., 2017). The
+observation is not new. What is used here is its consequence for deployment: the two maps need only the head weights
+and the feature map, so they can be computed per head, from the exported INT8 graph, in any inference runtime. The quality heatmap is
 the same expression with $W^{q}$. Dropout is inactive at inference, and the ReLU6 / hard-swish non-linearities of the
 backbone are irrelevant because the derivative is taken with respect to $A$, which is *after* the last non-linearity.
 
@@ -220,7 +224,7 @@ agree to single-precision rounding (relative error at most 10⁻⁴ of the map's
 heatmaps add about 5 ms to a 7 ms prediction on the Pi 5 (Chapter 6), most of it the bilinear up-sampling of the
 7 × 7 map to display size and the colour overlay, not the matrix product itself.
 
-The advantage to claim is not computational. Back-propagating through one linear layer is cheap in any framework. The
+The advantage to claim is neither novelty of the formula nor computation. Back-propagating through one linear layer is cheap in any framework. The
 advantage is *runtime independence*: the same ONNX file, INT8-quantized, running in an inference-only engine or on an
 NPU, yields its own explanations. The price is a constraint on the architecture, linear heads directly on pooled
 features, which the two backbones used here satisfy and which many practical classifiers satisfy as well. The paper's

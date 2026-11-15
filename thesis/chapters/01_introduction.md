@@ -50,7 +50,7 @@ accuracy and 99.2 % quality accuracy. Four limitations of that work define the g
   How much this inflates the reported accuracy was not known.
 - **No deployment.** The model runs in a Keras session on a PC; there is no measurement of latency, memory or
   accuracy after compression, and no camera. "Edge" appears in the paper's future work, not in its results.
-- **Explanations need a training framework.** Grad-CAM is computed by back-propagation, which requires PyTorch or
+- **Explanations need a training framework.** Grad-CAM (Selvaraju et al., 2017) is computed by back-propagation, which requires PyTorch or
   TensorFlow on the serving machine. Inference-only runtimes for edge devices, and 8-bit integer models in
   particular, do not provide gradients, so the explanation method does not survive the deployment it is meant to
   accompany.
@@ -70,8 +70,9 @@ This thesis makes the following contributions. Each is supported by a measuremen
    after INT8 quantization, in a 3.8 MB file, at 6.9 ms per image on the Raspberry Pi 5, against 95.2 % for a faithful
    re-implementation of the baseline CNN.
 3. **Closed-form dual Grad-CAM and Grad-CAM++.** Because each head is linear in the globally pooled feature map, the
-   Grad-CAM weights are the head's own weights; both heatmaps are obtained from the network's outputs by one small
-   matrix product, without back-propagation. The explanations therefore run inside an inference-only runtime, on the
+   Grad-CAM weights are the head's own weights, the special case in which Grad-CAM reduces to CAM (Zhou et al., 2016;
+   Selvaraju et al., 2017); both heatmaps are obtained from the network's outputs by one small matrix product, without
+   back-propagation. The explanations therefore run inside an inference-only runtime, on the
    INT8 model, and would run unchanged on a neural accelerator. The result is verified against autograd Grad-CAM.
 4. **A compression study with device-side measurement.** Ten variants (two backbones and the baseline, each in FP32
    and INT8; two structured-pruning ratios) are compared on accuracy, size, operations and latency on the Pi. On this

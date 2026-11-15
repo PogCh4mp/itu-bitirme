@@ -59,7 +59,8 @@ similarity). Three findings changed the protocol.
 
 **Pre-augmented copies.** 4,752 images, 28 % of the dataset, are augmented copies of other images, recognisable by
 their file names (`IMG_..._01_27212.jpg` is a copy of `IMG_....jpg`) and by near-identical thumbnails: rotations,
-flips, brightness changes and grayscale conversions produced offline by the dataset's authors. Together with burst
+flips, brightness changes and grayscale conversions that were produced offline before publication (the data article
+describes 19,526 images for six fruits and does not mention these copies, so their origin is inferred from the files). Together with burst
 shots of the same fruit, the 17,097 files form only 6,272 distinct photographs. The largest group has 120 variants of
 one picture.
 

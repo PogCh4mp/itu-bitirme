@@ -275,6 +275,9 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   `/remote-control` needed. Project folder on the Mac moved to `~/Desktop/Academic/bitirme/archive/fruitqc` (venv rebuilt).
   Daily backup of `captures/` to GitHub branch `pi-data` (`backup_captures.sh` + `fruitqc-backup.timer`, 23:30; written by
   the Pi session on branch `pi-backup`, merged); first backup 8fd9d05 (19 rows, 61 files). Timer installed by Yaman the same day (first automatic run 23:30).
+- Nov 15: thesis drafts on the Mac: outline + chapters 1, 3, 4, 5, 6 (field parts pending), figures, `thesis/build.sh`;
+  dashboard EN/TR redesign deployed; progress-report PDF removed. A second Mac session ("helper", other account, terminal)
+  wrote Chapter 2 + `references.md` (41 verified entries, 27674a5) and proof-reads next (§10.7).
 
 ---
 
