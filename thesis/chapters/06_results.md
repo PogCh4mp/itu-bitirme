@@ -133,6 +133,26 @@ The calibration curves are shown in Figure 6.3. (Temperatures and ECE values are
 
 ![Figure 6.3 — Reliability diagrams of EfficientNet-Lite0 (FP32) before and after temperature scaling, as fitted by the notebook (unconstrained search).](figures/calibration_effnet_lite0.png)
 
+### 6.3.5 Is "no colour" a shortcut?
+
+Every grayscale image in FruitNet is a good pomegranate (§3.2.1), and the counter-measure, random grayscale on all
+classes during training (§4.3), was a design decision, not a result. It was tested directly: each of the 2,379 colour
+images in the test split was converted to grayscale and classified again by the deployed model (Table 6.4b). Had the
+network learned "no colour → good pomegranate", images of the other fourteen classes would have flipped to that class.
+
+**Table 6.4b — Deployed model (INT8, ARM) on colour test images and on the same images converted to grayscale.**
+
+| images | both right, colour | both right, grayscale | fruit right, grayscale | grayscale answer "pomegranate / good" |
+|---|---:|---:|---:|---:|
+| 1,635 of the fourteen other classes | 99.6 % | 99.0 % | 99.1 % | 0.1 % (2 images) |
+| 744 colour good pomegranates | 99.1 % | 98.9 % | 99.9 % | 98.9 % |
+| all 2,379 | 99.5 % | 98.9 % | 99.4 % | – |
+
+Two of 1,635 images flipped to good pomegranate, both good apples. Removing colour costs 0.6 points of exact match
+overall, and the fruit is still named correctly 99.4 % of the time, including lime against orange, which differ mainly
+in colour; the network therefore relies on shape and skin texture as well as hue. The shortcut was not learned. Per-class
+numbers are in `report/results/grayscale_shortcut.md`, produced by `report/grayscale_shortcut.py`.
+
 ## 6.4 Compression: quantization vs. pruning
 
 **Table 6.5 — Compression ladder. Accuracy on the test split measured on an ARM CPU; latency on the Raspberry Pi 5
@@ -168,7 +188,8 @@ Figure 6.4 plots the same ten variants. Three findings:
 3. **INT8 accuracy must be measured on the target architecture.** Table 6.6 shows the same INT8 files (S8S8 QDQ,
    checked) evaluated on the Colab x86 CPU without VNNI and on ARM. On x86 the baseline CNN falls to 60.9 % and the pruned EfficientNets to
    84.8 % and 68.5 %, numbers that would have led to the wrong conclusions about both quantization and pruning. The
-   ARM numbers are the ones a Raspberry Pi actually produces.
+   ARM numbers are the ones a Raspberry Pi actually produces. The collapse is observed, not explained: the files use
+   signed 8-bit activations and weights (§4.6.1), and no experiment here isolates which x86 kernel saturates.
 
 **Table 6.6 — INT8 exact match of the same ONNX files on an x86 CPU without VNNI (Colab) and on ARM.**
 

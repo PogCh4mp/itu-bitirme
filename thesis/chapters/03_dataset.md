@@ -91,7 +91,7 @@ The preparation script (`data_prep/prepare_data.py`) builds a clean working copy
 
 Grayscale images are kept, because they are genuine photographs and the test set should resemble the published
 dataset; the shortcut is neutralised on the training side instead, by applying random grayscale to all classes
-(§4.3).
+(§4.3); §6.3.5 tests that this worked.
 
 ### 3.2.3 Why the split matters, and how much
 
