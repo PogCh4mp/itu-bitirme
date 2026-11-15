@@ -100,7 +100,7 @@ network. Three of its choices recur in the literature and in §4.6.1:
   warns that the unsigned-activation format (U8S8) can suffer from saturation on x86-64 CPUs with AVX2 or AVX-512
   but without VNNI, a problem that does not exist on ARM (ONNX Runtime developers, n.d.). Section 6.4 reports a
   related observation made in this work: INT8 accuracies measured on such an x86 CPU were far below those of the
-  same files on ARM.
+  same files on ARM, even though the files use the recommended S8S8 types.
 
 Architecture matters as well. The EfficientNet-Lite release reports that removing squeeze-and-excitation and swish
 was what made the family quantize well (Liu, 2020), which is consistent with the larger INT8 loss measured for

@@ -233,3 +233,58 @@ If it is non-zero, report the count without it and say so.
 - B1 price of the hardware; B2 size of a PyTorch install on the Pi (measure or drop "200 MB"); B8 the data article's
   definition of *mixed* (I found the folder name only); B15 look at `orange_bad/IMG_2560.jpg`; B24 the machine-readable
   Pi benchmark file is on the Pi, not in the repository.
+
+---
+
+# Third pass (2026-11-15, against commit `1fe5cb5`): consistency sweep over chapters 00–08
+
+Method: a script extracted every table/figure definition and reference, every §-reference, every (Author, year) and
+every image link from `chapters/0*.md`, and printed every occurrence of the recurring numbers with context; the
+figures were opened and compared with the tables.
+
+## Result in one paragraph
+
+All §-references point to existing sections. Every (Author, year) in the nine files is in `references.md` (51
+distinct citation strings, all matched). All image links resolve. The recurring numbers now agree everywhere:
+pruning cost 3.4 / 10.6 (00, 01, 06, 07, 08), x86 gap "up to 35 points" (00, 01, 07, 08), 2.9× / 3.5× / 1.6× (00, 01,
+06, 07, 08), 24.3 ms and 11.3 ms (04, 06, 07, 08), 75.1 % and "half a point" (00, 01, 03, 06, 07, 08), 95.2 % and the
+4.3-point gap (00, 01, 06, 07, 08), 921 groups (06, 07), 19,526 / 17,097 / 2,429 (02, 03, 08), ECE 0.081 / 0.061 (06),
+0.83 (04, 06), 28 tests (05). The items below are what is still inconsistent.
+
+## D. Still inconsistent or broken
+
+| # | Where | Issue | Suggested fix |
+|---|---|---|---|
+| D1 | **Figure 6.4** (`figures/compression.png`) | The figure plots the **x86 (Colab) INT8 accuracies**, not the ARM ones: it shows `effnet_lite0_int8` at 0.97, `paper_cnn_int8` at 0.61, `p30_int8` at 0.85, `p50_int8` at 0.685 (the values of `compression.md`), and INT8 slower than FP32. Table 6.5 next to it says 99.4, 95.5, 96.1, 88.8 and INT8 2.9× faster. The caption warns only about the latency axis. A reader who looks at the figure concludes the opposite of the text. | Regenerate the figure from `report/results/all_models.csv` (ARM accuracy) and the Pi latencies of `benchmark_summary.md`; or, until then, remove it from Chapter 6 and keep it only as an illustration of Table 6.6 with a caption that says "as measured on the x86 training machine: both axes are misleading, see Table 6.6". |
+| D2 | Figures 6.1 and 6.3 captions, "of the deployed model" | `train_fruitqc.py` (comment at the report section, line 1046) produces the confusion matrices and reliability diagrams "for the deployed family's **FP32** model". The deployed model is INT8. The differences are small (FP32 has 14 test errors, INT8 16) but the captions are not exact. | "…of EfficientNet-Lite0 (FP32; the INT8 model differs by two test images)", or regenerate Figure 6.1 from `report/results/confusion_deployed.json`, which is the INT8 model on ARM. |
+| D3 | §4.5.4 | "(Figure 6.x)" is a placeholder. | "(Figure 6.5)". |
+| D4 | §4.6.1 | "calibration on 256 training images (17 per class, 255 in all)" contradicts itself. | "calibration on 255 training images (17 per class)". |
+| D5 | §6.3.1, §6.4 finding 1, 00, 07, 08: "0.08 points" and "0.55 points" | Table 6.5 now shows these rows as 0.1 and (MobileNetV3) a value relative to **EfficientNet-Lite0** FP32. 0.08 is exact (2 of 2,565 images: 14 → 16 errors). 0.55 for MobileNetV3 is `compression.md`'s largest-of-three drop measured on **x86** relative to EfficientNet-Lite0 FP32; MobileNetV3's own ARM exact match goes 99.5 → 98.9. | Say "0.08 points (two test images)" once; for MobileNetV3 say "0.6 points of exact match (99.5 → 98.9 %, Table 6.5)" in 06 and 07. |
+| D6 | 00, 01, 06, 08: "10.6 points" for 50 % pruning | 10.6 is the INT8 variant (88.8 %); the FP32 pruned model loses 10.0 (89.5 %). 3.4 is the same for both. Only Chapter 7 says "INT8 variants". | Add "(INT8 variants)" or "(10.0 before quantization)" at the first mention in 06; the others can stay. |
+| D7 | §6.1 vs. §1.3 | §1.3 now says the paper reports on a 20 % part "which it calls the test set"; §6.1 says "on its own validation set". | Same wording in both ("its 20 % evaluation split"). |
+| D8 | §5.3 "onnxruntime 1.30–1.32" | `report/results/run_info.json` records 1.31.0 for the ARM re-evaluation; the Pi has 1.30.0. No file records 1.32. | "1.31 on the laptop, 1.30 on the Pi", unless a 1.32 run exists. |
+| D9 | Citations "Liu (2020)" and "Liu et al. (2020)" | Two different works by different first authors named Liu in the same year (R. Liu, the EfficientNet-Lite blog post; W. Liu et al., energy score). | Author–year styles disambiguate with initials: "R. Liu (2020)" and "W. Liu et al. (2020)". Affects 02, 04, 06, 07. |
+| D10 | `references.md` | Loshchilov & Hutter (2019) is listed but not cited in any chapter. | Cite it at "AdamW" in §4.3, or delete the entry. |
+
+## E. Floats that are never referenced from the text
+
+A table or figure should be mentioned in the running text at least once.
+
+- Never referenced: **Figure 3.1**, **Table 3.2** (pending), **Figure 3.2** (pending), **Table 5.1**, **Table 6.3**,
+  **Figure 6.1**, **Figure 6.4**. Add "(Table 6.3)", "(Figure 6.1)" etc. to the sentence that discusses each.
+- Files in `thesis/figures/` not used by any chapter: `augmentation.png`, `training_effnet_lite0.png`,
+  `training_paper_cnn.png`. Suggested places are in `thesis/figures/README.md`.
+
+## F. Open marks per file at `1fe5cb5`
+
+| file | [TODO] | [FIELD RESULT PENDING] |
+|---|---:|---:|
+| 00_abstract | 0 | 1 |
+| 01_introduction | 0 | 1 |
+| 02_background | 0 | 1 |
+| 03_dataset | 1 | 2 |
+| 04_method | 2 | 0 |
+| 05_experimental_setup | 2 | 2 |
+| 06_results | 0 | 2 |
+| 07_discussion | 7 | 11 |
+| 08_conclusion | 1 | 4 |
