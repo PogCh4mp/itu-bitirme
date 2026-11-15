@@ -91,7 +91,7 @@ errors are, and they are of the safe kind. Bad fruit is caught 99.9 % of the tim
 some good fruit being called bad (bad precision 98.6 %); good↔bad swaps are 0.57 % of the good and bad images.
 The asymmetry is what the checkpoint-selection rule of §4.3 asks for.
 
-*Figure 6.1 — Confusion matrices of the deployed model, fruit and quality.* (`confusion_effnet_lite0.png`)
+![Figure 6.1 — Confusion matrices of the deployed model, fruit and quality.](figures/confusion_effnet_lite0.png)
 
 ### 6.3.3 The sixteen errors
 
@@ -113,7 +113,7 @@ Figure 6.2:
 Counting photographs rather than files, the error rate is 7 photographs in 921 groups. None of the errors is a swap
 between two sound fruits, and none lets a clearly rotten fruit through.
 
-*Figure 6.2 — The sixteen test errors with the model's answer and confidence.* (`report/results/mistakes.jpg`)
+![Figure 6.2 — The sixteen test errors with the model's answer and confidence.](figures/fig6_2_mistakes.jpg)
 
 ### 6.3.4 Calibration
 
@@ -128,8 +128,7 @@ correct answer still has a joint confidence of at least 0.83 on validation, and 
 its meaning. The calibration curves are shown in Figure 6.3. `[TODO: ECE of the deployed model with T floored at 1,
 and of the next training run, whose search is restricted to T ≥ 1]`
 
-*Figure 6.3 — Reliability diagrams of the deployed model before and after temperature scaling.*
-(`calibration_effnet_lite0.png`)
+![Figure 6.3 — Reliability diagrams of the deployed model before and after temperature scaling.](figures/calibration_effnet_lite0.png)
 
 ## 6.4 Compression: quantization vs. pruning
 
@@ -177,8 +176,7 @@ Three findings:
 | EffNet-Lite0 pruned 30 % | 84.8 % | 96.1 % |
 | EffNet-Lite0 pruned 50 % | 68.5 % | 88.8 % |
 
-*Figure 6.4 — Accuracy vs. latency of all ten variants, and the compression ladder of the deployed family.*
-(`compression.png`; the latency axis of this figure is the training machine's and is indicative only; Table 6.5 has the Pi's)
+![Figure 6.4 — Accuracy vs. latency of all ten variants, and the compression ladder of the deployed family. The latency axis is the training machine's and is indicative only; Table 6.5 has the Pi's.](figures/compression.png)
 
 ## 6.5 Latency and resources on the Raspberry Pi 5
 
@@ -247,10 +245,9 @@ Among the errors of §6.3.3, the quality map of the mis-graded pomegranate conce
 model gives a reason an inspector could check; the lime-called-orange error has a diffuse fruit map, consistent with
 its low confidence.
 
-*Figure 6.5 — Dual heatmaps on test images: crop, fruit Grad-CAM, quality Grad-CAM, quality Grad-CAM++.*
-(`gradcam_gallery_effnet_lite0.png`)
+![Figure 6.5 — Dual heatmaps on test images: crop, fruit Grad-CAM, quality Grad-CAM, quality Grad-CAM++.](figures/gradcam_gallery_effnet_lite0.png)
 
-*Figure 6.6 — Baseline CNN vs. proposed model on the same images.* (`gradcam_paper_vs_ours.png`)
+![Figure 6.6 — Baseline CNN vs. proposed model on the same images.](figures/gradcam_paper_vs_ours.png)
 
 ### 6.6.3 Grad-CAM vs. Grad-CAM++
 

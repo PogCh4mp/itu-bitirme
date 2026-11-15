@@ -48,7 +48,7 @@ training and evaluation decisions of Chapter 4:
 | pomegranate | bad | 817 | 179 | 191 | 1,187 |
 | **total** | | **11,999** | **2,533** | **2,565** | **17,097** |
 
-*Figure 3.1 — One example per class (five fruits × good / mixed / bad).* `[TODO: figure from demo_photos/]`
+![Figure 3.1 — One held-out test image per class (rows: fruits; columns: good, mixed, bad).](figures/fig3_1_class_examples.png)
 
 ## 3.2 Data audit and the leak-free split
 
