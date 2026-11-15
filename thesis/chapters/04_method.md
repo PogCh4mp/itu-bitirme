@@ -20,7 +20,7 @@ does not look like any fruit the network knows. Finally, the network's last feat
 two class-discriminative heatmaps, one for the predicted fruit and one for the predicted quality, which are overlaid
 on the crop and shown next to the decision in the dashboard.
 
-![Figure 4.1 — Processing pipeline from camera frame to decision and heatmaps. Solid arrows: the prediction path; dashed: the energy check; dotted: the head weights reused by the closed-form heatmaps. `[TODO: tidy the layout]`](figures/fig4_1_pipeline.png)
+![Figure 4.1 — Processing pipeline from camera frame to decision and heatmaps. Solid arrows: the prediction path; dashed: the energy check; dotted: the head weights reused by the closed-form heatmaps.](figures/fig4_1_pipeline.png)
 
 Two properties of this pipeline matter for the rest of the chapter. First, everything after the camera runs inside
 one ONNX Runtime session on the CPU: image normalisation is part of the exported graph, the heatmaps are computed from
@@ -332,6 +332,17 @@ conditions (session, light, background), the camera source, the model variant an
 (Grad-CAM or Grad-CAM++, overlay opacity, uncertainty threshold, unfamiliar check), and a language switch
 (English / Turkish). The camera is owned by one background thread shared by all browser tabs, so two people can watch
 the same camera without interfering with each other's captures.
+
+Figure 4.3 shows the result screen of the guided loop for a mixed batch of oranges, and Figure 4.4 the same screen for a
+frame that shows only an empty counter top, which the energy check reports as UNFAMILIAR instead of naming a fruit.
+Further screens (preview, label form, live mode) are in Appendix C.
+
+![Figure 4.3 — Guided capture, result screen: the crop the model saw, the fruit and quality heatmaps, the action card
+with calibrated confidences, the probability bars, timings and the energy score, and the operator's three answers.
+Input: a FruitNet test image of a mixed orange batch served through the folder source.](figures/screens/c2_result_inspect.jpg)
+
+![Figure 4.4 — The same screen for a frame without fruit (an empty counter top): the energy score (−1.59) is above the
+deployed model's limit (−2.35), so the action is UNFAMILIAR although the classifier's best guess is "banana, good".](figures/screens/c4_result_unfamiliar.jpg)
 
 ### 4.8.3 Field-data pipeline
 
