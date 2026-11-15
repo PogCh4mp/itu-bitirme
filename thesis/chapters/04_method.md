@@ -293,7 +293,7 @@ be re-judged on field data, where genuine fruit may score higher than on FruitNe
 
 ### 4.8.1 Hardware and software
 
-The target is a Raspberry Pi 5 (4 × Cortex-A76 at 2.4 GHz, 8 GB RAM) with a Raspberry Pi camera on the CSI connector,
+The target is a Raspberry Pi 5 (4 × Cortex-A76 at 2.4 GHz) with a Raspberry Pi camera on the CSI connector,
 running Raspberry Pi OS (Debian 13, aarch64) and Python 3.13. Inference uses ONNX Runtime's CPU execution provider
 with three intra-op threads, leaving one core for the camera thread and the web interface. The whole application
 depends on ONNX Runtime, NumPy, Pillow, Picamera2 and Streamlit; no deep-learning framework is installed. It runs as
