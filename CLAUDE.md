@@ -355,12 +355,14 @@ second set may be needed after the camera upgrade because of the colour cast.
 
 | Session | Owns (only these files) | Tasks |
 |---|---|---|
-| **Terminal session** (second account, `claude` in `~/Desktop/Academic/bitirme`) | `thesis/chapters/02_background.md`, `thesis/references.md` (or `.bib`) | Chapter 2 with **verified** citations (search the web, record DOI/URL for each; no invented references); then Chapter 7 skeleton (`07_discussion.md`) |
+| **Terminal session = "helper"** (second account, `claude` in `~/Desktop/Academic/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
 | **Desktop-app session** ("mac") | `thesis/figures/`, `thesis/build.sh` (pandoc), `thesis/chapters/01,03,04,05,06`, `thesis_outline.md`, this file | Figures 3.1 / 4.1 / dashboard screenshots, pandoc build, edits to the written chapters from Yaman's feedback, §6.7–6.8 when field data arrives |
 | **Pi session** (`pi-fruitqc`) | `pi_app/` only | field log analysis, benchmarks (§10.6 tasks 3, 4, 6, 9) |
 
 Rules: pull before you start (`git pull`), commit only your own files, push after each finished piece; if you must
-touch another session's file, say so in the commit message and tell Yaman. Both Mac sessions may message each other
+touch another session's file, say so in the commit message and tell Yaman. The mac session coordinates: when two tasks
+collide, the mac session's plan wins; the helper works on a branch (`helper/<topic>`) for anything under `pi_app/` or
+`training/`, and the mac session merges. Both Mac sessions may message each other
 (ListAgents / SendMessage) to hand over facts, not to delegate blocked actions.
 
 ---
