@@ -44,7 +44,7 @@ $\hat y^{q}$:
   42): each resample draws groups with replacement and re-weights their images, so that the 120 copies of one
   photograph move together.
 
-Targets set before training, used only to check that the deployed model is fit for purpose: fruit macro-F1 ≥ 0.97,
+Design targets, used only to check that the deployed model is fit for purpose: fruit macro-F1 ≥ 0.97,
 quality macro-F1 ≥ 0.90, bad recall ≥ 0.95, good↔bad swap ≤ 1 %.
 
 Model cost is reported as parameters, multiply-accumulate operations for one 224 × 224 image (counted with

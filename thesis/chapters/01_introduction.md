@@ -44,10 +44,11 @@ output heads, fruit and quality, on a subset of FruitNet (apple, banana, guava a
 demonstrates it in a Streamlit application with image upload and Grad-CAM visualisations. It reports 97.7 % fruit
 accuracy and 99.2 % quality accuracy. Four limitations of that work define the gap this thesis addresses.
 
-- **Evaluation protocol.** The paper splits the images at random into 80 % training and 20 % validation and reports
-  results on the validation set that was also used to choose the model. FruitNet contains thousands of pre-augmented
-  copies and burst shots, so a random split places near-duplicates of most validation images in the training set.
-  How much this inflates the reported accuracy was not known.
+- **Evaluation protocol.** The paper splits the images at random into 80 % for training and 20 % for evaluation and
+  reports its results on that 20 %, which it calls the test set but which was also the set used to choose the model;
+  there is no third, untouched split. FruitNet contains thousands of pre-augmented copies and burst shots, so a random
+  split places near-duplicates of most evaluation images in the training set (75.1 % of them in a random split of the
+  images used in this thesis). How much this inflates the reported accuracy was not known.
 - **No deployment.** The model runs in a Keras session on a PC; there is no measurement of latency, memory or
   accuracy after compression, and no camera. "Edge" appears in the paper's future work, not in its results.
 - **Explanations need a training framework.** Grad-CAM (Selvaraju et al., 2017) is computed by back-propagation, which requires PyTorch or
@@ -75,7 +76,7 @@ This thesis makes the following contributions. Each is supported by a measuremen
    back-propagation. The explanations therefore run inside an inference-only runtime, on the
    INT8 model, and would run unchanged on a neural accelerator. The result is verified against autograd Grad-CAM.
 4. **A compression study with device-side measurement.** Ten variants (two backbones and the baseline, each in FP32
-   and INT8; two structured-pruning ratios) are compared on accuracy, size, operations and latency on the Pi. On this
+   and INT8, and two structured-pruning ratios of the deployed backbone, again each in FP32 and INT8) are compared on accuracy, size, operations and latency on the Pi. On this
    task INT8 quantization is nearly free in accuracy and worth a threefold speed-up, while structured pruning costs
    3.4 points (30 % of channels) and 10.6 points (50 %) of exact-match accuracy; and INT8 accuracy measured on an x86 CPU without VNNI instructions is shown to be misleading by up to
    35 points, so that all INT8 results are measured on ARM.

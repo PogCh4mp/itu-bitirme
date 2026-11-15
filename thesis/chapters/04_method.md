@@ -106,7 +106,7 @@ grayscale with probability 0.1, and Gaussian blur with probability 0.2. Random g
 reason found in the data audit: every grayscale photo in FruitNet is a good pomegranate, so without this augmentation
 "grayscale" would be a shortcut feature for that class.
 
-**Recipe "paper."** Adam with a triangular cyclic learning rate between 10⁻⁵ and 10⁻³ (step size 2000 iterations),
+**Recipe "paper."** Adam with a triangular cyclic learning rate (Smith, 2017) between 10⁻⁵ and 10⁻³ (step size 2000 iterations),
 batch size 32, 50 epochs, no early stopping, loss weights (1.5, 1.0), and the paper's Keras-style augmentation:
 rotation ±40°, shifts of 20 %, shear 0.2 rad, zoom 0.7–1.3, flips, brightness 0.7–1.3 and a per-channel shift of
 ±20 intensity levels.
@@ -173,9 +173,9 @@ $$
 
 Computing $\partial z_c / \partial A$ needs automatic differentiation, which is a facility of training frameworks
 (PyTorch, TensorFlow). Inference engines for edge devices, ONNX Runtime, TensorFlow Lite, the vendor runtimes of
-neural accelerators, do not provide it, and INT8 graphs have no meaningful gradients at all. This is why the baseline
-system, and most "explainable" demonstrators, run the full training framework on the serving machine. On a Raspberry
-Pi that means a 200 MB dependency, a slower runtime, and no path to an accelerator.
+neural accelerators, do not expose gradients, and a graph of integer operations is not differentiable in the usual
+sense. The baseline system therefore computes its heatmaps in the training framework on the serving machine. On a
+Raspberry Pi that means a large extra dependency, a slower runtime, and no path to an accelerator.
 
 ### 4.5.2 The closed form
 
@@ -213,16 +213,21 @@ a^{c}_{k} = \frac{g_k^{2}}{2 g_k^{2} + S_k\, g_k^{3}}, \qquad
 \alpha^{c}_{k} = hw \cdot a^{c}_{k}\cdot \mathrm{ReLU}(g_k),
 $$
 
-again a function of the head matrix and the feature map only. Both maps are therefore produced by one small matrix
+again a function of the head matrix and the feature map only. These are the Grad-CAM++ expressions for an exponential
+output, $Y_c = \exp(z_c)$, the case in which the higher derivatives are powers of the first (§2.5); a small constant
+(10⁻⁷) is added to the denominator in the implementation so that a channel with $g_k = 0$ contributes zero instead of
+an undefined value. Both maps are therefore produced by one small matrix
 product per head, from two quantities the inference engine already provides: the `features` output of the graph and
 the head weights, which are stored next to the model as a small NumPy file (`*_heads.npz`).
 
 ### 4.5.3 Verification and cost
 
 During training the closed-form map is checked against the autograd implementation on validation images; the two
-agree to single-precision rounding (relative error at most 10⁻⁴ of the map's peak, checked for every class, head and method). On the device the two
-heatmaps add about 5 ms to a 7 ms prediction on the Pi 5 (Chapter 6), most of it the bilinear up-sampling of the
-7 × 7 map to display size and the colour overlay, not the matrix product itself.
+agree to single-precision rounding (relative error at most 10⁻⁴ of the map's peak, checked for every class, head and method). Three figures for the
+cost of the heatmaps appear in this thesis and measure different things. Computing both maps adds 4.4 ms to the 6.9 ms
+prediction on the Raspberry Pi 5 (11.3 ms per frame in the live loop). Drawing them, that is, up-sampling the 7 × 7
+maps to display size, colour-mapping and blending two overlays, brings the full per-frame path to 24.3 ms (Table 6.7).
+On the x86 training machine the maps alone add 0.5 ms (Table 6.8).
 
 The advantage to claim is neither novelty of the formula nor computation. Back-propagating through one linear layer is cheap in any framework. The
 advantage is *runtime independence*: the same ONNX file, INT8-quantized, running in an inference-only engine or on an
@@ -279,7 +284,8 @@ than FP32 on an x86 laptop and three times faster on ARM; the Pi's own benchmark
 ## 4.7 Unfamiliar-image check
 
 A classifier trained on five fruits answers "one of the five" for every input, including an empty table or a wall. The
-softmax confidence does not reliably reveal this, and after calibration even less so. The system therefore uses the
+softmax confidence does not reliably reveal this (Hendrycks & Gimpel, 2017; Liu et al., 2020), and temperature
+scaling, which is fitted on in-distribution images only, is not designed to. The system therefore uses the
 energy score of Liu et al. (2020) on the fruit logits,
 
 $$

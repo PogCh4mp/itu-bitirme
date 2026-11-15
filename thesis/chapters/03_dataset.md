@@ -14,14 +14,15 @@ several fruits of both qualities together. Five fruits are used here, matching t
 orange and pomegranate. The sixth fruit, guava, is present in the archive and was not used. The dataset's folders
 labelled "Lemon" contain the lime class; they are mapped to *lime* throughout.
 
-After the cleaning described in §3.2 the working copy holds 17,097 images in 15 classes (five fruits × three
-qualities). Table 3.1 gives the class counts and the split. Three properties of the distribution shape the
+The archive holds 19,526 images; the five fruits used here account for 17,097 of them (the remaining 2,429 are
+guava). The preparation of §3.2 removes none: it relabels, resizes the oversized images and groups near-duplicates,
+so the working copy has the same 17,097 images in 15 classes (five fruits × three qualities). Table 3.1 gives the class counts and the split. Three properties of the distribution shape the
 training and evaluation decisions of Chapter 4:
 
 - **Class imbalance.** Good pomegranate alone is 5,940 images, 35 % of the dataset; the five *mixed* classes together
   are 926 images, 5 %. The smallest class, apple/mixed, has 113 images. Balanced sampling (§4.3) compensates during
   training; macro-averaged F1 is reported next to accuracy so that the small classes count.
-- **Resolution.** The native size is 256 pixels on the long side (median 256 × 256). A few hundred images are much
+- **Resolution.** The native size is 256 pixels on the long side (median 256 × 256; the data article lists the mixed-quality images as 256 × 192). A few hundred images are much
   larger, up to 8000 × 6000, and all of them belong to one class (see §3.2).
 - **Mixed images are different pictures.** Good and bad images typically show one fruit on a table or in a hand;
   mixed images show a heap, often on grass or on a blue sheet. Background is therefore a possible shortcut for the
@@ -94,7 +95,8 @@ dataset; the shortcut is neutralised on the training side instead, by applying r
 
 ### 3.2.3 Why the split matters, and how much
 
-The baseline paper, like most work on FruitNet, draws a random stratified split of the image files. With 28 %
+The baseline paper draws a random stratified split of the image files, and none of the FruitNet studies reviewed in
+§2.7 reports keeping near-duplicates on one side of its split. With 28 %
 augmented copies and many bursts, a random split places a near-twin of most test images in the training set: in the
 random split used for experiment E4 of this thesis, 75.1 % of the test images have a near-duplicate in train. Such a
 test set partly measures memorisation.
@@ -161,6 +163,6 @@ fallback, and this is reported as such.
 The field images differ from the training distribution in ways that are expected to cost accuracy and that the field
 study is designed to expose: a different sensor and colour rendering (the current module has no infrared filter, see
 §4.8.1); a fixed camera distance and viewpoint instead of hand-held framing; indoor light; local fruit varieties
-(for example paler pomegranates than the Indian ones in FruitNet); and a 640 × 480 source frame cropped to 480 × 480
+(the pale pomegranate of §6.8 is one example); and a 640 × 480 source frame cropped to 480 × 480
 rather than a 256-pixel photograph. The first observations on the camera, before any fine-tuning, are reported in
 §6.8.

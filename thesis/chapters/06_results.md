@@ -60,8 +60,10 @@ dataset is the absence of a cross-session test, which §6.8 addresses.
 
 EfficientNet-Lite0 was chosen as the family to deploy. The two pretrained backbones tie on accuracy; MobileNetV3 has
 fewer MACs but, as §6.4 shows, loses 0.6 points under INT8 quantization and is slower than EfficientNet-Lite0 INT8 on
-the Pi's CPU, because its hard-swish and squeeze-and-excitation layers do not map onto fast integer kernels. Within
-the EfficientNet-Lite0 family the selection rule of §4.6.3 (fewest MACs within one point of the FP32 model, INT8
+the Pi's CPU. No ablation was run to isolate the cause; the result is consistent with the reason EfficientNet-Lite
+removed squeeze-and-excitation and swish in the first place (Liu, 2020). The notebook, which ran on an x86 CPU,
+recommended the FP32 model, because INT8 appeared 2.7 points worse there; the re-evaluation on ARM reversed that
+choice. Within the EfficientNet-Lite0 family the selection rule of §4.6.3 (fewest MACs within one point of the FP32 model, INT8
 preferred) picks the unpruned INT8 model: 3.8 MB, 99.4 % both-right, 0.08 points below FP32.
 
 ### 6.3.2 Accuracy per class
@@ -120,13 +122,14 @@ between two sound fruits, and none lets a clearly rotten fruit through.
 Before temperature scaling the two heads are under-confident rather than over-confident on the test split: the
 expected calibration error (ECE, 15 bins) is 0.081 for fruit and 0.061 for quality, with almost all errors in the
 direction of predicting, say, 90 % when the answer is right 99 % of the time. Label smoothing, which pulls training
-targets towards uniform, is the usual cause. Temperature scaling as originally fitted (unconstrained search, §4.4.1)
+targets towards uniform, is known to change a network's calibration (Müller et al., 2019) and is the likely cause. Temperature scaling as originally fitted (unconstrained search, §4.4.1)
 brought the ECE to 0.0002 and 0.005, but it did so with temperatures of 0.20 and 0.39, which sharpen every answer,
 including the answers on images that are not fruit at all. The deployed engine floors both temperatures at 1.0, so
 the deployed probabilities are the under-confident raw ones. For the sorting decision this is the safe direction: a
 correct answer still has a joint confidence of at least 0.83 on validation, and the UNCERTAIN threshold of 0.5 keeps
-its meaning. The calibration curves are shown in Figure 6.3. `[TODO: ECE of the deployed model with T floored at 1,
-and of the next training run, whose search is restricted to T ≥ 1]`
+its meaning. With both temperatures floored at 1.0 the deployed probabilities are the raw ones, with an ECE of 0.081
+(fruit) and 0.061 (quality) on the test split; the next training run restricts the search to T ≥ 1 from the start.
+The calibration curves are shown in Figure 6.3. (Temperatures and ECE values are from the run's `bundle.json`.)
 
 ![Figure 6.3 — Reliability diagrams of the deployed model before and after temperature scaling.](figures/calibration_effnet_lite0.png)
 
@@ -153,7 +156,7 @@ Three findings:
 1. **INT8 quantization is almost free in accuracy and large in speed.** EfficientNet-Lite0 loses 0.08 points and
    becomes 2.9× faster (19.7 → 6.9 ms) and 3.5× smaller (13.5 → 3.8 MB). The baseline CNN loses nothing (its
    INT8 result is 0.3 points *higher*, within noise). MobileNetV3 loses 0.55 points and gains only 1.6× in speed,
-   the consequence of hard-swish and squeeze-and-excitation under integer arithmetic; this is why EfficientNet-Lite0,
+   consistent with the layers EfficientNet-Lite removed for exactly this reason (§6.3.1); this is why EfficientNet-Lite0,
    not the model with the fewest MACs, is the one deployed.
 2. **Structured pruning costs far more than it saves.** Removing 30 % of the channels halves the MACs but costs
    3.4 points of exact match even after fine-tuning (5.1 points of quality macro-F1, the metric that suffers most);
@@ -192,7 +195,9 @@ Three findings:
 | MobileNetV3-Large INT8 | 8.9 | 9.4 | 113 | 26.0 | 93 |
 | FruitQ-GradeX CNN FP32 | 19.3 | 22.3 | 52 | – | 94 |
 | FruitQ-GradeX CNN INT8 | 7.6 | 8.2 | 131 | – | 88 |
+| EffNet-Lite0 pruned 30 % FP32 | 11.2 | 13.4 | 90 | 28.2 | 96 |
 | EffNet-Lite0 pruned 30 % INT8 | 4.5 | 5.2 | 221 | 21.3 | 87 |
+| EffNet-Lite0 pruned 50 % FP32 | 7.7 | 9.2 | 130 | 24.9 | 89 |
 | EffNet-Lite0 pruned 50 % INT8 | 3.6 | 3.7 | 281 | 21.1 | 86 |
 
 The deployed model predicts in 6.9 ms (p95 7.5 ms), i.e. 144 frames per second on one image at a time, in 93 MB of
@@ -216,12 +221,13 @@ The closed-form fruit and quality maps of §4.5 were compared with autograd Grad
 images for every class, head and method; the maximum deviation is at the level of single-precision rounding
 (relative error ≤ 10⁻⁴ of the map's peak). Table 6.8 compares the cost of obtaining explanations in the two systems.
 
-**Table 6.8 — Cost of one prediction with two heatmaps (x86 CPU, batch 1).**
+**Table 6.8 — Cost of one prediction with two heatmaps (x86 CPU, batch 1). The rows are two different networks in
+two different runtimes; the table shows that the overhead of the maps is small in both, not which system is faster.**
 
 | system | runtime | prediction (ms) | prediction + both heatmaps (ms) | heatmap overhead (ms) | works with INT8 / accelerators |
 |---|---|---:|---:|---:|---|
-| FruitQ-GradeX CNN, back-propagated Grad-CAM | PyTorch (autograd required) | 11.4 | 13.3 | 1.9 | no |
-| EfficientNet-Lite0, closed-form Grad-CAM | ONNX Runtime (inference only) | 4.0 | 4.6 | 0.5 | yes |
+| FruitQ-GradeX CNN, back-propagated Grad-CAM | PyTorch (autograd required) | 11.39 | 13.26 | 1.87 | no |
+| EfficientNet-Lite0, closed-form Grad-CAM | ONNX Runtime (inference only) | 4.03 | 4.56 | 0.54 | yes |
 
 The overhead of the heatmaps themselves is small in both systems, as expected (§4.5.3); the difference that matters is
 the column on the right. The proposed system produces its explanations from an INT8 graph in an inference-only
@@ -280,6 +286,7 @@ This section will report, for the deployed model and for the model fine-tuned on
   upgrade.
 
 The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave a first
-indication of the domain gap: the deployed model was right on 9 of them, with a pale local pomegranate repeatedly
+indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, with a pale
+local pomegranate repeatedly
 called "apple" at high confidence. These captures predate the UNFAMILIAR check and the temperature floor and are
 reported here only as motivation; the field numbers of this section come from the protocol of §3.3.
