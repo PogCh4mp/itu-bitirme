@@ -248,7 +248,7 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 | EffNet-Lite0 pruned 30 % int8 | 2.0 MB | 96.1 % | 0.980 | 0.948 | 98.4 % | 4.5 |
 | EffNet-Lite0 pruned 50 % int8 | 1.2 MB | 88.8 % | 0.925 | 0.888 | 96.6 % | 3.6 |
 
-- INT8: −0.03 to −0.6 points on ARM, ~3× faster, ~3.5× smaller. Pruning: about −3.4 (30 %) and −10 (50 %) points.
+- INT8: −0.03 to −0.6 points on ARM, ~3× faster, ~3.5× smaller. Pruning: −3.4 (30 %) and −10.6 (50 %) points of exact match (quality F1 drops more: 5.1 / 10.7).
 - Our re-implementation of the paper CNN gets 98.1 % fruit accuracy (paper: 97.7 %) → faithful baseline.
 - Deployed model's 16 test errors: 10 pomegranate (one scene + its augmented copies), 4 orange, 1 lime→orange
   (the only fruit error), 1 mixed banana.
@@ -276,8 +276,10 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   Daily backup of `captures/` to GitHub branch `pi-data` (`backup_captures.sh` + `fruitqc-backup.timer`, 23:30; written by
   the Pi session on branch `pi-backup`, merged); first backup 8fd9d05 (19 rows, 61 files). Timer installed by Yaman the same day (first automatic run 23:30).
 - Nov 15: thesis drafts on the Mac: outline + chapters 1, 3, 4, 5, 6 (field parts pending), figures, `thesis/build.sh`;
-  dashboard EN/TR redesign deployed; progress-report PDF removed. A second Mac session ("helper", other account, terminal)
-  wrote Chapter 2 + `references.md` (41 verified entries, 27674a5) and proof-reads next (§10.7).
+  dashboard EN/TR redesign deployed; progress-report PDF removed. The helper session (§10.7, other account, terminal) wrote Chapter 2 +
+  `references.md` (41 verified entries, 27674a5), `thesis/review_notes.md` for chapters 01/03–06 (9 errors, 25 questionable
+  points, 83a52b7) and the Chapter 7 skeleton (d9cb209); the 9 errors were fixed in 7c04b1d (head width 1280, run-v1 INT8
+  files are S8S8, pruning cost = exact-match drop 3.4 / 10.6). 28 tests pass on the Mac.
 
 ---
 
