@@ -723,6 +723,11 @@ def evaluate(model, eid, split, eval_tf, extra):
     pf, pq = softmax(lf_te / t_f), softmax(lq_te / t_q)
     test = metric_suite(yf_te, pf.argmax(1), yq_te, pq.argmax(1))
     macs, params = count_macs_params(model)
+    # timm keeps an unused `conv_head` in some backbones (MobileNetV3: 960 -> 1280) that forward_features never runs;
+    # report it so the thesis can state the parameter count of the executed graph (review note B10).
+    unused = sum(p.numel() for n, p in model.named_parameters() if "conv_head" in n or "classifier" in n)
+    if unused:
+        print(f"  note: {unused:,} parameters belong to timm's unused conv_head/classifier (counted in params={params:,})")
     result = dict(
         id=eid, split=split, **extra,
         temperature={"fruit": t_f, "quality": t_q}, min_confidence=min_conf,
