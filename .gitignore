@@ -26,3 +26,6 @@ pi_app/local.env
 
 # superseded first export of run v1 (kept on disk and on Drive, not versioned)
 runs/v1/first_export/
+
+# built thesis (regenerate with thesis/build.sh)
+thesis/out/

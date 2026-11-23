@@ -280,6 +280,17 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   `references.md` (41 verified entries, 27674a5), `thesis/review_notes.md` for chapters 01/03–06 (9 errors, 25 questionable
   points, 83a52b7) and the Chapter 7 skeleton (d9cb209); the 9 errors were fixed in 7c04b1d (head width 1280, run-v1 INT8
   files are S8S8, pruning cost = exact-match drop 3.4 / 10.6). 28 tests pass on the Mac.
+- Nov 15 (later): helper also wrote the Abstract, Chapter 8, `glossary.md`, `figures/README.md`, `defence_qa.md`
+  (34 examiner questions, 12 marked [WEAK]); all three review passes applied. Figure 6.4 redrawn from ARM accuracy + Pi
+  latency (the notebook's version plotted wrong x86 INT8 numbers). **Grayscale-shortcut test** (`report/grayscale_shortcut.py`):
+  2 of 1,635 colour test images of other classes flip to good pomegranate when grayed → shortcut not learned (thesis §6.3.5).
+  Figure 4.1 redrawn (`thesis/figures/src/`), dashboard screenshots → Figures 4.3/4.4 + Appendix C. Yaman named the helper
+  session **"Gözde"**. Yaman built `thesis/out/thesis.docx` with pandoc (out/ is git-ignored).
+- Nov 23: camera decision unchanged — **Camera Module 3 Standard** (Robotistan ~1,006 TL). Until it arrives: shoot under
+  **LED light only** (NoIR cast comes from IR in sunlight/incandescent light). Yaman's capture background is **black**:
+  use matte black card, not synthetic cloth (looks grey/purple in IR); auto-exposure may wash fruit out. Proposed, not yet
+  built: "black" in the background list, a white-balance calibration button (fixed `ColourGains` saved to `local.env`),
+  an exposure-compensation setting. Pi has been off since Nov 14 (last `pi-data` backup 8fd9d05).
 
 ---
 
@@ -355,12 +366,13 @@ second set may be needed after the camera upgrade because of the colour cast.
 ### 10.7 Thesis work split (from Nov 15: two Mac sessions + the Pi)
 
 `thesis/thesis_outline.md` is the plan; chapters live in `thesis/chapters/NN_name.md`, English only, Markdown
-(pandoc later). Written so far: 01, 03, 04, 05, 06 (§6.7–6.8 pending the field study). Numbers come from
+(pandoc: `thesis/build.sh` → `thesis/out/thesis.docx`). Status Nov 23: all of 00–08 + Appendix C drafted, 43 verified
+references; what is left needs field data (§6.7–6.8, parts of 7–8 and the Abstract, marked [FIELD RESULT PENDING]). Numbers come from
 `report/results/` and `runs/v1/bundle/report/`; never type a number that is not in those files or in §8 here.
 
 | Session | Owns (only these files) | Tasks |
 |---|---|---|
-| **Terminal session = "helper"** (second account, `claude` in `~/Desktop/Academic/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
+| **Terminal session = "helper", named "Gözde"** (second account, `claude` in `~/Desktop/Academic/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
 | **Desktop-app session** ("mac") | `thesis/figures/`, `thesis/build.sh` (pandoc), `thesis/chapters/01,03,04,05,06`, `thesis_outline.md`, this file | Figures 3.1 / 4.1 / dashboard screenshots, pandoc build, edits to the written chapters from Yaman's feedback, §6.7–6.8 when field data arrives |
 | **Pi session** (`pi-fruitqc`) | `pi_app/` only | field log analysis, benchmarks (§10.6 tasks 3, 4, 6, 9) |
 
