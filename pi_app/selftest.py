@@ -113,7 +113,9 @@ def tint_words(mean):
 
 
 def check_camera(spec):
-    from sources import open_source
+    from sources import apply_software_controls, camera_settings_label, load_camera_settings, open_source
+
+    cam = load_camera_settings()  # the dashboard's fixed white balance / exposure, so the colour check agrees with it
 
     try:
         src = open_source(spec)
@@ -125,15 +127,21 @@ def check_camera(spec):
             say("FAIL", "camera", f"{spec}: {type(e).__name__}: {msg}")
         return
     try:
+        hardware = getattr(src, "hardware_controls", False)
+        if hardware and (cam["colour_gains"] or cam["exposure_value"]):
+            src.apply_controls(cam["colour_gains"], cam["exposure_value"])
         t0 = time.perf_counter()
         frames = [f for f in (src.read() for _ in range(8)) if f is not None]
+        if not hardware:
+            frames = [apply_software_controls(f, cam["colour_gains"], cam["exposure_value"]) for f in frames]
         dt = time.perf_counter() - t0
         if not frames:
             say("FAIL", "camera", f"{src.name}: no frames")
             return
         f = frames[-1]
         mean = f.reshape(-1, 3).mean(0)
-        say("OK", "camera", f"{src.name} · {f.shape[1]}x{f.shape[0]} · {len(frames) / dt:.0f} fps")
+        say("OK", "camera", f"{src.name} · {f.shape[1]}x{f.shape[0]} · {len(frames) / dt:.0f} fps · "
+                            f"{camera_settings_label(cam).strip() or 'auto white balance, no exposure offset'}")
         words = tint_words(mean)
         say("OK" if words == "neutral-ish" else "WARN", "colour",
             f"mean RGB {mean[0]:.0f}/{mean[1]:.0f}/{mean[2]:.0f} -> {words}")

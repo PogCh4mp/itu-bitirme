@@ -21,6 +21,7 @@ pi_app/benchmark_results/
 
 # per-device settings and secrets
 pi_app/local.env
+pi_app/camera.json
 *.bak
 *.bak-*
 

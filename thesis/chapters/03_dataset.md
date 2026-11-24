@@ -123,7 +123,7 @@ dashboard, so that the data pipeline is part of the deliverable rather than a on
 - **Setup.** The Pi camera looks down at a work surface; the fruit is placed in the centre of the preview square,
   about 25–30 cm from the lens (the current module has fixed focus). For *mixed*, several fruits of both qualities
   are placed together, as in FruitNet.
-- **Variation.** Backgrounds (table, white paper, cloth), light (daylight, lamp, both, dim) and the side of the fruit
+- **Variation.** Backgrounds (table, white paper, matte black card, cloth), light (daylight, lamp, both, dim) and the side of the fruit
   facing the camera are varied on purpose. Each combination of day and place is a *session*, named with the date
   first (for example `2026-11-20 kitchen lamp`); the session name, light and background are entered once in the
   dashboard and written into the log with every photo.
@@ -140,7 +140,8 @@ Every capture is one row of a CSV log with: timestamp and capture id; the model 
 with their calibrated confidences, the joint confidence, the energy score and the resulting action; the operator's
 decision and, when given, the true labels and whether each head was right; inference time; the paths of the
 224-pixel crop the model saw and of the whole camera frame (kept so that a different crop or resolution can be tried
-later); and the capture conditions (session, light, background, camera source, dashboard mode). Accepted and
+later); and the capture conditions (session, light, background, camera source with any fixed white balance and exposure
+offset, dashboard mode). Accepted and
 corrected captures are also filed under `<fruit>_<quality>/`, the layout the field benchmark reads. The capture
 folder is backed up nightly to a dedicated Git branch (§4.8.3).
 

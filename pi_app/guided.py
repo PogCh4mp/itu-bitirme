@@ -20,7 +20,7 @@ from PIL import Image
 DECISIONS = ("accepted", "corrected", "retaken")
 OTHER = "other (not one of these)"
 LIGHTS = ("daylight", "lamp", "daylight + lamp", "dim")
-BACKGROUNDS = ("table", "white paper", "cloth", "other")
+BACKGROUNDS = ("table", "white paper", "black", "cloth", "other")
 META_COLUMNS = ["session", "light", "background", "camera", "mode"]  # capture conditions, filled from the sidebar
 LOG_COLUMNS = [
     "time", "capture_id", "decision", "model", "pred_fruit", "pred_fruit_conf", "pred_quality", "pred_quality_conf",

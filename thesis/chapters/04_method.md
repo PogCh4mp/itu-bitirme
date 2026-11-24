@@ -330,7 +330,11 @@ fruit and quality. *Live camera* grades every frame continuously with temporal s
 *Browser snapshot* take still pictures from a file or from the phone's own camera. The sidebar holds the capture
 conditions (session, light, background), the camera source, the model variant and the explanation settings
 (Grad-CAM or Grad-CAM++, overlay opacity, uncertainty threshold, unfamiliar check), and a language switch
-(English / Turkish). The camera is owned by one background thread shared by all browser tabs, so two people can watch
+(English / Turkish). A colour section fixes the white balance from a sheet of white paper held in the centre square:
+the red and blue gains that make it neutral are computed from linearised channel means, because the camera applies
+them to linear sensor data before gamma encoding, and are sent to the image signal processor with automatic white
+balance switched off; an exposure-compensation slider counters the brightening that a black background causes. The
+camera is owned by one background thread shared by all browser tabs, so two people can watch
 the same camera without interfering with each other's captures.
 
 Figure 4.3 shows the result screen of the guided loop for a mixed batch of oranges, and Figure 4.4 the same screen for a

@@ -18,7 +18,7 @@ from PIL import Image, ImageOps
 import i18n
 from fruitqc_engine import Bundle, Engine, analyze, center_square
 from guided import BACKGROUNDS, LIGHTS, OTHER, SessionLog
-from sources import LiveWorker
+from sources import LiveWorker, camera_settings_label, load_camera_settings, save_camera_settings
 
 
 def parse_args():
@@ -191,10 +191,40 @@ if mode in ("Guided capture", "Live camera"):
                      if mode == "Live camera" else 0.0)
         swap_rb = st.checkbox(t("swap_rb"), False, help=t("swap_rb_help"), key="swap_rb")
         restart = st.button(t("restart_camera"), help=t("restart_camera_help")) if mode == "Guided capture" else False
-    conditions = dict(session=session, light=light, background=background, camera=source, mode=mode.lower().replace(" ", "_"))
+        cam = load_camera_settings()  # camera.json next to app.py: fixed white balance and exposure, kept across restarts
+        with st.expander(t("camera_colour"), expanded=False):
+            gains = cam["colour_gains"]
+            st.caption(t("wb_fixed", r=gains[0], b=gains[1]) if gains else t("wb_auto"))
+            can_calibrate = hasattr(worker, "request_white_calibration")  # an old worker cached before an update has no such method
+            c1, c2 = st.columns(2)
+            if c1.button(t("calibrate_white"), help=t("calibrate_white_help"), disabled=not worker.running, width="stretch"):
+                if not can_calibrate:
+                    st.warning(t("restart_needed"))
+                else:
+                    worker.request_white_calibration()
+                    res = worker.wait_white_calibration()
+                    if "gains" in res:
+                        cam["colour_gains"] = res["gains"]
+                        save_camera_settings(cam)
+                        st.toast(t("calibrated_toast", r=res["gains"][0], b=res["gains"][1]))
+                        st.rerun()
+                    st.warning(t("calib_error", error=res["error"]))
+            if c2.button(t("wb_auto_button"), help=t("wb_auto_button_help"), disabled=gains is None, width="stretch"):
+                cam["colour_gains"] = None
+                save_camera_settings(cam)
+                st.rerun()
+            ev = st.slider(t("exposure"), -2.0, 2.0, float(cam["exposure_value"]), 0.25, help=t("exposure_help"), key="exposure_value")
+            if ev != cam["exposure_value"]:
+                cam["exposure_value"] = ev
+                save_camera_settings(cam)
+            if getattr(worker, "warning", None):
+                st.warning(t("camera_warning", warning=worker.warning))
+    conditions = dict(session=session, light=light, background=background, camera=source + camera_settings_label(cam),
+                      mode=mode.lower().replace(" ", "_"))
     log = SessionLog(ARGS.captures, bundle.fruits, bundle.qualities)
     worker.update_settings(variant=variant, method=method, alpha=alpha, min_confidence=min_conf, smoothing=smoothing,
-                           swap_rb=swap_rb, threads=ARGS.threads, check_unfamiliar=check_unfamiliar)
+                           swap_rb=swap_rb, threads=ARGS.threads, check_unfamiliar=check_unfamiliar,
+                           colour_gains=cam["colour_gains"], exposure_value=cam["exposure_value"])
     # The camera is one worker shared by every open browser tab. Each tab says what it needs on every refresh: the guided
     # screen only needs frames (the model runs when you press Capture), the live screen needs the model on every frame.
     from streamlit.runtime.scriptrunner import get_script_run_ctx

@@ -107,3 +107,25 @@ def test_capture_continue_redo_and_correct(app):
     assert rows[2]["full_image"].endswith("_full.jpg") and rows[2]["mode"] == "guided_capture" and rows[2]["session"]
     assert not at.exception
     stop_worker(at)
+
+
+def test_white_calibration_button_fixes_the_colours(app, tmp_path, monkeypatch):
+    import sources
+    from sources import linear_to_srgb, load_camera_settings
+
+    settings = tmp_path / "camera.json"
+    monkeypatch.setattr(sources, "CAMERA_SETTINGS_FILE", settings)
+    pink = tmp_path / "frames" / "pink"
+    pink.mkdir()
+    for f in (tmp_path / "frames").glob("*.jpg"):
+        f.unlink()
+    Image.fromarray(linear_to_srgb(np.ones((240, 320, 3)) * [0.55, 0.40, 0.48])).save(pink / "white_paper.png")
+    at = app
+    wait_for_frame(at)
+    click(at, "Calibrate white")
+    assert not at.exception, at.exception
+    gains = load_camera_settings(settings)["colour_gains"]
+    assert gains is not None and gains[0] < 1 and gains[1] < 1  # red and blue were too strong
+    at.run()
+    assert any("fixed" in c.value for c in at.caption), [c.value for c in at.caption]
+    stop_worker(at)

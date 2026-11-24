@@ -6,6 +6,7 @@ Source specs: "auto" | "picamera" | "picamera:noir" | "webcam" | "webcam:<index>
 """
 
 import itertools
+import json
 import threading
 import time
 from pathlib import Path
@@ -24,6 +25,81 @@ def pick_sensor_mode(modes):
     area = lambda m: m["crop_limits"][2] * m["crop_limits"][3]
     widest = max(area(m) for m in modes)
     return min((m for m in modes if area(m) == widest), key=lambda m: m["size"][0] * m["size"][1])
+
+
+# ---------------------------------------------------------------- camera colour and exposure
+# Saved next to this file, so the Pi (run from pi_app/) and the laptop demo (run from the repo root) use the same place.
+CAMERA_SETTINGS_FILE = Path(__file__).with_name("camera.json")
+DEFAULT_CAMERA = {"colour_gains": None, "exposure_value": 0.0}  # None = the camera's automatic white balance
+
+
+def load_camera_settings(path=None):
+    try:
+        data = json.loads(Path(path or CAMERA_SETTINGS_FILE).read_text())
+    except (OSError, ValueError):
+        return dict(DEFAULT_CAMERA)
+    gains = data.get("colour_gains")
+    gains = (float(gains[0]), float(gains[1])) if gains else None
+    return {"colour_gains": gains, "exposure_value": float(data.get("exposure_value", 0.0))}
+
+
+def save_camera_settings(settings, path=None):
+    path = Path(path or CAMERA_SETTINGS_FILE)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"colour_gains": list(settings["colour_gains"]) if settings["colour_gains"] else None,
+                               "exposure_value": float(settings["exposure_value"])}, indent=1))
+    tmp.replace(path)
+
+
+def camera_settings_label(settings):
+    """Short text appended to the logged camera source, so field photos taken before and after a calibration can be told apart."""
+    parts = []
+    if settings.get("colour_gains"):
+        parts.append("wb={:.2f}/{:.2f}".format(*settings["colour_gains"]))
+    if settings.get("exposure_value"):
+        parts.append(f"ev={settings['exposure_value']:+.2f}")
+    return (" " + " ".join(parts)) if parts else ""
+
+
+_SRGB_TO_LINEAR = np.where((v := np.arange(256) / 255.0) <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+
+def srgb_to_linear(frame):
+    """uint8 sRGB-encoded pixels -> linear light in [0, 1]."""
+    return _SRGB_TO_LINEAR[np.asarray(frame, dtype=np.uint8)]
+
+
+def linear_to_srgb(lin):
+    lin = np.clip(lin, 0.0, 1.0)
+    enc = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
+    return np.round(enc * 255).astype(np.uint8)
+
+
+def white_balance_gains(frame, current=(1.0, 1.0), region=0.5):
+    """Red and blue gains that make the centre of `frame` neutral (white paper held in front of the camera).
+
+    `current` are the gains the frame was taken with; the result replaces them. The camera applies colour gains to linear
+    sensor data, but frames are gamma-encoded, so the channel means are linearised first; ratios of encoded means would
+    correct only about half of the cast per press."""
+    f = np.asarray(frame)
+    h, w = f.shape[:2]
+    dh, dw = int(h * (1 - region) / 2), int(w * (1 - region) / 2)
+    crop = f[dh:h - dh, dw:w - dw, :3]
+    if (crop.max(axis=2) >= 250).mean() > 0.05:
+        raise ValueError("the white is over-exposed (clipped); lower the exposure or the light and try again")
+    if crop[..., 1].mean() < 60:
+        raise ValueError("too dark: hold white paper so it fills the centre square, in good light")
+    r, g, b = srgb_to_linear(crop).reshape(-1, 3).mean(0)
+    gains = (current[0] * g / max(r, 1e-6), current[1] * g / max(b, 1e-6))
+    return tuple(round(float(np.clip(x, 0.25, 8.0)), 3) for x in gains)
+
+
+def apply_software_controls(frame, colour_gains=None, exposure_value=0.0):
+    """White balance and exposure for sources that cannot do it themselves (webcam, folder); identity at the defaults."""
+    if not colour_gains and not exposure_value:
+        return frame
+    r, b = colour_gains or (1.0, 1.0)
+    return linear_to_srgb(srgb_to_linear(frame) * np.array([r, 1.0, b]) * 2.0 ** exposure_value)
 
 
 def tuning_file(token):
@@ -54,6 +130,26 @@ class PiCameraSource:
 
     def read(self):
         return self.cam.capture_array("main")[..., ::-1]
+
+    hardware_controls = True  # white balance and exposure are set in the ISP, before gamma, not on the RGB frame
+
+    def apply_controls(self, colour_gains=None, exposure_value=0.0):
+        controls = {"ExposureValue": float(exposure_value)}
+        if colour_gains:
+            controls.update(AwbEnable=False, ColourGains=(float(colour_gains[0]), float(colour_gains[1])))
+        else:
+            controls["AwbEnable"] = True
+        self.cam.set_controls(controls)
+
+    def read_with_gains(self):
+        """One frame together with the colour gains it was taken with (for the white calibration)."""
+        request = self.cam.capture_request()
+        try:
+            frame = request.make_array("main")[..., ::-1]
+            gains = request.get_metadata().get("ColourGains")
+        finally:
+            request.release()
+        return frame, (tuple(gains) if gains else None)
 
     def close(self):
         self.cam.stop()
@@ -147,7 +243,11 @@ class LiveWorker:
         self.source_name = None
         self.state = None
         self.settings = dict(variant=None, method="gradcam", alpha=0.45, min_confidence=None,
-                             smoothing=0.6, swap_rb=False, threads=None, analyze=True, check_unfamiliar=True)
+                             smoothing=0.6, swap_rb=False, threads=None, analyze=True, check_unfamiliar=True,
+                             colour_gains=None, exposure_value=0.0)
+        self.warning = None  # camera controls that could not be applied (shown in the page, the loop keeps running)
+        self.calib_request = False
+        self.calib_result = None
         self.viewers = {}  # session id -> (last heartbeat, wants analysis); the camera is shared by every open tab
 
     @property
@@ -193,6 +293,23 @@ class LiveWorker:
             render_overlays(state["result"], alpha)
         return state
 
+    def request_white_calibration(self):
+        """Ask the camera loop to measure the next frame (white paper in the centre) and compute new colour gains."""
+        with self.lock:
+            self.calib_request, self.calib_result = True, None
+
+    def wait_white_calibration(self, timeout=3.0):
+        """-> {"gains": (r, b)} or {"error": text}."""
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            with self.lock:
+                if self.calib_result is not None:
+                    return self.calib_result
+            time.sleep(0.05)
+        with self.lock:
+            self.calib_request = False
+        return {"error": "the camera did not deliver a frame in time"}
+
     def latest_frame(self):
         """The newest raw camera frame (RGB uint8 array), or None before the first frame."""
         with self.lock:
@@ -213,18 +330,42 @@ class LiveWorker:
                 time.sleep(0.5 * (attempt + 1))
         self.source_name = source.name
         engine, smoother, fps, last = None, Smoother(), None, time.perf_counter()
+        hardware = getattr(source, "hardware_controls", False)
+        applied = (None, 0.0)  # what the camera has been told; nothing is sent while the settings stay at the defaults
         try:
             while not stop_event.is_set():
                 with self.lock:
                     s = dict(self.settings)
+                    calibrate, self.calib_request = self.calib_request, False
                 variant = s["variant"] or bundle.recommended
                 if engine is None or engine.variant != variant:
                     engine = Engine(bundle, variant, s["threads"])
                     smoother.reset()
-                frame = source.read()
+                wanted = (s["colour_gains"], s["exposure_value"])
+                if hardware and wanted != applied:
+                    try:
+                        source.apply_controls(*wanted)
+                        self.warning = None
+                    except Exception as e:  # never stop the camera over a control it does not support
+                        self.warning = f"camera controls: {type(e).__name__}: {e}"
+                    applied = wanted
+                if calibrate and hardware:
+                    frame, current = source.read_with_gains()
+                    current = current or (1.0, 1.0)
+                else:
+                    frame, current = source.read(), (1.0, 1.0)  # software gains are applied below, after measuring
                 if frame is None:
                     time.sleep(0.05)
                     continue
+                if calibrate:
+                    try:
+                        result = {"gains": white_balance_gains(frame, current)}
+                    except ValueError as e:
+                        result = {"error": str(e)}
+                    with self.lock:
+                        self.calib_result = result
+                if not hardware:
+                    frame = apply_software_controls(frame, *wanted)
                 if s["swap_rb"]:
                     frame = frame[..., ::-1]
                 smoother.strength = s["smoothing"]

@@ -49,6 +49,7 @@ changed (or show `diff`) so they can be copied back.
 | `pi_app/fit_unfamiliar.py` | fits the "unfamiliar image" thresholds → `bundle/unfamiliar.json` (run on ARM; needs the dataset) |
 | `pi_app/run.sh` | starts Streamlit on 0.0.0.0:8501; reads `local.env` |
 | `pi_app/local.env` | per-device settings: `FRUITQC_SOURCE=picamera:noir` |
+| `pi_app/camera.json` | fixed white balance + exposure set from the dashboard (git-ignored; absent = automatic) |
 | `pi_app/install_pi.sh` | first-time setup (apt only if picamera2/venv missing, then pip) |
 | `pi_app/.venv/` | Python 3.13 venv with system site-packages (picamera2 comes from apt) |
 | `pi_app/bundle/` | `bundle.json`, `device_eval.json`, `unfamiliar.json`, `models/*.onnx`, `models/*_heads.npz` |
@@ -140,7 +141,8 @@ Modes (sidebar "Input"):
 
 Sidebar (top to bottom): language switch English / Türkçe (`--lang`, `FRUITQC_LANG` in `local.env`; texts live in
 `i18n.py`, the log and folder names stay English), Input mode, **Capture conditions** (session / light / background,
-expanded), camera source text box, "Swap red/blue", **↻ Restart camera**, expander "Model & heatmaps" (variant,
+expanded), camera source text box, "Swap red/blue", **↻ Restart camera**, expander **"Colour & exposure"** (⚪ Calibrate
+white / Automatic / exposure compensation −2…+2, saved in `pi_app/camera.json`), expander "Model & heatmaps" (variant,
 Grad-CAM / Grad-CAM++, opacity, uncertainty threshold, unfamiliar check), "Photos & log" (download).
 Result screen: three pictures across the width, verdict card beside the probability bars, one caption with timings.
 Radio/selectbox widgets with translated options go through `choice()` (key includes the language, value kept in
@@ -221,6 +223,15 @@ Internals worth knowing:
 
 ### Camera facts (learned the hard way)
 
+- **White balance and exposure from the dashboard** (Nov 24): "⚪ Calibrate white" measures white paper in the centre
+  square and fixes the camera's `ColourGains` (AWB off); "Automatic" returns to AWB; the exposure slider sets
+  `ExposureValue`. Stored in `pi_app/camera.json` (next to `app.py`), applied by `LiveWorker` and by `selftest.py`.
+  Gains are computed from **linearised** channel means (`white_balance_gains`): the ISP applies them before gamma, so
+  ratios of encoded means would half-correct. Nothing is sent to the camera while the settings are at their defaults.
+  The logged `camera` field gets a suffix such as `picamera:noir wb=0.72/0.85 ev=-0.50`, so field photos before and after
+  a calibration can be separated. Webcam/folder sources get the same correction in software. **Not yet tried on the real
+  Pi camera** (Pi off since Nov 14); after `git pull` the service must be restarted (the cached worker is old).
+
 - Sensor reports as `imx219` (Camera Module v2 size, fixed focus) but behaves like **NoIR** (no IR filter): with
   the standard tuning everything is magenta, white paper looks pink. Fixed with `picamera:noir`
   (loads `/usr/share/libcamera/ipa/rpi/pisp/imx219_noir.json`), set in `local.env`. Colours are better but still
@@ -288,9 +299,8 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   session **"Gözde"**. Yaman built `thesis/out/thesis.docx` with pandoc (out/ is git-ignored).
 - Nov 23: camera decision unchanged — **Camera Module 3 Standard** (Robotistan ~1,006 TL). Until it arrives: shoot under
   **LED light only** (NoIR cast comes from IR in sunlight/incandescent light). Yaman's capture background is **black**:
-  use matte black card, not synthetic cloth (looks grey/purple in IR); auto-exposure may wash fruit out. Proposed, not yet
-  built: "black" in the background list, a white-balance calibration button (fixed `ColourGains` saved to `local.env`),
-  an exposure-compensation setting. Pi has been off since Nov 14 (last `pi-data` backup 8fd9d05).
+  use matte black card, not synthetic cloth (looks grey/purple in IR); auto-exposure may wash fruit out. Built on Nov 24
+  (see "Camera facts"): "black" in the background list, a white-calibration button and an exposure setting. Pi has been off since Nov 14 (last `pi-data` backup 8fd9d05).
 
 ---
 
@@ -320,7 +330,8 @@ distance/size, or the fruit itself (e.g. a pale pomegranate variety that looks u
 ### 10.2 Collect field photos
 About 30 per fruit × quality (≈450) with the Guided capture screen. Protocol:
 - one fruit centred at 25–30 cm (for "mixed": a few fruits of different quality together, as in the dataset);
-- vary background (table, white paper, cloth), light (daylight, lamp) and the fruit's side;
+- vary background (table, white paper, black, cloth), light (daylight, lamp) and the fruit's side; under LED light with
+  the NoIR camera, press "⚪ Calibrate white" once per light setting;
 - label only what Yaman is sure of; use Redo for blurred or badly framed shots;
 - note the session (date/place) so photos of the same session stay together when splitting later.
 

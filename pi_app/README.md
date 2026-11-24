@@ -51,6 +51,9 @@ without a camera). The sidebar has the language switch (English / Türkçe; star
 folder names always stay in English whatever the language.
 
 **Check the colours once:** show an orange. If it looks blue, tick **Swap red/blue** in the sidebar.
+If white paper looks tinted, open **Colour & exposure**, hold white paper in the centre square and press **⚪ Calibrate
+white** (saved in `camera.json`; **Automatic** undoes it). On a black background, an exposure of −0.5 to −1 keeps the
+fruit from looking washed out.
 
 **Is everything working?** `.venv/bin/python selftest.py` (add `--no-camera` while the dashboard holds the camera)
 prints one OK / WARN / FAIL line per check.
@@ -121,6 +124,8 @@ FRUITQC_TEST_BUNDLE=path/to/bundle pytest tests
 |---|---|
 | `camera: ...` error on Start | `rpicam-hello --list-cameras` must list the camera; close other programs using it |
 | Colours wrong | Tick **Swap red/blue** |
+| White looks pink/green after `picamera:noir` | **Colour & exposure → ⚪ Calibrate white** with white paper, in the light you shoot in |
+| "Calibrate white" says restart | the service still runs the old camera worker: `sudo systemctl restart fruitqc` |
 | Whole picture pink / magenta (NoIR camera) | Camera source `picamera:noir`; to keep it after restarts put `FRUITQC_SOURCE=picamera:noir` in `local.env` |
 | Always UNCERTAIN | Fill the frame with one fruit (or one batch), even light, plain background; or lower **Uncertain below** |
 | Real fruit keeps getting UNFAMILIAR | Expected with a camera the model never saw; untick **Flag unfamiliar images** for the demo, label the photos, and re-fit after fine-tuning |
