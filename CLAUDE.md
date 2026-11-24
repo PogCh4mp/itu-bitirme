@@ -229,8 +229,9 @@ Internals worth knowing:
   Gains are computed from **linearised** channel means (`white_balance_gains`): the ISP applies them before gamma, so
   ratios of encoded means would half-correct. Nothing is sent to the camera while the settings are at their defaults.
   The logged `camera` field gets a suffix such as `picamera:noir wb=0.72/0.85 ev=-0.50`, so field photos before and after
-  a calibration can be separated. Webcam/folder sources get the same correction in software. **Not yet tried on the real
-  Pi camera** (Pi off since Nov 14). The real ISP applies a colour matrix and its own tone curve after the gains, so one
+  a calibration can be separated. Webcam/folder sources get the same correction in software. **Deployed on the Pi Nov 24**
+  (new worker verified: warning gone, Calibrate enabled); **the white-paper calibration itself has not been pressed yet**,
+  so the panel still says "automatic" and thesis §4.8.2 keeps its [TODO]. The real ISP applies a colour matrix and its own tone curve after the gains, so one
   press may not fully neutralise: press until the numbers stop changing. Deploy order: `git pull` → **`sudo systemctl
   restart fruitqc`** (the cached old worker has no calibration; the page then says so and disables the controls) →
   `selftest.py --no-camera` → white paper → Calibrate → check the page shows no camera warning. Exposure is shared by all
@@ -305,7 +306,14 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 - Nov 23: camera decision unchanged — **Camera Module 3 Standard** (Robotistan ~1,006 TL). Until it arrives: shoot under
   **LED light only** (NoIR cast comes from IR in sunlight/incandescent light). Yaman's capture background is **black**:
   use matte black card, not synthetic cloth (looks grey/purple in IR); auto-exposure may wash fruit out. Built on Nov 24
-  (see "Camera facts"): "black" in the background list, a white-calibration button and an exposure setting. Pi has been off since Nov 14 (last `pi-data` backup 8fd9d05).
+  (see "Camera facts"): "black" in the background list, a white-calibration button and an exposure setting.
+- Nov 24: Pi back on; camera controls deployed (`git pull` + restart twice: the first restart still served the cached old
+  worker), new worker verified from the Mac. Calibration not pressed yet. `report/field_recolour.py` re-ran the 18 Oct 19
+  photos with software corrections (none / grey-world / outer ring / grayscale; `report/results/field_recolour.md`): both
+  right 9 / 7 / 1-of-4 measurable / 8 → software correction does not help, grey-world turns the magenta photos green, and
+  the pomegranate→apple error survives even grayscale (not a colour problem → needs field photos in training). Today's
+  engine flags most of these photos UNFAMILIAR. Exploratory only, not a field-accuracy number. Shared-folder rules for
+  sessions added to §10.7; a root `~/Desktop/Academic/bitirme/CLAUDE.md` now points here.
 
 ---
 
@@ -314,7 +322,9 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 ### 10.1 Real-camera accuracy is poor (most important)
 Even after the colour fix, a pale pomegranate was called **"apple / good" at 100 %**. By Oct 19 the log had
 18 captures, 9 corrected by hand. Likely a domain gap: training photos are phone pictures (other colours,
-light, backgrounds, distance). First job when you start:
+light, backgrounds, distance). **Nov 24: colour ruled out for the pomegranate error** — it stays "apple" even with the
+colour removed (`report/results/field_recolour.md`), so this pale local variety must be in the fine-tuning photos.
+First job when you start:
 
 ```bash
 cd ~/fruitqc/pi_app && .venv/bin/python - <<'PY'
@@ -391,6 +401,16 @@ references; what is left needs field data (§6.7–6.8, parts of 7–8 and the A
 | **Terminal session = "helper", named "Gözde"** (second account, `claude` in `~/Desktop/Academic/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
 | **Desktop-app session** ("mac") | `thesis/figures/`, `thesis/build.sh` (pandoc), `thesis/chapters/01,03,04,05,06`, `thesis_outline.md`, this file | Figures 3.1 / 4.1 / dashboard screenshots, pandoc build, edits to the written chapters from Yaman's feedback, §6.7–6.8 when field data arrives |
 | **Pi session** (`pi-fruitqc`) | `pi_app/` only | field log analysis, benchmarks (§10.6 tasks 3, 4, 6, 9) |
+| Other desktop sessions in the same folder (`yaman_bitirme`, `mac-fork` "btw: tez ingilizce olucak") | nothing: **read-only** unless Yaman gives one a task | answer questions; if given a task, follow the rules below |
+
+**Same-folder rules** (every session whose folder is `~/Desktop/Academic/bitirme` shares one working tree and one memory
+folder, but not the conversation; a session knows only what is in this file, the memory and git):
+- Start: read §9–10 of this file, then `git -C archive/fruitqc status -sb` and `git log --oneline -5`. Files modified but
+  not committed belong to another session that is still working: do not edit, revert or commit them; ask Yaman.
+- Commit by explicit path (`git add path/to/file`), never `git add -A`, `git add .` or `git commit -a`.
+- Never `git stash`, `git reset`, `git checkout -- <file>` or `git clean` in the shared tree.
+- Stop: commit your files, add a line to §9 (what changed, what is pending), push.
+- The home session is "mac" (desktop app, Remote Control on); hand facts over by SendMessage, keep conclusions here.
 
 Rules: pull before you start (`git pull`), commit only your own files, push after each finished piece; if you must
 touch another session's file, say so in the commit message and tell Yaman. The mac session coordinates: when two tasks
