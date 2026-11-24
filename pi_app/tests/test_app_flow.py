@@ -129,3 +129,22 @@ def test_white_calibration_button_fixes_the_colours(app, tmp_path, monkeypatch):
     at.run()
     assert any("fixed" in c.value for c in at.caption), [c.value for c in at.caption]
     stop_worker(at)
+
+
+def test_a_stale_tab_does_not_overwrite_the_exposure_set_in_another_tab(app, tmp_path, monkeypatch):
+    import sources
+    from sources import load_camera_settings
+    from streamlit.testing.v1 import AppTest
+
+    settings = tmp_path / "camera.json"
+    monkeypatch.setattr(sources, "CAMERA_SETTINGS_FILE", settings)
+    laptop = app  # an old tab, opened while the exposure was 0
+    wait_for_frame(laptop)
+    phone = AppTest.from_file(str(APP), default_timeout=60)
+    phone.run()
+    phone.slider(key="exposure_value").set_value(-1.0).run()
+    assert load_camera_settings(settings)["exposure_value"] == -1.0
+    laptop.run()  # the old tab refreshes (any click)
+    assert load_camera_settings(settings)["exposure_value"] == -1.0  # not reset to the old tab's 0
+    assert laptop.slider(key="exposure_value").value == -1.0  # and its slider shows the shared value
+    stop_worker(laptop)

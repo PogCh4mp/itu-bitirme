@@ -350,8 +350,14 @@ class LiveWorker:
                         self.warning = f"camera controls: {type(e).__name__}: {e}"
                     applied = wanted
                 if calibrate and hardware:
-                    frame, current = source.read_with_gains()
-                    current = current or (1.0, 1.0)
+                    try:
+                        frame, current = source.read_with_gains()
+                        current = current or (1.0, 1.0)
+                    except Exception as e:  # report it to the page, keep the camera running
+                        with self.lock:
+                            self.calib_result = {"error": f"{type(e).__name__}: {e}"}
+                        calibrate = False
+                        frame, current = source.read(), (1.0, 1.0)
                 else:
                     frame, current = source.read(), (1.0, 1.0)  # software gains are applied below, after measuring
                 if frame is None:

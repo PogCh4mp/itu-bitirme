@@ -230,7 +230,12 @@ Internals worth knowing:
   ratios of encoded means would half-correct. Nothing is sent to the camera while the settings are at their defaults.
   The logged `camera` field gets a suffix such as `picamera:noir wb=0.72/0.85 ev=-0.50`, so field photos before and after
   a calibration can be separated. Webcam/folder sources get the same correction in software. **Not yet tried on the real
-  Pi camera** (Pi off since Nov 14); after `git pull` the service must be restarted (the cached worker is old).
+  Pi camera** (Pi off since Nov 14). The real ISP applies a colour matrix and its own tone curve after the gains, so one
+  press may not fully neutralise: press until the numbers stop changing. Deploy order: `git pull` → **`sudo systemctl
+  restart fruitqc`** (the cached old worker has no calibration; the page then says so and disables the controls) →
+  `selftest.py --no-camera` → white paper → Calibrate → check the page shows no camera warning. Exposure is shared by all
+  tabs through `camera.json`; a tab writes it only when its own slider moves (stale tabs are pulled to the file value).
+  38 tests pass on the Mac.
 
 - Sensor reports as `imx219` (Camera Module v2 size, fixed focus) but behaves like **NoIR** (no IR filter): with
   the standard tuning everything is magenta, white paper looks pink. Fixed with `picamera:noir`

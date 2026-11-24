@@ -97,5 +97,6 @@ local network and over a Tailscale VPN to a phone.
 All code, the notebook, the result tables and this text are in one Git repository (`fruitqc`), with the trained models
 and the dataset copy on Google Drive; the Pi runs the same repository. The result tables in Chapter 6 are generated
 files (`report/results/`, `runs/v1/bundle/report/tables/`), not hand-typed numbers, and the test suite of the device
-application (28 tests: engine, decision rule, closed-form CAM against stored references, logging, camera sources,
+application (38 tests: engine, decision rule, closed-form CAM against stored references, white-balance calibration on a
+simulated camera, logging, camera sources,
 guided-capture flow) runs on the laptop and on the Pi.

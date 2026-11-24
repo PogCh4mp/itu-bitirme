@@ -196,27 +196,41 @@ if mode in ("Guided capture", "Live camera"):
             gains = cam["colour_gains"]
             st.caption(t("wb_fixed", r=gains[0], b=gains[1]) if gains else t("wb_auto"))
             can_calibrate = hasattr(worker, "request_white_calibration")  # an old worker cached before an update has no such method
-            c1, c2 = st.columns(2)
-            if c1.button(t("calibrate_white"), help=t("calibrate_white_help"), disabled=not worker.running, width="stretch"):
-                if not can_calibrate:
-                    st.warning(t("restart_needed"))
-                else:
+            if not can_calibrate:
+                st.warning(t("restart_needed"))
+            # not disabled while the camera is stopped: on the first page load this button is drawn before the camera starts
+            if st.button(t("calibrate_white"), help=t("calibrate_white_help"), disabled=not can_calibrate, width="stretch"):
+                res = {"error": t("camera_not_running")} if not worker.running else None
+                if res is None:
                     worker.request_white_calibration()
                     res = worker.wait_white_calibration()
-                    if "gains" in res:
-                        cam["colour_gains"] = res["gains"]
-                        save_camera_settings(cam)
-                        st.toast(t("calibrated_toast", r=res["gains"][0], b=res["gains"][1]))
-                        st.rerun()
-                    st.warning(t("calib_error", error=res["error"]))
-            if c2.button(t("wb_auto_button"), help=t("wb_auto_button_help"), disabled=gains is None, width="stretch"):
+                if "gains" in res:
+                    cam = load_camera_settings()
+                    cam["colour_gains"] = res["gains"]
+                    save_camera_settings(cam)
+                    st.toast(t("calibrated_toast", r=res["gains"][0], b=res["gains"][1]))
+                    st.rerun()
+                st.warning(t("calib_error", error=res["error"]))
+            if st.button(t("wb_auto_button"), help=t("wb_auto_button_help"), disabled=gains is None or not can_calibrate,
+                         width="stretch"):
+                cam = load_camera_settings()
                 cam["colour_gains"] = None
                 save_camera_settings(cam)
                 st.rerun()
-            ev = st.slider(t("exposure"), -2.0, 2.0, float(cam["exposure_value"]), 0.25, help=t("exposure_help"), key="exposure_value")
-            if ev != cam["exposure_value"]:
-                cam["exposure_value"] = ev
-                save_camera_settings(cam)
+            # The camera is shared by every tab: the file is the truth. A tab writes it only when its own slider is moved,
+            # and a tab whose slider is stale (another tab or the phone changed it) is pulled to the file's value.
+            ss_ = st.session_state
+            if ss_.get("exposure_file") != cam["exposure_value"]:
+                ss_["exposure_file"] = ss_["exposure_value"] = cam["exposure_value"]
+
+            def exposure_moved():
+                cam_now = load_camera_settings()
+                cam_now["exposure_value"] = float(ss_["exposure_value"])
+                save_camera_settings(cam_now)
+                ss_["exposure_file"] = cam_now["exposure_value"]
+
+            st.slider(t("exposure"), -2.0, 2.0, step=0.25, help=t("exposure_help"), key="exposure_value",
+                      on_change=exposure_moved, disabled=not can_calibrate)
             if getattr(worker, "warning", None):
                 st.warning(t("camera_warning", warning=worker.warning))
     conditions = dict(session=session, light=light, background=background, camera=source + camera_settings_label(cam),

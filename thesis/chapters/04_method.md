@@ -333,7 +333,8 @@ conditions (session, light, background), the camera source, the model variant an
 (English / Turkish). A colour section fixes the white balance from a sheet of white paper held in the centre square:
 the red and blue gains that make it neutral are computed from linearised channel means, because the camera applies
 them to linear sensor data before gamma encoding, and are sent to the image signal processor with automatic white
-balance switched off; an exposure-compensation slider counters the brightening that a black background causes. The
+balance switched off; an exposure-compensation slider counters the brightening that a black background causes
+`[TODO: confirm on the Pi camera; tested so far on a simulated linear-gain camera only]`. The
 camera is owned by one background thread shared by all browser tabs, so two people can watch
 the same camera without interfering with each other's captures.
 

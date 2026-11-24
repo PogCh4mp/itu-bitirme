@@ -66,8 +66,9 @@ TEXTS = {
         "wb_auto": "White balance: automatic",
         "wb_fixed": "White balance: fixed (red ×{r:.2f}, blue ×{b:.2f})",
         "calibrate_white": "⚪ Calibrate white",
-        "calibrate_white_help": "Hold a sheet of white paper so it fills the centre square, in the light you will use, then press. "
-                                "The colours are then fixed for this light; calibrate again when the light changes.",
+        "calibrate_white_help": "Hold a sheet of white paper so it fills the centre square, in the light you will use, then press, "
+                                "once or twice until the numbers stop changing. The colours are then fixed for this light; "
+                                "calibrate again when the light changes.",
         "wb_auto_button": "Automatic",
         "wb_auto_button_help": "Go back to the camera's automatic white balance.",
         "exposure": "Exposure compensation",
@@ -77,6 +78,7 @@ TEXTS = {
         "calib_error": "Calibration failed: {error}",
         "restart_needed": "This needs the new camera worker: restart the dashboard (sudo systemctl restart fruitqc).",
         "camera_warning": "Camera: {warning}",
+        "camera_not_running": "the camera is not running (press Start or Restart camera first)",
         "restart_camera": "↻ Restart camera",
         "restart_camera_help": "Use after changing the camera source or if the picture froze.",
         "log_line": "Log ({name}/session_log.csv): {captures} photos · ✅ {accepted} confirmed · ✏️ {corrected} corrected · "
@@ -192,8 +194,8 @@ TEXTS = {
         "wb_auto": "Beyaz dengesi: otomatik",
         "wb_fixed": "Beyaz dengesi: sabit (kırmızı ×{r:.2f}, mavi ×{b:.2f})",
         "calibrate_white": "⚪ Beyazı kalibre et",
-        "calibrate_white_help": "Kullanacağın ışıkta beyaz bir kâğıdı orta kareyi dolduracak şekilde tut ve bas. Renkler bu ışık için "
-                                "sabitlenir; ışık değişince yeniden kalibre et.",
+        "calibrate_white_help": "Kullanacağın ışıkta beyaz bir kâğıdı orta kareyi dolduracak şekilde tut ve sayılar değişmeyi bırakana kadar "
+                                "bir iki kez bas. Renkler bu ışık için sabitlenir; ışık değişince yeniden kalibre et.",
         "wb_auto_button": "Otomatik",
         "wb_auto_button_help": "Kameranın otomatik beyaz dengesine dön.",
         "exposure": "Pozlama düzeltmesi",
@@ -203,6 +205,7 @@ TEXTS = {
         "calib_error": "Kalibrasyon olmadı: {error}",
         "restart_needed": "Bunun için yeni kamera işçisi gerekiyor: panoyu yeniden başlat (sudo systemctl restart fruitqc).",
         "camera_warning": "Kamera: {warning}",
+        "camera_not_running": "kamera çalışmıyor (önce Başlat ya da Yeniden başlat)",
         "restart_camera": "↻ Yeniden başlat",
         "restart_camera_help": "Kamera kaynağını değiştirdikten sonra ya da görüntü dondu ise kullanın.",
         "log_line": "Kayıt ({name}/session_log.csv): {captures} fotoğraf · ✅ {accepted} onaylandı · ✏️ {corrected} düzeltildi · "
