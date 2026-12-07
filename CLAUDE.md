@@ -29,7 +29,7 @@ The brief's four objectives and how each is met:
 ## 1. Where things are
 
 This Pi holds only the app, the trained models and the field captures. Training notebook, dataset, report and full
-results are on Yaman's Mac (`~/Desktop/Academic/bitirme/archive/fruitqc`, moved there on Nov 14; the Mac venv had to be
+results are on Yaman's Mac (`~/Desktop/Academic/project/bitirme/archive/fruitqc`, moved there on Nov 14; the Mac venv had to be
 rebuilt after the move) and on Google Drive (`My Drive/BATU/archive/fruitqc`).
 **The Mac copy of `pi_app/` is the source of truth.** When you change a file here, tell Yaman exactly which files
 changed (or show `diff`) so they can be copied back.
@@ -60,7 +60,7 @@ changed (or show `diff`) so they can be copied back.
 | `/etc/systemd/system/fruitqc.service` | the service (User=batu, WorkingDirectory=pi_app, ExecStart=run.sh) |
 | `pi_app/start_claude.sh`, `pi_app/claude-tmux.service` | start Claude Code in tmux with Remote Control at boot (see §7) |
 
-### On the Mac (`~/Desktop/Academic/bitirme/archive/fruitqc`), for reference
+### On the Mac (`~/Desktop/Academic/project/bitirme/archive/fruitqc`), for reference
 
 | Path | What |
 |---|---|
@@ -134,7 +134,7 @@ App arguments: `--bundle`, `--source`, `--threads` (default cores − 1), `--cap
 
 **Project switch** (sidebar, under the language; `--project thesis|paper`, `FRUITQC_PROJECT` in `local.env`, Dec 7):
 "Graduation project" is everything below. "Paper (ACCEE 2027)" (`paper.py`, `paper_page.py`) captures the field set of
-Yaman's ACCEE 2027 paper (separate project with Özgün Girgin; its code is `~/Desktop/Academic/özgün/fruitpi_kit`):
+Yaman's ACCEE 2027 paper (separate project with Özgün Girgin; its code is `~/Desktop/Academic/project/bildiri/fruitpi_kit`):
 fruit ID (AP/BN/OR/PR + number) → lights L1–L3 × backgrounds B1–B2 × 4 angles, no prediction shown (annotators label
 per fruit later), same-day warning per fruit. Files: `pi_app/captures_paper/images/<ID>/…` + `capture_log.csv` in
 fruitpi_kit's format; git-ignored, included in the `pi-data` backup. Never mix it with `captures/`.
@@ -401,7 +401,7 @@ confusion matrix and a few heatmaps of failures.
 | 4 | **Field accuracy**: `benchmark.py --field captures`, per class, confusion matrix, failure heatmaps → the thesis number next to 99.4 % | Pi session | at ~100 photos |
 | 5 | **Colab notebook §12 fine-tune**: `pi-data` zip → Drive `archive/fruitqc/field/captures`, run; `bundle_field.zip` → `pi_app/bundle`, tests, push; Pi: pull + restart | Yaman (Colab), Mac session (bundle) | ≥ 40 labelled train photos, ≥ 2 sessions |
 | 6 | After fine-tuning: `--testset` and `--field` on the Pi with the new INT8 variant; before/after table | Pi session | after 5 |
-| 7 | **Camera Module 3 (standard)**: buy; on arrival delete the noir line in `local.env`, check selftest's colour line, continue captures with it | Yaman | optional, the earlier the better |
+| 7 | **Camera: Raspberry Pi AI Camera (IMX500)**, installed Dec 7 (IR filter, manual focus ring; noir line already removed). Left: fix the camera, turn the focus ring to the highest sharpness at working distance, ⚪ Calibrate white, start a new capture session | Yaman | before new field captures |
 | 8 | **Thesis text**: method (group split, closed-form Grad-CAM, INT8 vs pruning), results (§8), field before/after, UNFAMILIAR, Pi speed (tables from `report/results/`) | Mac session + Yaman | once results settle |
 | 9 | Small: sudoers rule for passwordless `systemctl restart fruitqc` (optional), fixed white balance/exposure, re-fit `unfamiliar.json` on the Pi | Pi session | when idle |
 | 10 | **Demo**: live camera + dual heatmaps + UNFAMILIAR; fallback `folder:` source with demo photos | Yaman + Mac session | 1–2 weeks before the deadline |
@@ -418,12 +418,12 @@ references; what is left needs field data (§6.7–6.8, parts of 7–8 and the A
 
 | Session | Owns (only these files) | Tasks |
 |---|---|---|
-| **Terminal session = "helper", named "Gözde"** (second account, `claude` in `~/Desktop/Academic/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
+| **Terminal session = "helper", named "Gözde"** (second account, `claude` in `~/Desktop/Academic/project/bitirme`) | by default `thesis/chapters/02_background.md`, `thesis/references.md`, `07_discussion.md`; any other file only when the task says so | General assistant to the mac session and to Yaman: literature and verified citations (Chapter 2 first), proof-reading the written chapters (notes, not edits), reviewing code and tests on a branch, dry-running notebook sections in smoke mode, research questions (hardware, papers, tools), small tooling. Takes tasks from Yaman directly or from the mac session by message; reports back by message. |
 | **Desktop-app session** ("mac") | `thesis/figures/`, `thesis/build.sh` (pandoc), `thesis/chapters/01,03,04,05,06`, `thesis_outline.md`, this file | Figures 3.1 / 4.1 / dashboard screenshots, pandoc build, edits to the written chapters from Yaman's feedback, §6.7–6.8 when field data arrives |
 | **Pi session** (`pi-fruitqc`) | `pi_app/` only | field log analysis, benchmarks (§10.6 tasks 3, 4, 6, 9) |
 | Other desktop sessions in the same folder (`yaman_bitirme`, `mac-fork` "btw: tez ingilizce olucak") | nothing: **read-only** unless Yaman gives one a task | answer questions; if given a task, follow the rules below |
 
-**Same-folder rules** (every session whose folder is `~/Desktop/Academic/bitirme` shares one working tree and one memory
+**Same-folder rules** (every session whose folder is `~/Desktop/Academic/project/bitirme` shares one working tree and one memory
 folder, but not the conversation; a session knows only what is in this file, the memory and git):
 - Start: read §9–10 of this file, then `git -C archive/fruitqc status -sb` and `git log --oneline -5`. Files modified but
   not committed belong to another session that is still working: do not edit, revert or commit them; ask Yaman.
