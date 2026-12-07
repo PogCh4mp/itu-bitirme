@@ -62,7 +62,7 @@ TEXTS = {
         "session_help": "e.g. 2026-11-20 kitchen",
         "light": "Light",
         "background": "Background",
-        "camera_colour": "Colour & exposure",
+        "camera_colour": "Colour, exposure & focus",
         "wb_auto": "White balance: automatic",
         "wb_fixed": "White balance: fixed (red ×{r:.2f}, blue ×{b:.2f})",
         "calibrate_white": "⚪ Calibrate white",
@@ -190,7 +190,7 @@ TEXTS = {
         "session_help": "ör. 2026-11-20 mutfak",
         "light": "Işık",
         "background": "Arka plan",
-        "camera_colour": "Renk ve pozlama",
+        "camera_colour": "Renk, pozlama ve odak",
         "wb_auto": "Beyaz dengesi: otomatik",
         "wb_fixed": "Beyaz dengesi: sabit (kırmızı ×{r:.2f}, mavi ×{b:.2f})",
         "calibrate_white": "⚪ Beyazı kalibre et",
@@ -322,6 +322,18 @@ TEXTS["en"].update({
     "paper_progress": "Paper set: progress per fruit",
     "paper_empty": "No paper photos yet.",
     "paper_folder": "Folder: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit's pi_index.py reads it as is)",
+    "focus": "Focus",
+    "sharpness_now": "Sharpness of the centre square now: {s:.0f} (higher = sharper; compare only with the same fruit and light)",
+    "focus_fixed_help": "This camera has fixed focus. Put a fruit in the centre at the working distance and turn the lens "
+                        "slowly with the lens tool until the sharpness number is highest; then don't move the camera.",
+    "focus_auto": "Autofocus (it may hunt between shots).",
+    "focus_manual": "Fixed focus at {d:.2f} dioptres (≈ {cm:.0f} cm).",
+    "focus_sweep": "🎯 Set focus on the fruit",
+    "focus_sweep_help": "Put a typical fruit in the centre square at the fixed distance, then press: the lens is moved through "
+                        "its range, the sharpest position is kept and saved. Every later photo uses it (no autofocus hunting).",
+    "focus_sweeping": "Moving the lens and measuring sharpness…",
+    "focus_done": "Focus fixed at {d:.2f} dioptres",
+    "focus_auto_button": "Back to autofocus",
     "paper_span_warning": "{id}: photos span {first} – {last}. One fruit gets one quality label, so take all 24 shots on "
                           "the same day; otherwise note it for the labellers or retake the fruit.",
 })
@@ -354,6 +366,18 @@ TEXTS["tr"].update({
     "paper_progress": "Bildiri seti: meyve başına ilerleme",
     "paper_empty": "Henüz bildiri fotoğrafı yok.",
     "paper_folder": "Klasör: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit'in pi_index.py'si doğrudan okur)",
+    "focus": "Odak",
+    "sharpness_now": "Orta karenin şu anki netliği: {s:.0f} (yüksek = daha net; yalnızca aynı meyve ve ışıkta karşılaştır)",
+    "focus_fixed_help": "Bu kameranın odağı sabit. Çalışma uzaklığında karenin ortasına bir meyve koy ve lens anahtarıyla "
+                        "merceği yavaşça çevirerek netlik sayısını en yükseğe getir; sonra kameraya dokunma.",
+    "focus_auto": "Otomatik odak (çekimler arasında kayabilir).",
+    "focus_manual": "Sabit odak: {d:.2f} diyoptri (≈ {cm:.0f} cm).",
+    "focus_sweep": "🎯 Odağı meyveye ayarla",
+    "focus_sweep_help": "Sabit uzaklıkta karenin ortasına tipik bir meyve koy ve bas: mercek tüm aralıkta gezdirilir, en net "
+                        "konum bulunup kaydedilir. Sonraki bütün çekimler bu konumu kullanır (otomatik odak kayması olmaz).",
+    "focus_sweeping": "Mercek hareket ettiriliyor, netlik ölçülüyor…",
+    "focus_done": "Odak {d:.2f} diyoptride sabitlendi",
+    "focus_auto_button": "Otomatik odağa dön",
     "paper_span_warning": "{id}: fotoğraflar {first} – {last} arasına yayılmış. Her meyveye tek kalite etiketi verildiği "
                           "için 24 çekimin hepsi aynı gün yapılmalı; değilse durumu etiketleyicilere not et ya da meyveyi "
                           "yeniden çek.",

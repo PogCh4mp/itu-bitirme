@@ -18,7 +18,7 @@ from PIL import Image, ImageOps
 import i18n
 from fruitqc_engine import Bundle, Engine, analyze, center_square
 from guided import BACKGROUNDS, LIGHTS, OTHER, SessionLog
-from sources import LiveWorker, camera_settings_label, load_camera_settings, save_camera_settings
+from sources import LiveWorker, camera_settings_label, load_camera_settings, save_camera_settings, sharpness
 
 
 def parse_args():
@@ -195,6 +195,31 @@ def camera_colour_controls(worker):
 
         st.slider(t("exposure"), -2.0, 2.0, step=0.25, help=t("exposure_help"), key="exposure_value",
                   on_change=exposure_moved, disabled=not can_calibrate)
+        # ---- focus: the camera stays in one place, so one fixed lens position fits every fruit at that distance
+        st.markdown(f"**{t('focus')}**")
+        motor = getattr(worker, "focus_range", None)
+        if not motor:
+            st.caption(t("focus_fixed_help"))
+        else:
+            lens = cam["lens_position"]
+            st.caption(t("focus_manual", d=lens, cm=100 / lens if lens else float("inf")) if lens is not None
+                       else t("focus_auto"))
+            if st.button(t("focus_sweep"), help=t("focus_sweep_help"), width="stretch", disabled=not worker.running):
+                with st.spinner(t("focus_sweeping")):
+                    worker.request_focus_sweep()
+                    res = worker.wait_focus_sweep()
+                if "lens_position" in res:
+                    cam = load_camera_settings()
+                    cam["lens_position"] = res["lens_position"]
+                    save_camera_settings(cam)
+                    st.toast(t("focus_done", d=res["lens_position"]))
+                    st.rerun()
+                st.warning(t("calib_error", error=res["error"]))
+            if st.button(t("focus_auto_button"), width="stretch", disabled=lens is None):
+                cam = load_camera_settings()
+                cam["lens_position"] = None
+                save_camera_settings(cam)
+                st.rerun()
         if getattr(worker, "warning", None):
             st.warning(t("camera_warning", warning=worker.warning))
     return cam
@@ -258,7 +283,8 @@ if mode in ("Guided capture", "Live camera"):
     log = SessionLog(ARGS.captures, bundle.fruits, bundle.qualities)
     worker.update_settings(variant=variant, method=method, alpha=alpha, min_confidence=min_conf, smoothing=smoothing,
                            swap_rb=swap_rb, threads=ARGS.threads, check_unfamiliar=check_unfamiliar,
-                           colour_gains=cam["colour_gains"], exposure_value=cam["exposure_value"])
+                           colour_gains=cam["colour_gains"], exposure_value=cam["exposure_value"],
+                           lens_position=cam["lens_position"])
     # The camera is one worker shared by every open browser tab. Each tab says what it needs on every refresh: the guided
     # screen only needs frames (the model runs when you press Capture), the live screen needs the model on every frame.
     from streamlit.runtime.scriptrunner import get_script_run_ctx
@@ -300,7 +326,7 @@ if mode == "Guided capture":
                     st.info(t("starting_camera"))
                     return
                 st.markdown(img_html(center_square(Image.fromarray(frame)).resize((384, 384)), quality=72), unsafe_allow_html=True)
-                st.caption(t("preview_caption"))
+                st.caption(t("preview_caption") + " · " + t("sharpness_now", s=sharpness(frame)))
 
             preview()
         with right:

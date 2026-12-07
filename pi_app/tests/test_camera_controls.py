@@ -63,11 +63,11 @@ def test_software_controls_are_identity_at_the_defaults():
 
 def test_settings_round_trip_and_label(tmp_path):
     path = tmp_path / "camera.json"
-    assert load_camera_settings(path) == {"colour_gains": None, "exposure_value": 0.0}
+    assert load_camera_settings(path) == {"colour_gains": None, "exposure_value": 0.0, "lens_position": None}
     assert camera_settings_label(load_camera_settings(path)) == ""
     save_camera_settings({"colour_gains": (1.82, 1.47), "exposure_value": -1.0}, path)
     cam = load_camera_settings(path)
-    assert cam == {"colour_gains": (1.82, 1.47), "exposure_value": -1.0}
+    assert cam == {"colour_gains": (1.82, 1.47), "exposure_value": -1.0, "lens_position": None}
     assert camera_settings_label(cam) == " wb=1.82/1.47 ev=-1.00"
     (tmp_path / "broken.json").write_text("{not json")
     assert load_camera_settings(tmp_path / "broken.json")["colour_gains"] is None

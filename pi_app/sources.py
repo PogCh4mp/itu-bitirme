@@ -30,7 +30,8 @@ def pick_sensor_mode(modes):
 # ---------------------------------------------------------------- camera colour and exposure
 # Saved next to this file, so the Pi (run from pi_app/) and the laptop demo (run from the repo root) use the same place.
 CAMERA_SETTINGS_FILE = Path(__file__).with_name("camera.json")
-DEFAULT_CAMERA = {"colour_gains": None, "exposure_value": 0.0}  # None = the camera's automatic white balance
+DEFAULT_CAMERA = {"colour_gains": None, "exposure_value": 0.0, "lens_position": None}
+# colour_gains None = automatic white balance; lens_position None = autofocus (only cameras with a focus motor, e.g. Module 3)
 
 
 def load_camera_settings(path=None):
@@ -40,14 +41,17 @@ def load_camera_settings(path=None):
         return dict(DEFAULT_CAMERA)
     gains = data.get("colour_gains")
     gains = (float(gains[0]), float(gains[1])) if gains else None
-    return {"colour_gains": gains, "exposure_value": float(data.get("exposure_value", 0.0))}
+    lens = data.get("lens_position")
+    return {"colour_gains": gains, "exposure_value": float(data.get("exposure_value", 0.0)),
+            "lens_position": None if lens is None else float(lens)}
 
 
 def save_camera_settings(settings, path=None):
     path = Path(path or CAMERA_SETTINGS_FILE)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps({"colour_gains": list(settings["colour_gains"]) if settings["colour_gains"] else None,
-                               "exposure_value": float(settings["exposure_value"])}, indent=1))
+                               "exposure_value": float(settings["exposure_value"]),
+                               "lens_position": settings.get("lens_position")}, indent=1))
     tmp.replace(path)
 
 
@@ -58,7 +62,37 @@ def camera_settings_label(settings):
         parts.append("wb={:.2f}/{:.2f}".format(*settings["colour_gains"]))
     if settings.get("exposure_value"):
         parts.append(f"ev={settings['exposure_value']:+.2f}")
+    if settings.get("lens_position") is not None:
+        parts.append(f"lens={settings['lens_position']:.2f}")
     return (" " + " ".join(parts)) if parts else ""
+
+
+def sharpness(frame, region=0.5):
+    """Focus measure of the centre square (where the fruit sits): variance of the Laplacian of the grey image.
+
+    Higher = sharper. Only comparable between frames of the same scene and light, which is how it is used: while turning
+    a fixed-focus lens, or while the focus sweep moves the lens of a camera that has a motor."""
+    f = np.asarray(frame, dtype=np.float32)
+    g = f[..., :3].mean(axis=2) if f.ndim == 3 else f
+    h, w = g.shape
+    s = int(min(h, w) * region)
+    top, left = (h - s) // 2, (w - s) // 2
+    c = g[top:top + s, left:left + s]
+    lap = c[1:-1, :-2] + c[1:-1, 2:] + c[:-2, 1:-1] + c[2:, 1:-1] - 4 * c[1:-1, 1:-1]
+    return float(lap.var())
+
+
+def best_lens_position(measure, lo, hi, steps=15, refine=8):
+    """Coarse-to-fine search for the lens position (dioptres) with the sharpest centre.
+
+    `measure(position)` moves the lens, waits for it and returns sharpness(). A coarse sweep over [lo, hi], then a finer
+    one around the best coarse step: the focus curve of a fruit at a fixed distance has one clear peak."""
+    coarse = [(measure(float(p)), float(p)) for p in np.linspace(lo, hi, steps)]
+    _, best = max(coarse)
+    step = (hi - lo) / (steps - 1)
+    fine = [(measure(float(p)), float(p)) for p in np.linspace(max(lo, best - step), min(hi, best + step), refine)]
+    score, best = max(coarse + fine)
+    return round(best, 3), score
 
 
 _SRGB_TO_LINEAR = np.where((v := np.arange(256) / 255.0) <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
@@ -121,12 +155,21 @@ class PiCameraSource:
         self.cam.configure(self.cam.create_video_configuration(
             main={"size": size, "format": "RGB888"}, sensor={"output_size": mode["size"], "bit_depth": mode["bit_depth"]}))
         self.cam.start()
-        try:  # Camera Module 3: continuous autofocus
-            from libcamera import controls
+        lens = self.cam.camera_controls.get("LensPosition")  # (min, max, default) on cameras with a focus motor
+        self.focus_range = (float(lens[0]), float(lens[1])) if lens and lens[1] > lens[0] else None
+        if self.focus_range:
+            self.set_focus(None)  # continuous autofocus until a fixed lens position is set
 
+    def set_focus(self, lens_position):
+        """None = continuous autofocus; a number = manual focus at that position (dioptres, 1/distance in metres).
+        With the camera fixed in place, a manual position keeps every photo equally sharp: autofocus may hunt or lock on
+        the background between shots."""
+        from libcamera import controls
+
+        if lens_position is None:
             self.cam.set_controls({"AfMode": controls.AfModeEnum.Continuous})
-        except Exception:
-            pass
+        else:
+            self.cam.set_controls({"AfMode": controls.AfModeEnum.Manual, "LensPosition": float(lens_position)})
 
     def read(self):
         return self.cam.capture_array("main")[..., ::-1]
@@ -244,10 +287,13 @@ class LiveWorker:
         self.state = None
         self.settings = dict(variant=None, method="gradcam", alpha=0.45, min_confidence=None,
                              smoothing=0.6, swap_rb=False, threads=None, analyze=True, check_unfamiliar=True,
-                             colour_gains=None, exposure_value=0.0)
+                             colour_gains=None, exposure_value=0.0, lens_position=None)
         self.warning = None  # camera controls that could not be applied (shown in the page, the loop keeps running)
         self.calib_request = False
         self.calib_result = None
+        self.focus_request = False
+        self.focus_result = None
+        self.focus_range = None  # (min, max) lens position of the open camera; None = fixed focus (no motor)
         self.viewers = {}  # session id -> (last heartbeat, wants analysis); the camera is shared by every open tab
 
     @property
@@ -310,6 +356,23 @@ class LiveWorker:
             self.calib_request = False
         return {"error": "the camera did not deliver a frame in time"}
 
+    def request_focus_sweep(self):
+        """Ask the camera loop to find the sharpest lens position for whatever is in the centre square now."""
+        with self.lock:
+            self.focus_request, self.focus_result = True, None
+
+    def wait_focus_sweep(self, timeout=30.0):
+        """-> {"lens_position": x, "sharpness": s} or {"error": text}."""
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            with self.lock:
+                if self.focus_result is not None:
+                    return self.focus_result
+            time.sleep(0.05)
+        with self.lock:
+            self.focus_request = False
+        return {"error": "the focus sweep did not finish in time"}
+
     def latest_frame(self):
         """The newest raw camera frame (RGB uint8 array), or None before the first frame."""
         with self.lock:
@@ -329,6 +392,8 @@ class LiveWorker:
                     return
                 time.sleep(0.5 * (attempt + 1))
         self.source_name = source.name
+        self.focus_range = getattr(source, "focus_range", None)
+        applied_focus = None  # the camera starts in autofocus (or has no motor)
         engine, smoother, fps, last = None, Smoother(), None, time.perf_counter()
         hardware = getattr(source, "hardware_controls", False)
         applied = (None, 0.0)  # what the camera has been told; nothing is sent while the settings stay at the defaults
@@ -337,6 +402,7 @@ class LiveWorker:
                 with self.lock:
                     s = dict(self.settings)
                     calibrate, self.calib_request = self.calib_request, False
+                    sweep, self.focus_request = self.focus_request, False
                 variant = s["variant"] or bundle.recommended
                 if engine is None or engine.variant != variant:
                     engine = Engine(bundle, variant, s["threads"])
@@ -349,6 +415,32 @@ class LiveWorker:
                     except Exception as e:  # never stop the camera over a control it does not support
                         self.warning = f"camera controls: {type(e).__name__}: {e}"
                     applied = wanted
+                if self.focus_range and s["lens_position"] != applied_focus:
+                    try:
+                        source.set_focus(s["lens_position"])
+                    except Exception as e:
+                        self.warning = f"focus: {type(e).__name__}: {e}"
+                    applied_focus = s["lens_position"]
+                if sweep:
+                    if not self.focus_range:
+                        result = {"error": "this camera has fixed focus (no focus motor): turn the lens by hand while "
+                                           "watching the sharpness number, or move the camera to 25-30 cm"}
+                    else:
+                        try:
+                            def measure(p):
+                                source.set_focus(p)
+                                time.sleep(0.12)  # lens travel
+                                for _ in range(2):  # frames already in the pipeline were taken before the move
+                                    source.read()
+                                return sharpness(source.read())
+
+                            pos, score = best_lens_position(measure, *self.focus_range)
+                            result = {"lens_position": pos, "sharpness": score}
+                        except Exception as e:
+                            result = {"error": f"{type(e).__name__}: {e}"}
+                        applied_focus = object()  # force the saved/next setting to be sent again
+                    with self.lock:
+                        self.focus_result = result
                 if calibrate and hardware:
                     try:
                         frame, current = source.read_with_gains()

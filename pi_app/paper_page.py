@@ -10,7 +10,7 @@ from PIL import Image
 
 from fruitqc_engine import center_square
 from paper import ANGLES, PAPER_BACKGROUNDS, PAPER_LIGHTS, PaperLog, parse_fruit_id
-from sources import camera_settings_label
+from sources import camera_settings_label, sharpness
 
 
 def run(st, t, n, choice, img_html, live_worker, load_bundle, camera_colour_controls, args):
@@ -31,7 +31,8 @@ def run(st, t, n, choice, img_html, live_worker, load_bundle, camera_colour_cont
         cam = camera_colour_controls(worker)
 
     worker.update_settings(swap_rb=swap_rb, threads=args.threads, check_unfamiliar=False,
-                           colour_gains=cam["colour_gains"], exposure_value=cam["exposure_value"])
+                           colour_gains=cam["colour_gains"], exposure_value=cam["exposure_value"],
+                           lens_position=cam["lens_position"])
     from streamlit.runtime.scriptrunner import get_script_run_ctx
 
     viewer_id = get_script_run_ctx().session_id
@@ -65,7 +66,7 @@ def run(st, t, n, choice, img_html, live_worker, load_bundle, camera_colour_cont
                 st.info(t("starting_camera"))
                 return
             st.markdown(img_html(center_square(Image.fromarray(frame)).resize((384, 384)), quality=72), unsafe_allow_html=True)
-            st.caption(t("preview_caption"))
+            st.caption(t("preview_caption") + " · " + t("sharpness_now", s=sharpness(frame)))
 
         preview()
 
