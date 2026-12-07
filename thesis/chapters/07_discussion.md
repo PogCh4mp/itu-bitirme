@@ -90,9 +90,11 @@ image is coarse, and a heatmap shows *where* evidence was found, not *what* the 
 right kind.
 
 **What the maps did and did not establish.** The maps stay on the fruit for the proposed model and wander to
-borders and grass for the baseline (Figure 6.6), and the quality map concentrates on visible defects. This is
-qualitative evidence from selected images; no quantitative test of the maps (for example the share of map energy
-inside a fruit mask, or a deletion test) was carried out, and the claim should be read accordingly.
+borders and grass for the baseline (Figure 6.6), and the quality map concentrates on visible defects. The images
+shown are selected, but a deletion test over the whole test split (§6.6.4) supports the maps quantitatively: deleting
+the cells a map ranks highest lowers the predicted probability 14 to 26 times as much as deleting random cells of the
+same area, for both heads. What remains unmeasured is *where* that evidence lies relative to the fruit, because no
+fruit masks exist for FruitNet; a mask-based energy ratio would close this gap.
 In particular the maps do not rule out the two shortcuts found in the audit (§3.2.1); the grayscale shortcut was
 addressed by augmentation, not verified by the maps. `[FIELD RESULT PENDING: do the maps of field failures show the
 model looking at the fruit and misjudging it, or looking at the background?]`

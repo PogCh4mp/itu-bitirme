@@ -284,6 +284,29 @@ spreads more evenly over multiple fruits in *mixed* images, as its weighting is 
 the dashboard; Grad-CAM is the default because it is the simpler formula and the one operators are more likely to
 have seen described.
 
+### 6.6.4 Deletion test
+
+To check that the maps point at what the model uses, every test image was perturbed twice per head: the k most
+highlighted cells of the 7 × 7 Grad-CAM map of the predicted class were replaced by a blurred copy of the image, and,
+as a control, k cells chosen at random (three draws). Table 6.x lists the mean drop of the predicted class's
+probability (raw, T = 1) and the share of answers that changed (deployed INT8 model, 2,565 test images, measured on
+the Mac's ARM CPU; `report/results/heatmap_deletion.md`).
+
+| head | cells deleted | prob. drop, Grad-CAM cells | prob. drop, random cells | answer changed, Grad-CAM | answer changed, random |
+|---|---|---|---|---|---|
+| fruit | 5 of 49 (10 %) | 0.103 | 0.004 | 7.0 % | 0.3 % |
+| fruit | 10 of 49 (20 %) | 0.230 | 0.021 | 16.8 % | 0.9 % |
+| fruit | 20 of 49 (40 %) | 0.332 | 0.097 | 27.0 % | 4.3 % |
+| quality | 5 of 49 (10 %) | 0.086 | 0.006 | 7.7 % | 0.2 % |
+| quality | 10 of 49 (20 %) | 0.149 | 0.023 | 14.7 % | 1.1 % |
+| quality | 20 of 49 (40 %) | 0.243 | 0.102 | 23.9 % | 6.2 % |
+
+Removing the cells each map ranks highest costs the model far more than removing the same area at random, for both
+heads and at every size: deleting the top 10 % of cells lowers the probability about 14 to 26 times as much as random
+cells. The maps therefore rank image regions by how much the model relies on them. The test does not show *why* a
+region matters (fruit surface or a background cue that happens to lie under the fruit), and blurring is one choice of
+baseline among several.
+
 ## 6.7 Unfamiliar-image check
 
 On the FruitNet validation split the energy threshold of the deployed model (−2.35) flags 1.0 % of the images by

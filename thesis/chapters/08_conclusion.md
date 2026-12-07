@@ -25,8 +25,9 @@ baseline reaches 95.2 % on the same test set.
    was decided by how they quantize and how fast they run on the device, not by accuracy.
 3. **Explanations without gradients.** For linear heads on pooled features, Grad-CAM and Grad-CAM++ reduce to a
    closed form, the class activation mapping of Zhou et al. (2016), which was verified against autograd and computed
-   per head on the INT8 model inside an inference-only runtime. The evidence that the maps focus on the fruit is
-   qualitative.
+   per head on the INT8 model inside an inference-only runtime. A deletion test shows that the cells the maps rank
+   highest matter 14 to 26 times more to the model than random cells; that they lie on the fruit is shown only
+   qualitatively.
 4. **Compression.** INT8 quantization cost 0.08 points for a 2.9-fold speed-up and a file 3.5 times smaller;
    structured pruning cost 3.4 points at 30 % and 10.6 points at 50 % with the recipe used. Quantized accuracy has to
    be measured on the target processor: on an x86 CPU the same files were wrong by up to 35 points.
@@ -54,8 +55,8 @@ baseline reaches 95.2 % on the same test set.
 - **A "no fruit" class.** Training with an explicit background class, to complement the energy threshold, which has
   been tested only on easy negatives.
 - **More fruits.** Guava is already in the FruitNet archive (2,429 images) and was left out only to match the brief.
-- **Quantitative evaluation of the heatmaps.** Deletion or pointing tests against fruit masks, to replace the
-  qualitative argument of §6.6.
+- **Heatmaps against fruit masks.** The deletion test (§6.6.4) shows the maps are faithful to the model; an
+  energy ratio or pointing test against fruit masks would show whether that evidence lies on the fruit.
 - **Better pruning.** Iterative pruning with longer fine-tuning or task-aware importance, to test whether the
   result of §6.4 is a property of pruning or of the one-shot recipe.
 - **Calibration.** Refit the temperatures with the search restricted to T ≥ 1 in the next training run and report the

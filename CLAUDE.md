@@ -102,7 +102,8 @@ changed (or show `diff`) so they can be copied back.
   deployed model, slider "Uncertain below" in the app) → **UNCERTAIN**; else good→ACCEPT, mixed→INSPECT, bad→REJECT.
 - **Temperatures are floored at 1.0 in the engine** (Nov 13). The notebook's fit hit its lower bound (0.2) for the fruit
   head because validation fruit accuracy was 100 %, so every answer looked ~100 % sure (a chart scored 99 % "banana /
-  good"). With T ≥ 1 correct validation answers still have joint confidence ≥ 0.83. Fix the search range in the next run.
+  good"). With T ≥ 1 correct validation answers still have joint confidence ≥ 0.83. The notebook's search range is already
+  fixed to T ∈ [1, 5] (`fit_temperature` in `train_fruitqc.py`) for the next run.
 - **UNFAMILIAR** (Nov 13): energy score `-logsumexp(fruit_logits)` above the variant's threshold in `unfamiliar.json`
   (99th percentile of validation → ~1 % of real fruit flagged; 100 % of solid colours / noise / gradients flagged for
   all but the 50 %-pruned models, whose thresholds are ignored). Beats UNCERTAIN. Checkbox "Flag unfamiliar images".
@@ -349,6 +350,11 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   §7.2 and §7.4 TODOs (07_discussion.md). `defence_qa.md`: Q14 now cites the grayscale test (no longer WEAK), Q29 says
   the S8S8 mechanism is observed, not explained. §6.8 rewritten as a skeleton (6.8.1 field set, 6.8.2 before,
   6.8.3 after, 6.8.4 observations) with tables of placeholders, ready for notebook §12 output.
+- Dec 8 (loop): `report/heatmap_deletion.py` → `report/results/heatmap_deletion.{md,csv,json}` (ARM, 2,565 test images):
+  blurring the top 10 % of Grad-CAM cells drops the predicted probability by 0.103 fruit / 0.086 quality vs 0.004 /
+  0.006 for random cells (gap holds at 20 % and 40 %). New thesis §6.6.4; §7.3, Chapter 8 and defence Q30 (no longer
+  WEAK) updated. Thesis builds with pandoc. Paper side: `bildiri/etiketleme_kurali_ve_cekim_formu.md` (labelling rule
+  draft + capture-day sheet) and an edited copy of the draft docx.
 ---
 
 ## 10. Open problems and next steps (in this order)

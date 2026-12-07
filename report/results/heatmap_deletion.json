@@ -1,0 +1,51 @@
+{
+  "variant": "effnet_lite0_int8",
+  "images": 2565,
+  "machine": "Darwin arm64",
+  "baseline": "Gaussian blur radius 8 px",
+  "random_draws": 3,
+  "results": {
+    "fruit@0.1": {
+      "cells": 5,
+      "cam_drop": 0.10287454398984333,
+      "random_drop": 0.0036425465961181167,
+      "cam_changed": 0.07017543859649122,
+      "random_changed": 0.002599090318388564
+    },
+    "fruit@0.2": {
+      "cells": 10,
+      "cam_drop": 0.23029795835705993,
+      "random_drop": 0.020970577896222267,
+      "cam_changed": 0.16764132553606237,
+      "random_changed": 0.00935672514619883
+    },
+    "fruit@0.4": {
+      "cells": 20,
+      "cam_drop": 0.33174796544785157,
+      "random_drop": 0.09714171269483733,
+      "cam_changed": 0.26978557504873296,
+      "random_changed": 0.043144899285250164
+    },
+    "quality@0.1": {
+      "cells": 5,
+      "cam_drop": 0.08602750243266888,
+      "random_drop": 0.00611832582230224,
+      "cam_changed": 0.07719298245614035,
+      "random_changed": 0.002079272254710851
+    },
+    "quality@0.2": {
+      "cells": 10,
+      "cam_drop": 0.14942868121883326,
+      "random_drop": 0.023290633434905412,
+      "cam_changed": 0.1469785575048733,
+      "random_changed": 0.01091617933723197
+    },
+    "quality@0.4": {
+      "cells": 20,
+      "cam_drop": 0.2429802703346193,
+      "random_drop": 0.10152458812293486,
+      "cam_changed": 0.23859649122807017,
+      "random_changed": 0.061858349577647825
+    }
+  }
+}

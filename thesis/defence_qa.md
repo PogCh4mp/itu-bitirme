@@ -191,10 +191,12 @@ activations with signed weights). Our files are S8S8, so for them the mechanism 
 x86 result is wrong, but which kernel causes it was not traced. ARM is the right answer because it is where the
 model runs, and because the ARM result agrees with FP32 to within 0.08 points.
 
-**Q30. How do you know the heatmaps are faithful? They look nice, but so do many wrong explanations.** **[WEAK]**
+**Q30. How do you know the heatmaps are faithful? They look nice, but so do many wrong explanations.**
 Two separate things. That the closed-form maps *are* Grad-CAM is verified numerically (relative error at most 10⁻⁴).
-That Grad-CAM maps show the model's true reasoning is not established here: the evidence is qualitative, from
-selected images, with no deletion test or mask-based measure. The thesis states this in §7.3.
+That they show what the model relies on was tested by deletion over all 2,565 test images (§6.6.4): blurring the
+10 % of cells a map ranks highest lowers the predicted probability by 0.103 (fruit) and 0.086 (quality), against
+0.004 and 0.006 for random cells of the same area, and the gap holds at 20 % and 40 %. Concede the remaining limit:
+without fruit masks the thesis does not measure whether that evidence lies on the fruit or on the background under it.
 
 **Q31. Your baseline's heatmaps look at the background. Is that a fair comparison?**
 It is the same images, the same method (back-propagated for the baseline) and each model's last convolutional map,
@@ -231,7 +233,7 @@ seeds; and try iterative pruning to see whether the pruning result is a property
 | Q5 | CAM novelty | The closed form is CAM (2016) | Nothing to close; frame the contribution as use on INT8 in an inference-only runtime |
 | Q25 | Single seed | No run-to-run variance | Three seeds for E1–E3 |
 | Q33 | Operator-biased labels | Labels entered after seeing the prediction | Blind relabelling of a sample |
-| Q30 | Heatmap faithfulness | Qualitative only (grayscale shortcut for Q14 now tested, §6.3.5) | Deletion test or mask-based energy ratio |
+| Q30 | Heatmap location | Deletion test done (§6.6.4); location on the fruit still qualitative | Mask-based energy ratio |
 | Q23 | Pruning | One-shot recipe only | Iterative pruning, longer fine-tune |
 | Q24, Q20 | UNFAMILIAR / UNCERTAIN | Easy negatives only; thresholds not validated on field data | Hard negatives; field energy and confidence distributions |
 
