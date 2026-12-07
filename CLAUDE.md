@@ -328,6 +328,13 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   photo taken yet. Pending: paper photos are 640×480 frames (paper text says 1280×960, to be fixed there); the
   same-day warning text is English only.
 
+- Dec 7 (later): **new camera: Raspberry Pi AI Camera (Sony IMX500)**, with IR filter, fixed focus turned by hand
+  (no focus motor). `local.env` is now `FRUITQC_SOURCE=picamera` (noir removed); journal shows sensor mode (2028, 1520)
+  → 640×480. Pitfall: an open browser tab re-sends its old "Camera source" text after a service restart, so the worker
+  came up with `picamera:noir` again; reload the tabs or press ↻ Restart camera after changing `local.env`.
+  Focus feature (ba90a53): live sharpness under both previews; lens sweep only for cameras with LensPosition.
+  **Pending (Yaman):** fix the camera in place, turn the lens to maximum sharpness at the working distance, then
+  ⚪ Calibrate white. Old NoIR field photos have a colour cast: start a new capture session with this camera.
 ---
 
 ## 10. Open problems and next steps (in this order)
