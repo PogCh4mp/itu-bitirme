@@ -73,3 +73,9 @@ def test_span_warning_same_day_rule(tmp_path):
              "background": "B2", "angle": 1, "timestamp": "20991231-235959"})
     assert "AP01" in log.span_warning("AP01")
     assert log.span_warning("AP01", max_hours=10**7) is None
+
+
+def test_span_warning_text_exists_in_both_languages():
+    import i18n
+    for lang in i18n.LANGUAGES:
+        assert "AP01" in i18n.text(lang, "paper_span_warning", id="AP01", first="07.12 10:00", last="08.12 09:00")

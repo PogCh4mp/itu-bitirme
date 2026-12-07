@@ -322,6 +322,8 @@ TEXTS["en"].update({
     "paper_progress": "Paper set: progress per fruit",
     "paper_empty": "No paper photos yet.",
     "paper_folder": "Folder: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit's pi_index.py reads it as is)",
+    "paper_span_warning": "{id}: photos span {first} – {last}. One fruit gets one quality label, so take all 24 shots on "
+                          "the same day; otherwise note it for the labellers or retake the fruit.",
 })
 TEXTS["tr"].update({
     "project": "Proje",
@@ -352,6 +354,9 @@ TEXTS["tr"].update({
     "paper_progress": "Bildiri seti: meyve başına ilerleme",
     "paper_empty": "Henüz bildiri fotoğrafı yok.",
     "paper_folder": "Klasör: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit'in pi_index.py'si doğrudan okur)",
+    "paper_span_warning": "{id}: fotoğraflar {first} – {last} arasına yayılmış. Her meyveye tek kalite etiketi verildiği "
+                          "için 24 çekimin hepsi aynı gün yapılmalı; değilse durumu etiketleyicilere not et ya da meyveyi "
+                          "yeniden çek.",
 })
 
 

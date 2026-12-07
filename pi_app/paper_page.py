@@ -86,8 +86,8 @@ def run(st, t, n, choice, img_html, live_worker, load_bundle, camera_colour_cont
                                    camera=source + camera_settings_label(cam))
                     st.toast(t("paper_saved", path=rel.name))
                     st.rerun()
-            if warning := log.span_warning(fid):
-                st.warning(warning)
+            if span := log.span_info(fid):
+                st.warning(t("paper_span_warning", id=fid, first=f"{span[0]:%d.%m %H:%M}", last=f"{span[1]:%d.%m %H:%M}"))
             done = log.done(fid)
             grid = "| | " + " | ".join(PAPER_BACKGROUNDS) + " |\n|---|---|---|\n" + "\n".join(
                 f"| {lt} | " + " | ".join(

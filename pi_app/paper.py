@@ -96,12 +96,8 @@ class PaperLog:
         return {fid: {"fruit": p["fruit"], "taken": len(p["shots"]), "first": p["first"], "last": p["last"]}
                 for fid, p in sorted(out.items())}
 
-    def span_warning(self, fruit_id, max_hours=None):
-        """A warning text if this fruit's photos are spread over too long a time, else None.
-
-        The paper gives each fruit ONE quality label. A fruit left to decay can change between its first and its last
-        photo, so all 24 shots of one fruit must be taken close together in time.
-        """
+    def span_info(self, fruit_id, max_hours=None):
+        """(first, last) datetimes when this fruit's photos are spread over too long a time, else None (see span_warning)."""
         fid, _ = parse_fruit_id(fruit_id)
         p = self.progress().get(fid)
         if p is None:
@@ -111,8 +107,18 @@ class PaperLog:
             too_long = (last - first).total_seconds() > max_hours * 3600
         else:  # default rule: all photos of one fruit on the same calendar day
             too_long = first.date() != last.date()
-        if not too_long:
+        return (first, last) if too_long else None
+
+    def span_warning(self, fruit_id, max_hours=None):
+        """A warning text if this fruit's photos are spread over too long a time, else None.
+
+        The paper gives each fruit ONE quality label. A fruit left to decay can change between its first and its last
+        photo, so all 24 shots of one fruit must be taken close together in time.
+        """
+        span = self.span_info(fruit_id, max_hours)
+        if span is None:
             return None
+        (first, last), (fid, _) = span, parse_fruit_id(fruit_id)
         return (f"{fid}: photos span {first:%d.%m %H:%M} – {last:%d.%m %H:%M}. One fruit gets one quality label, so take "
                 f"all 24 shots on the same day; otherwise note it for the labellers or retake the fruit.")
 
