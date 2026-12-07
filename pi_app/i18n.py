@@ -281,6 +281,80 @@ TEXTS = {
 }
 
 
+# ---------------------------------------------------------------- project switch and paper mode (ACCEE 2027)
+NAMES["en"].update({
+    "thesis": "Graduation project", "paper": "Paper (ACCEE 2027)",
+    "L1": "window daylight", "L2": "ceiling fluorescent", "L3": "dim warm LED", "B1": "plain white", "B2": "cluttered",
+    "pear": "pear",
+})
+NAMES["tr"].update({
+    "thesis": "Bitirme projesi", "paper": "Bildiri (ACCEE 2027)",
+    "L1": "pencere gün ışığı", "L2": "tavan floresanı", "L3": "loş sıcak LED", "B1": "düz beyaz", "B2": "karışık",
+    "pear": "armut",
+})
+TEXTS["en"].update({
+    "project": "Project",
+    "project_help": "Graduation project: the FruitQC model, guided capture with labels. Paper: the field set of the ACCEE "
+                    "2027 paper (fruit ID, 3 lights × 2 backgrounds × 4 angles, no prediction shown). The two keep separate "
+                    "folders and logs.",
+    "paper_tagline": "Field set for the paper: every fruit, every condition, every angle",
+    "paper_conditions_help": "Set once per sitting. L1 window daylight · L2 ceiling fluorescent · L3 dim warm LED; "
+                             "B1 plain white · B2 cluttered.",
+    "paper_capturer": "Taken by",
+    "paper_title": "Paper field set (ACCEE 2027)",
+    "paper_intro": "Type the fruit's ID, then take its four angles in each of the six light × background conditions "
+                   "(24 photos). No prediction is shown on purpose: quality is labelled later, per fruit, by two "
+                   "annotators who must not be influenced by the model.",
+    "paper_fruit_id": "Fruit ID",
+    "paper_fruit_id_help": "AP apple · BN banana · OR orange · PR pear (pear is never used for training), then a number: "
+                           "AP01, BN12. The tag stays out of the camera's view.",
+    "paper_bad_id": "“{id}” is not a fruit ID. Use AP, BN, OR or PR followed by a number, e.g. AP01.",
+    "paper_need_id": "Type a fruit ID to start.",
+    "paper_angle": "Angle",
+    "paper_angle_help": "Turn the fruit a quarter turn between angles. Pick an angle that is already done to retake it: "
+                        "the kit keeps the latest photo of each angle.",
+    "paper_capture": "📸 Capture angle {k}/{n}",
+    "paper_retake": "🔁 Retake angle {k}",
+    "paper_saved": "Saved {path}",
+    "paper_condition_done": "All four angles done in this condition. Change the light or background, or type the next fruit.",
+    "paper_tips": "- One fruit, centred in the square, 25–30 cm from the lens\n- Same distance for every fruit\n"
+                  "- Press ⚪ Calibrate white once whenever the light changes",
+    "paper_progress": "Paper set: progress per fruit",
+    "paper_empty": "No paper photos yet.",
+    "paper_folder": "Folder: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit's pi_index.py reads it as is)",
+})
+TEXTS["tr"].update({
+    "project": "Proje",
+    "project_help": "Bitirme projesi: FruitQC modeli, etiketli rehberli çekim. Bildiri: ACCEE 2027 bildirisinin saha seti "
+                    "(meyve kimliği, 3 ışık × 2 arka plan × 4 açı, tahmin gösterilmez). İkisinin klasörleri ve kayıtları ayrıdır.",
+    "paper_tagline": "Bildiri saha seti: her meyve, her koşul, her açı",
+    "paper_conditions_help": "Her oturumda bir kez ayarla. L1 pencere gün ışığı · L2 tavan floresanı · L3 loş sıcak LED; "
+                             "B1 düz beyaz · B2 karışık.",
+    "paper_capturer": "Çeken",
+    "paper_title": "Bildiri saha seti (ACCEE 2027)",
+    "paper_intro": "Meyvenin kimliğini yaz, sonra altı ışık × arka plan koşulunun her birinde dört açıdan çek (24 fotoğraf). "
+                   "Tahmin bilerek gösterilmez: kalite sonra, meyve başına, modelden etkilenmemesi gereken iki "
+                   "etiketleyici tarafından belirlenir.",
+    "paper_fruit_id": "Meyve kimliği",
+    "paper_fruit_id_help": "AP elma · BN muz · OR portakal · PR armut (armut eğitimde hiç kullanılmaz), ardından numara: "
+                           "AP01, BN12. Etiket kameranın görüş alanına girmesin.",
+    "paper_bad_id": "“{id}” bir meyve kimliği değil. AP, BN, OR ya da PR ve ardından numara yaz, ör. AP01.",
+    "paper_need_id": "Başlamak için bir meyve kimliği yaz.",
+    "paper_angle": "Açı",
+    "paper_angle_help": "Açılar arasında meyveyi çeyrek tur çevir. Yeniden çekmek için tamamlanmış bir açıyı seç: "
+                        "kit her açının en son fotoğrafını kullanır.",
+    "paper_capture": "📸 Açı {k}/{n} çek",
+    "paper_retake": "🔁 Açı {k} yeniden çek",
+    "paper_saved": "Kaydedildi: {path}",
+    "paper_condition_done": "Bu koşulda dört açı da tamam. Işığı ya da arka planı değiştir veya sıradaki meyveyi yaz.",
+    "paper_tips": "- Tek meyve, karenin ortasında, mercekten 25–30 cm\n- Her meyvede aynı uzaklık\n"
+                  "- Işık her değiştiğinde bir kez ⚪ Beyazı kalibre et'e bas",
+    "paper_progress": "Bildiri seti: meyve başına ilerleme",
+    "paper_empty": "Henüz bildiri fotoğrafı yok.",
+    "paper_folder": "Klasör: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit'in pi_index.py'si doğrudan okur)",
+})
+
+
 def name(lang, key):
     """Display name of a fruit / quality / action / condition; the English key itself when there is no translation."""
     return NAMES.get(lang, {}).get(key, key)

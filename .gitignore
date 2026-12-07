@@ -16,6 +16,7 @@ runs/*/logits/
 
 # photos taken with the camera and demo output (the field dataset is backed up separately, not versioned)
 pi_app/captures/
+pi_app/captures_paper/
 demo_captures/
 pi_app/benchmark_results/
 

@@ -27,12 +27,16 @@ def parse_args():
     ap.add_argument("--source", default="auto", help="auto | picamera | webcam[:index] | folder:PATH")
     ap.add_argument("--threads", type=int, default=None, help="ONNX Runtime threads (default: CPU cores - 1)")
     ap.add_argument("--captures", default="captures", help="where 'Collect field images' saves frames")
+    ap.add_argument("--project", default=os.environ.get("FRUITQC_PROJECT", "thesis"), choices=["thesis", "paper"],
+                    help="which project the dashboard starts in (also FRUITQC_PROJECT in local.env)")
+    ap.add_argument("--paper-captures", default="captures_paper", help="where the paper mode saves its field set")
     ap.add_argument("--lang", default=os.environ.get("FRUITQC_LANG", i18n.DEFAULT), choices=list(i18n.LANGUAGES),
                     help="language the dashboard starts in (also FRUITQC_LANG in local.env)")
     return ap.parse_known_args(sys.argv[1:])[0]
 
 
 ARGS = parse_args()
+PROJECTS = ["thesis", "paper"]
 MODES = ["Guided capture", "Live camera", "Upload images", "Browser snapshot"]  # internal keys, shown translated
 METHODS = {"gradcam": "Grad-CAM", "gradcampp": "Grad-CAM++"}
 COLORS = {"ACCEPT": "#1a7f37", "INSPECT": "#b26a00", "REJECT": "#c62828", "UNCERTAIN": "#6b7280", "UNFAMILIAR": "#6d4ccf"}
@@ -148,6 +152,63 @@ def render(result, bundle, meta="", result_variant=None):
     st.caption(t("meta", infer=result.infer_ms, explain=result.explain_ms) + unfamiliar_meta + meta)
 
 
+def camera_colour_controls(worker):
+    """Expander "Colour & exposure" (shared by both projects). camera.json next to app.py holds the fixed white balance
+    and exposure, kept across restarts and shared by every tab. Returns the current settings."""
+    cam = load_camera_settings()
+    with st.expander(t("camera_colour"), expanded=False):
+        gains = cam["colour_gains"]
+        st.caption(t("wb_fixed", r=gains[0], b=gains[1]) if gains else t("wb_auto"))
+        can_calibrate = hasattr(worker, "request_white_calibration")  # an old worker cached before an update has no such method
+        if not can_calibrate:
+            st.warning(t("restart_needed"))
+        # not disabled while the camera is stopped: on the first page load this button is drawn before the camera starts
+        if st.button(t("calibrate_white"), help=t("calibrate_white_help"), disabled=not can_calibrate, width="stretch"):
+            res = {"error": t("camera_not_running")} if not worker.running else None
+            if res is None:
+                worker.request_white_calibration()
+                res = worker.wait_white_calibration()
+            if "gains" in res:
+                cam = load_camera_settings()
+                cam["colour_gains"] = res["gains"]
+                save_camera_settings(cam)
+                st.toast(t("calibrated_toast", r=res["gains"][0], b=res["gains"][1]))
+                st.rerun()
+            st.warning(t("calib_error", error=res["error"]))
+        if st.button(t("wb_auto_button"), help=t("wb_auto_button_help"), disabled=gains is None or not can_calibrate,
+                     width="stretch"):
+            cam = load_camera_settings()
+            cam["colour_gains"] = None
+            save_camera_settings(cam)
+            st.rerun()
+        # The camera is shared by every tab: the file is the truth. A tab writes it only when its own slider is moved,
+        # and a tab whose slider is stale (another tab or the phone changed it) is pulled to the file's value.
+        ss_ = st.session_state
+        if ss_.get("exposure_file") != cam["exposure_value"]:
+            ss_["exposure_file"] = ss_["exposure_value"] = cam["exposure_value"]
+
+        def exposure_moved():
+            cam_now = load_camera_settings()
+            cam_now["exposure_value"] = float(ss_["exposure_value"])
+            save_camera_settings(cam_now)
+            ss_["exposure_file"] = cam_now["exposure_value"]
+
+        st.slider(t("exposure"), -2.0, 2.0, step=0.25, help=t("exposure_help"), key="exposure_value",
+                  on_change=exposure_moved, disabled=not can_calibrate)
+        if getattr(worker, "warning", None):
+            st.warning(t("camera_warning", warning=worker.warning))
+    return cam
+
+
+# ---------------------------------------------------------------- project switch
+with st.sidebar:
+    PROJECT = choice(st.radio, "project", t("project"), PROJECTS, default=ARGS.project, help=t("project_help"))
+if PROJECT == "paper":
+    import paper_page  # noqa: E402  (draws the whole paper page, then stops the script)
+
+    paper_page.run(st, t, n, choice, img_html, live_worker, load_bundle, camera_colour_controls, ARGS)
+    st.stop()
+
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
     st.caption(t("tagline"))
@@ -191,48 +252,7 @@ if mode in ("Guided capture", "Live camera"):
                      if mode == "Live camera" else 0.0)
         swap_rb = st.checkbox(t("swap_rb"), False, help=t("swap_rb_help"), key="swap_rb")
         restart = st.button(t("restart_camera"), help=t("restart_camera_help")) if mode == "Guided capture" else False
-        cam = load_camera_settings()  # camera.json next to app.py: fixed white balance and exposure, kept across restarts
-        with st.expander(t("camera_colour"), expanded=False):
-            gains = cam["colour_gains"]
-            st.caption(t("wb_fixed", r=gains[0], b=gains[1]) if gains else t("wb_auto"))
-            can_calibrate = hasattr(worker, "request_white_calibration")  # an old worker cached before an update has no such method
-            if not can_calibrate:
-                st.warning(t("restart_needed"))
-            # not disabled while the camera is stopped: on the first page load this button is drawn before the camera starts
-            if st.button(t("calibrate_white"), help=t("calibrate_white_help"), disabled=not can_calibrate, width="stretch"):
-                res = {"error": t("camera_not_running")} if not worker.running else None
-                if res is None:
-                    worker.request_white_calibration()
-                    res = worker.wait_white_calibration()
-                if "gains" in res:
-                    cam = load_camera_settings()
-                    cam["colour_gains"] = res["gains"]
-                    save_camera_settings(cam)
-                    st.toast(t("calibrated_toast", r=res["gains"][0], b=res["gains"][1]))
-                    st.rerun()
-                st.warning(t("calib_error", error=res["error"]))
-            if st.button(t("wb_auto_button"), help=t("wb_auto_button_help"), disabled=gains is None or not can_calibrate,
-                         width="stretch"):
-                cam = load_camera_settings()
-                cam["colour_gains"] = None
-                save_camera_settings(cam)
-                st.rerun()
-            # The camera is shared by every tab: the file is the truth. A tab writes it only when its own slider is moved,
-            # and a tab whose slider is stale (another tab or the phone changed it) is pulled to the file's value.
-            ss_ = st.session_state
-            if ss_.get("exposure_file") != cam["exposure_value"]:
-                ss_["exposure_file"] = ss_["exposure_value"] = cam["exposure_value"]
-
-            def exposure_moved():
-                cam_now = load_camera_settings()
-                cam_now["exposure_value"] = float(ss_["exposure_value"])
-                save_camera_settings(cam_now)
-                ss_["exposure_file"] = cam_now["exposure_value"]
-
-            st.slider(t("exposure"), -2.0, 2.0, step=0.25, help=t("exposure_help"), key="exposure_value",
-                      on_change=exposure_moved, disabled=not can_calibrate)
-            if getattr(worker, "warning", None):
-                st.warning(t("camera_warning", warning=worker.warning))
+        cam = camera_colour_controls(worker)
     conditions = dict(session=session, light=light, background=background, camera=source + camera_settings_label(cam),
                       mode=mode.lower().replace(" ", "_"))
     log = SessionLog(ARGS.captures, bundle.fruits, bundle.qualities)

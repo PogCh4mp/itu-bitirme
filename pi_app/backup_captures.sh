@@ -58,6 +58,13 @@ fi
 mkdir -p captures
 rsync -a "$SRC"/ captures/
 
+# the paper's field set (paper mode of the dashboard), same rule: copy only, never delete
+if [ -d "$REPO/pi_app/captures_paper" ]; then
+    mkdir -p captures_paper
+    rsync -a "$REPO/pi_app/captures_paper"/ captures_paper/
+    git add -A captures_paper
+fi
+
 git add -A captures
 if git diff --cached --quiet; then
     log "no changes"
