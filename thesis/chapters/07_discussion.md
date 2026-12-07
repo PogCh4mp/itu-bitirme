@@ -126,8 +126,8 @@ UNFAMILIAR before and after re-fitting the threshold.]`
 - **The mixed class.** It denotes a batch, not a property of a fruit, and its images differ from the others in
   background and composition (§3.1). A model can score well on it for the wrong reason, and INSPECT has a clear
   meaning only when several fruits are presented together.
-- **One device, one camera, one view.** A fixed-focus module without infrared filter `[TODO: update after the Camera
-  Module 3]`, one viewpoint, one side of the fruit. A defect on the hidden side is not seen. Lighting is whatever the
+- **One device, one camera, one view.** One camera module with a manually set focus (the first session used an
+  earlier module without infrared filter), one viewpoint, one side of the fruit. A defect on the hidden side is not seen. Lighting is whatever the
   room provides.
 - **One training run.** Each experiment was run once with one seed; differences smaller than the bootstrap intervals
   (for example between the two pretrained backbones) should not be read as rankings.

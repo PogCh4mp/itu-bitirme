@@ -335,6 +335,14 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   Focus feature (ba90a53): live sharpness under both previews; lens sweep only for cameras with LensPosition.
   **Pending (Yaman):** fix the camera in place, turn the lens to maximum sharpness at the working distance, then
   ⚪ Calibrate white. Old NoIR field photos have a colour cast: start a new capture session with this camera.
+
+- Dec 8: folders moved on the Mac to `~/Desktop/Academic/project/{bitirme,bildiri}`; one desktop session now runs both
+  the thesis and the paper (root `project/CLAUDE.md`). Thesis text updated for the camera change (chapters 03, 04, 05,
+  06, 07 and the outline): IMX219 NoIR for the 19 Oct session, AI Camera IMX500 from 7 Dec, manual focus + sharpness
+  meter, on-sensor NPU unused; old Camera Module 3 TODOs removed. Still open: `[TODO: distance in cm]` in §3.3.2
+  (after Yaman sets the focus) and §4.8.2's calibration TODO. Paper: `fruitpi_kit` installed on the Pi
+  (`~/fruitpi_kit`, `~/fruitpi-venv`, ai-edge-litert 2.4.1); the paper-mode capture files were dry-run through the
+  whole kit chain on the Mac (`bildiri/fruitpi_kit/tests/smoke_paper_mode.sh`, passes).
 ---
 
 ## 10. Open problems and next steps (in this order)

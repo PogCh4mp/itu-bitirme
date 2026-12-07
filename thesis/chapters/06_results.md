@@ -304,7 +304,7 @@ This section will report, for the deployed model and for the model fine-tuned on
   adaptation did not cost in-distribution accuracy);
 - the share of field photographs flagged UNFAMILIAR before and after re-fitting the threshold;
 - example failures with their heatmaps, and, if photographs with both camera modules exist, the effect of the camera
-  upgrade.
+  change (IMX219 NoIR → AI Camera IMX500).
 
 The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave a first
 indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, with a pale

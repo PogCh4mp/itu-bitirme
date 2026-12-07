@@ -313,12 +313,16 @@ depends on ONNX Runtime, NumPy, Pillow, Picamera2 and Streamlit; no deep-learnin
 a `systemd` service that starts at boot and serves the dashboard on port 8501 to any browser on the network, including a
 phone.
 
-Two camera lessons are worth recording. The module used in this work reports itself as an IMX219 (Camera Module 2
-class) but has no infrared filter (a "NoIR" unit): with the standard tuning file every picture is magenta and white
+Two camera lessons are worth recording. The module used for the first field session reports itself as an IMX219
+(Camera Module 2 class) but has no infrared filter (a "NoIR" unit): with the standard tuning file every picture is magenta and white
 paper looks pink, which shifts the network's answers. Loading the NoIR tuning file restores neutral colours. Second,
 the camera's 640 × 480 sensor mode is a centre crop of the sensor, so the preview looked zoomed in; the application
 selects the smallest sensor mode that keeps the full field of view (1640 × 1232) and lets the image signal processor
-scale it down. `[TODO: update when the Camera Module 3 (standard, with IR filter and autofocus) is installed]`
+scale it down. From 7 December the module is the Raspberry Pi AI Camera (Sony IMX500), which has an infrared
+filter and therefore uses the standard tuning; the application again selects a full-field mode (2028 × 1520) and
+scales it to 640 × 480. Its focus is set by hand, so the dashboard shows a live sharpness value (variance of the
+Laplacian in the centre square) to find the sharpest ring position, and the white balance is fixed once with a
+sheet of white paper. The camera's on-sensor neural accelerator is not used.
 
 ### 4.8.2 The dashboard
 

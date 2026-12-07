@@ -167,7 +167,7 @@ One sentence per chapter `[TODO]`.
 - Action priority: UNFAMILIAR > UNCERTAIN > ACCEPT / INSPECT / REJECT.
 
 ### 4.8 Edge deployment
-- Hardware: Raspberry Pi 5 (4 cores, 8 GB), Pi Camera (IMX219 NoIR → Camera Module 3 standard `[TODO: final camera]`),
+- Hardware: Raspberry Pi 5 (4 cores, 8 GB), Pi Camera (IMX219 NoIR for the 19 Oct session → Raspberry Pi AI Camera IMX500 from 7 Dec, IR filter, manual focus; on-sensor NPU unused),
   ONNX Runtime CPU, 3 inference threads, systemd service.
 - Dashboard (Streamlit): guided capture (preview → capture → result → continue / redo / correct), live mode, upload,
   browser snapshot; shared camera worker across browser tabs; English/Turkish interface.
@@ -175,7 +175,7 @@ One sentence per chapter `[TODO]`.
   background, camera; daily automatic backup to a Git branch; notebook section that splits field photos by session,
   measures, fine-tunes, re-quantizes and re-fits the thresholds.
 - Camera lessons: NoIR sensor needs the NoIR tuning file or the picture is magenta; the 640×480 sensor mode is a centre
-  crop — use the full-field-of-view mode and let the ISP scale.
+  crop — use the full-field-of-view mode and let the ISP scale; manual-focus AI Camera → live sharpness meter + one-time white calibration.
 
 ---
 
@@ -257,7 +257,7 @@ One sentence per chapter `[TODO]`.
   pomegranate under the NoIR camera was called "apple" with high confidence → colour cast and domain gap).
 - After fine-tuning on field-train sessions: field-test accuracy, FruitNet test accuracy (forgetting check), new
   thresholds. Figure `field_before_after.png` from notebook §12.
-- Effect of the camera upgrade (NoIR IMX219 vs. Camera Module 3), if both sets of photos exist.
+- Effect of the camera upgrade (NoIR IMX219 vs. AI Camera IMX500), if both sets of photos exist.
 
 ---
 
@@ -267,7 +267,7 @@ One sentence per chapter `[TODO]`.
   field study is the real test; honest comparison with the baseline (reproduced, not inflated).
 - Quantization vs. pruning on small, already-efficient backbones.
 - Closed-form CAM: where it applies (linear heads on pooled features) and where it does not.
-- Limitations: five fruits, one camera, fixed-focus optics, lighting, "mixed" class ambiguity, small field set.
+- Limitations: five fruits, one camera, manually focused optics at one distance, lighting, "mixed" class ambiguity, small field set.
 - Threats to validity: label noise in FruitNet, self-labelled field photos, session-based split with few sessions.
 
 ## 8. Conclusion and Future Work

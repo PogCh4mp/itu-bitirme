@@ -121,7 +121,8 @@ dashboard, so that the data pipeline is part of the deliverable rather than a on
 ### 3.3.2 Capture protocol
 
 - **Setup.** The Pi camera looks down at a work surface; the fruit is placed in the centre of the preview square,
-  about 25–30 cm from the lens (the current module has fixed focus). For *mixed*, several fruits of both qualities
+  at a fixed working distance from the lens; the AI Camera's focus ring is turned once to the sharpest setting
+  at that distance (the dashboard shows a live sharpness value) and then left alone `[TODO: distance in cm]`. For *mixed*, several fruits of both qualities
   are placed together, as in FruitNet.
 - **Variation.** Backgrounds (table, white paper, matte black card, cloth), light (daylight, lamp, both, dim) and the side of the fruit
   facing the camera are varied on purpose. Each combination of day and place is a *session*, named with the date
@@ -162,8 +163,8 @@ fallback, and this is reported as such.
 ### 3.3.5 Known differences from FruitNet
 
 The field images differ from the training distribution in ways that are expected to cost accuracy and that the field
-study is designed to expose: a different sensor and colour rendering (the current module has no infrared filter, see
-§4.8.1); a fixed camera distance and viewpoint instead of hand-held framing; indoor light; local fruit varieties
+study is designed to expose: a different sensor and colour rendering (§4.8.1; the first session used a module without
+infrared filter, later sessions the AI Camera with a fixed white balance); a fixed camera distance and viewpoint instead of hand-held framing; indoor light; local fruit varieties
 (the pale pomegranate of §6.8 is one example); and a 640 × 480 source frame cropped to 480 × 480
 rather than a 256-pixel photograph. The first observations on the camera, before any fine-tuning, are reported in
 §6.8.

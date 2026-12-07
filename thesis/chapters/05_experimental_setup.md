@@ -75,8 +75,9 @@ web server), batch size 1, 224 × 224 uint8 input, 5 warm-up runs and 100 timed 
 the benchmark. The CPU temperature and the throttling flag were read before and after. The live-loop figure was
 measured with the real camera through the application's own worker thread.
 
-**Dashboard and field capture** run on the same Pi with a Raspberry Pi camera (IMX219 sensor without infrared filter
-for the sessions reported here; `[TODO: Camera Module 3 from <date>]`), Picamera2, Streamlit 1.67, served over the
+**Dashboard and field capture** run on the same Pi with a Raspberry Pi camera: an IMX219 module without infrared filter
+for the first session (19 October) and the Raspberry Pi AI Camera (Sony IMX500, with infrared filter and a manually
+set focus) from 7 December onwards; its on-sensor accelerator is not used, all inference runs on the Pi's CPU. Picamera2, Streamlit 1.67, served over the
 local network and over a Tailscale VPN to a phone.
 
 ## 5.4 Procedure
