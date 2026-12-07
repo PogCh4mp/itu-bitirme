@@ -48,8 +48,9 @@ many field photographs were needed; whether FruitNet accuracy was kept.]`
 **Why INT8 was almost free.** Post-training quantization cost the deployed network 0.08 points and made it 2.9 times
 faster and 3.5 times smaller. This is the outcome EfficientNet-Lite was designed for: the family drops the two
 components that quantize badly (§2.2). MobileNetV3, which keeps them, lost 0.55 points and gained only 1.6 times in
-speed, so that the network with the fewest operations was not the fastest on the device. `[TODO: this is an
-association, not an ablation; say so, or cite the per-layer evidence if the mac session has it.]`
+speed, so that the network with the fewest operations was not the fastest on the device. This is an association
+between architecture and quantization cost observed on two networks, not an ablation: no layer was swapped or
+measured on its own, so the explanation through the two components is plausible but not shown here.
 
 **Why pruning was expensive.** Removing 30 % of the channels halved the operations and cost 3.4 points of exact match;
 50 % cost 10.6 points (INT8 variants, Table 6.5), with the quality head losing the most. Three
@@ -104,12 +105,16 @@ accelerator that returns the feature map.
 
 **Calibration.** The deployed probabilities are the raw, slightly under-confident ones, because the fitted
 temperatures were below one and are floored at one in the engine (§6.3.4). Under-confidence is the safe direction
-for a sorter, but it means the confidences shown to the operator are not calibrated in the strict sense. `[TODO: ECE
-of the deployed model with T = 1, pending in §6.3.4.]`
+for a sorter, but it means the confidences shown to the operator are not calibrated in the strict sense: with T = 1
+the deployed INT8 model has an expected calibration error of 0.080 for fruit and 0.061 for quality on the test split
+(15 bins; mean confidence 0.92 and 0.93 against accuracies of 99.96 % and 99.42 %), in line with §6.3.4.
 
 **UNCERTAIN.** The joint-confidence threshold turns some errors into requests for a second look: the single
-fruit-type error in the test set falls below it. `[TODO: coverage and accuracy at the deployed threshold on the test
-split, if available from result.json.]` `[FIELD RESULT PENDING: share of field photographs reported UNCERTAIN, and
+fruit-type error in the test set falls below it. At the deployed threshold of 0.5, 4 of the 2,565 test images
+(0.16 %) are reported UNCERTAIN; they include the only fruit-type error and 2 of the 16 images with any error, and
+exact match on the answered images rises from 99.38 % to 99.45 % (`report/results/calibration_deployed.md`, measured
+on the Mac's ARM CPU). The threshold therefore costs almost no coverage on FruitNet, but it also catches few of the
+quality errors, which are made with high confidence. `[FIELD RESULT PENDING: share of field photographs reported UNCERTAIN, and
 accuracy on the rest.]`
 
 **UNFAMILIAR.** The energy threshold flags 1 % of validation images by construction and all synthetic non-fruit

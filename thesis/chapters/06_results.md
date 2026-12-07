@@ -296,15 +296,61 @@ camera without re-fitting, is part of the field study. `[FIELD RESULT PENDING]`
 
 ## 6.8 Field study on the Raspberry Pi camera `[FIELD RESULT PENDING]`
 
-This section will report, for the deployed model and for the model fine-tuned on field-train sessions (§4.8.3):
+The field study follows the protocol of §3.3 and the procedure of §4.8.3: whole capture sessions are held out as the
+field test set, the deployed model is measured on it, the network is fine-tuned on the remaining sessions together
+with FruitNet-train, and both are measured again. All numbers in this section come from notebook §12
+(`runs/<run>/bundle_field/report/`) and `pi_app/benchmark.py --field`, measured on ARM.
 
-- the number of labelled field photographs per class and session, and which sessions form the field test set;
-- accuracy per class and the confusion matrix on the field test set, *before* fine-tuning;
-- the same *after* fine-tuning, together with the FruitNet test accuracy of the fine-tuned model (to show that
-  adaptation did not cost in-distribution accuracy);
-- the share of field photographs flagged UNFAMILIAR before and after re-fitting the threshold;
-- example failures with their heatmaps, and, if photographs with both camera modules exist, the effect of the camera
-  change (IMX219 NoIR → AI Camera IMX500).
+### 6.8.1 The field set
+
+Table 6.x lists the labelled field photographs. `[FIELD RESULT PENDING: fill from the notebook's field summary]`
+
+| fruit | good | mixed | bad | sessions | of which in field test |
+|---|---|---|---|---|---|
+| apple | n | n | n | n | n |
+| banana | n | n | n | n | n |
+| lime | n | n | n | n | n |
+| orange | n | n | n | n | n |
+| pomegranate | n | n | n | n | n |
+| **all** | n | n | n | n | n |
+
+Camera: Raspberry Pi AI Camera (IMX500), fixed white balance, `[TODO: distance in cm]`. Lights and backgrounds per
+session are in `captures/session_log.csv`. The NoIR session of 19 October is `[kept apart / excluded]` because of its
+colour cast.
+
+### 6.8.2 Before fine-tuning
+
+Table 6.y: deployed INT8 model on the field test set; 95 % ranges from a bootstrap over sessions.
+`[FIELD RESULT PENDING]`
+
+| metric | FruitNet test (Table 6.1) | field test |
+|---|---|---|
+| fruit accuracy | 99.96 % | xx.x % [xx, xx] |
+| quality accuracy | 99.42 % | xx.x % [xx, xx] |
+| both right | 99.38 % | xx.x % [xx, xx] |
+| bad fruit caught | 99.9 % | xx.x % |
+| reported UNCERTAIN | 0.16 % | xx.x % |
+| reported UNFAMILIAR | 1.0 % (validation) | xx.x % |
+
+Confusion matrices (Figure 6.x, `field_confusion_before.png`) and the three most frequent errors with their two
+heatmaps (Figure 6.y) follow. `[FIELD RESULT PENDING: one paragraph — which classes fail, and do the heatmaps sit on
+the fruit, the background or the edge of the picture?]`
+
+### 6.8.3 After fine-tuning
+
+Table 6.z: the same test sessions after fine-tuning on the field-train sessions (recipe `finetune_field`, §4.8.3),
+together with the FruitNet test result of the fine-tuned model as a forgetting check. `[FIELD RESULT PENDING]`
+
+| model | field test both right | field test fruit | field test quality | FruitNet test both right | UNFAMILIAR on field test |
+|---|---|---|---|---|---|
+| deployed INT8 (before) | xx.x % | xx.x % | xx.x % | 99.38 % | xx.x % |
+| fine-tuned INT8 (after) | xx.x % | xx.x % | xx.x % | xx.x % | xx.x % (threshold re-fitted) |
+
+Figure 6.z (`field_before_after.png`, notebook §12) shows the per-class change.
+`[FIELD RESULT PENDING: one paragraph — how much of the gap closes, which classes still fail, and whether FruitNet
+accuracy was kept.]`
+
+### 6.8.4 Observations
 
 The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave a first
 indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, with a pale

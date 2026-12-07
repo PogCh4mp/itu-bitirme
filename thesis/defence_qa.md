@@ -95,10 +95,11 @@ It is a property of a picture: several fruits of both qualities together. Its im
 only when a batch is presented. `[Yaman: check how the data article defines "mixed" — review note B8.]`
 
 **Q14. The dataset has shortcuts — all grayscale images are one class. How do you know the model did not learn them?**
-**[WEAK]**
-The grayscale shortcut was countered by applying random grayscale to all classes in training. That it worked was
-not tested directly, for example by converting test images of other classes to grayscale and counting how many
-become "good pomegranate". The heatmaps are qualitative evidence only. This test is cheap and could be added.
+The shortcut was countered by applying random grayscale to all classes in training, and this was tested directly
+(§6.3.5): every colour test image of the other classes was converted to grayscale and classified again. Only 2 of
+1,635 became "good pomegranate", and exact match on them stayed at 99.0 % (99.6 % in colour). A learned "no colour →
+good pomegranate" rule would have flipped most of them. The heatmaps remain qualitative, but the shortcut itself is
+measured.
 
 **Q15. Who decides what "good" and "bad" mean?**
 In FruitNet, the dataset's annotators; in the field set, the operator. Neither follows a grading standard, and
@@ -184,11 +185,11 @@ orange, the only fruit-type error, at confidence 0.45, so it is reported UNCERTA
 good. In photo groups: 7 of 921.
 
 **Q29. Your INT8 model was 35 points worse on Colab. Why, and how do you know ARM is the "right" answer?**
-The same files gave 60.9 % on Colab's x86 CPU and 95.5 % on ARM for the baseline. The x86 CPU lacks VNNI
-instructions and its 8-bit kernels saturate; ONNX Runtime documents this for one quantization format, and it was
-observed here with signed activations too. ARM is the right answer because it is where the model runs, and because
-the ARM result agrees with FP32 to within 0.08 points. `[The mechanism for the S8S8 case is observed, not
-explained — say so.]`
+The same files gave 60.9 % on Colab's x86 CPU and 95.5 % on ARM for the baseline. On x86 CPUs without VNNI
+instructions, ONNX Runtime's 8-bit kernels can saturate; this is documented for one quantization format (unsigned
+activations with signed weights). Our files are S8S8, so for them the mechanism is observed, not explained: the
+x86 result is wrong, but which kernel causes it was not traced. ARM is the right answer because it is where the
+model runs, and because the ARM result agrees with FP32 to within 0.08 points.
 
 **Q30. How do you know the heatmaps are faithful? They look nice, but so do many wrong explanations.** **[WEAK]**
 Two separate things. That the closed-form maps *are* Grad-CAM is verified numerically (relative error at most 10⁻⁴).
@@ -230,7 +231,7 @@ seeds; and try iterative pruning to see whether the pruning result is a property
 | Q5 | CAM novelty | The closed form is CAM (2016) | Nothing to close; frame the contribution as use on INT8 in an inference-only runtime |
 | Q25 | Single seed | No run-to-run variance | Three seeds for E1–E3 |
 | Q33 | Operator-biased labels | Labels entered after seeing the prediction | Blind relabelling of a sample |
-| Q30, Q14 | Heatmap faithfulness, shortcuts | Qualitative only; grayscale shortcut not tested directly | Deletion test; grayscale test on other classes |
+| Q30 | Heatmap faithfulness | Qualitative only (grayscale shortcut for Q14 now tested, §6.3.5) | Deletion test or mask-based energy ratio |
 | Q23 | Pruning | One-shot recipe only | Iterative pruning, longer fine-tune |
 | Q24, Q20 | UNFAMILIAR / UNCERTAIN | Easy negatives only; thresholds not validated on field data | Hard negatives; field energy and confidence distributions |
 

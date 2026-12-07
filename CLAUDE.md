@@ -343,6 +343,12 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   (after Yaman sets the focus) and §4.8.2's calibration TODO. Paper: `fruitpi_kit` installed on the Pi
   (`~/fruitpi_kit`, `~/fruitpi-venv`, ai-edge-litert 2.4.1); the paper-mode capture files were dry-run through the
   whole kit chain on the Mac (`bildiri/fruitpi_kit/tests/smoke_paper_mode.sh`, passes).
+- Dec 8 (later): `report/calibration_deployed.py` → `report/results/calibration_deployed.{md,json}` (ARM, test split):
+  deployed INT8 at T = 1 has ECE 0.080 fruit / 0.061 quality; at min_confidence 0.5, 4 of 2,565 images are UNCERTAIN
+  (catches the only fruit error and 2 of 16 errors), exact match on answered 99.45 % vs 99.38 % all. Used to fill the
+  §7.2 and §7.4 TODOs (07_discussion.md). `defence_qa.md`: Q14 now cites the grayscale test (no longer WEAK), Q29 says
+  the S8S8 mechanism is observed, not explained. §6.8 rewritten as a skeleton (6.8.1 field set, 6.8.2 before,
+  6.8.3 after, 6.8.4 observations) with tables of placeholders, ready for notebook §12 output.
 ---
 
 ## 10. Open problems and next steps (in this order)

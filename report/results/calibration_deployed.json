@@ -1,0 +1,49 @@
+{
+  "variant": "effnet_lite0_int8",
+  "images": 2565,
+  "bins": 15,
+  "machine": "Darwin arm64",
+  "min_confidence": 0.5,
+  "fitted_T": {
+    "fruit": 0.2,
+    "quality": 0.38985565985830434
+  },
+  "used_T": {
+    "fruit": 1.0,
+    "quality": 1.0
+  },
+  "T1": {
+    "ece_fruit": 0.08033002171135321,
+    "ece_quality": 0.060910920673876004,
+    "ece_joint": 0.13527406845641182,
+    "mean_conf_fruit": 0.9192799925804138,
+    "acc_fruit": 0.9996101364522417,
+    "mean_conf_quality": 0.9346811175346375,
+    "acc_quality": 0.9941520467836257,
+    "coverage": 0.9984405458089669,
+    "uncertain": 4,
+    "exact_answered": 0.9945333853963295,
+    "exact_all": 0.9937621832358674,
+    "errors_total": 16,
+    "errors_caught_uncertain": 2,
+    "fruit_errors_total": 1,
+    "fruit_errors_caught": 1
+  },
+  "engine": {
+    "ece_fruit": 0.08033002171135321,
+    "ece_quality": 0.060910920673876004,
+    "ece_joint": 0.13527406845641182,
+    "mean_conf_fruit": 0.9192799925804138,
+    "acc_fruit": 0.9996101364522417,
+    "mean_conf_quality": 0.9346811175346375,
+    "acc_quality": 0.9941520467836257,
+    "coverage": 0.9984405458089669,
+    "uncertain": 4,
+    "exact_answered": 0.9945333853963295,
+    "exact_all": 0.9937621832358674,
+    "errors_total": 16,
+    "errors_caught_uncertain": 2,
+    "fruit_errors_total": 1,
+    "fruit_errors_caught": 1
+  }
+}
