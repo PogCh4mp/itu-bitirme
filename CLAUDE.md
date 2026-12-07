@@ -132,6 +132,13 @@ changed (or show `diff`) so they can be copied back.
 Start: `run.sh` → `streamlit run app.py -- --bundle bundle --source $FRUITQC_SOURCE`.
 App arguments: `--bundle`, `--source`, `--threads` (default cores − 1), `--captures` (default `captures`).
 
+**Project switch** (sidebar, under the language; `--project thesis|paper`, `FRUITQC_PROJECT` in `local.env`, Dec 7):
+"Graduation project" is everything below. "Paper (ACCEE 2027)" (`paper.py`, `paper_page.py`) captures the field set of
+Yaman's ACCEE 2027 paper (separate project with Özgün Girgin; its code is `~/Desktop/Academic/özgün/fruitpi_kit`):
+fruit ID (AP/BN/OR/PR + number) → lights L1–L3 × backgrounds B1–B2 × 4 angles, no prediction shown (annotators label
+per fruit later), same-day warning per fruit. Files: `pi_app/captures_paper/images/<ID>/…` + `capture_log.csv` in
+fruitpi_kit's format; git-ignored, included in the `pi-data` backup. Never mix it with `captures/`.
+
 Modes (sidebar "Input"):
 1. **Guided capture** (default): live preview → **Capture** → result (labels, confidences, two heatmaps) →
    **Continue** (prediction was right, logged `accepted`), **Redo** (logged `retaken`, not labelled),
@@ -314,6 +321,12 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   the pomegranate→apple error survives even grayscale (not a colour problem → needs field photos in training). Today's
   engine flags most of these photos UNFAMILIAR. Exploratory only, not a field-accuracy number. Shared-folder rules for
   sessions added to §10.7; a root `~/Desktop/Academic/bitirme/CLAUDE.md` now points here.
+
+- Dec 7: **paper mode** (project switch, see §6) written by a desktop session of the ACCEE paper (folder `özgün`) in a
+  separate worktree `../fruitqc-paper`, branch `paper-mode`; 52 tests pass on the Mac; fast-forwarded to `main` (01738c9),
+  pulled on the Pi and the service restarted by Yaman; both projects verified in the browser over Tailscale. No paper
+  photo taken yet. Pending: paper photos are 640×480 frames (paper text says 1280×960, to be fixed there); the
+  same-day warning text is English only.
 
 ---
 
