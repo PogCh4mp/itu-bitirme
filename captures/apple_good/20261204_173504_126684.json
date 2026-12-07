@@ -1,0 +1,22 @@
+{
+  "true": {
+    "fruit": "apple",
+    "quality": "good"
+  },
+  "predicted": {
+    "fruit": "apple",
+    "quality": "good",
+    "confidence": 0.3649589419364929,
+    "uncertain": true,
+    "unfamiliar": true
+  },
+  "variant": "effnet_lite0_int8",
+  "conditions": {
+    "session": "2026-12-04",
+    "light": "daylight",
+    "background": "table",
+    "camera": "picamera:noir",
+    "mode": "guided_capture"
+  },
+  "full_image": "all/20261204_173504_126684_full.jpg"
+}
