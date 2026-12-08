@@ -355,6 +355,9 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   0.006 for random cells (gap holds at 20 % and 40 %). New thesis §6.6.4; §7.3, Chapter 8 and defence Q30 (no longer
   WEAK) updated. Thesis builds with pandoc. Paper side: `bildiri/etiketleme_kurali_ve_cekim_formu.md` (labelling rule
   draft + capture-day sheet) and an edited copy of the draft docx.
+- Dec 8 (evening): paper-mode tip now says calibrate white once only (45ccb63); `run.sh` passes `FRUITQC_PROJECT` as
+  `--project` (sourced local.env vars were not exported, 90d02ae). Pi `local.env` has `FRUITQC_PROJECT=paper`: the
+  dashboard now starts in paper mode (verified).
 ---
 
 ## 10. Open problems and next steps (in this order)
