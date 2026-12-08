@@ -306,7 +306,7 @@ TEXTS["en"].update({
                    "(24 photos). No prediction is shown on purpose: quality is labelled later, per fruit, by two "
                    "annotators who must not be influenced by the model.",
     "paper_fruit_id": "Fruit ID",
-    "paper_fruit_id_help": "AP apple · BN banana · OR orange · PR pear (pear is never used for training), then a number: "
+    "paper_fruit_id_help": "AP apple · BN banana · OR orange · PR pear · PG pomegranate (pear and pomegranate are never used for training), then a number: "
                            "AP01, BN12. The tag stays out of the camera's view.",
     "paper_bad_id": "“{id}” is not a fruit ID. Use AP, BN, OR or PR followed by a number, e.g. AP01.",
     "paper_need_id": "Type a fruit ID to start.",
@@ -350,7 +350,7 @@ TEXTS["tr"].update({
                    "Tahmin bilerek gösterilmez: kalite sonra, meyve başına, modelden etkilenmemesi gereken iki "
                    "etiketleyici tarafından belirlenir.",
     "paper_fruit_id": "Meyve kimliği",
-    "paper_fruit_id_help": "AP elma · BN muz · OR portakal · PR armut (armut eğitimde hiç kullanılmaz), ardından numara: "
+    "paper_fruit_id_help": "AP elma · BN muz · OR portakal · PR armut · PG nar (armut ve nar eğitimde hiç kullanılmaz), ardından numara: "
                            "AP01, BN12. Etiket kameranın görüş alanına girmesin.",
     "paper_bad_id": "“{id}” bir meyve kimliği değil. AP, BN, OR ya da PR ve ardından numara yaz, ör. AP01.",
     "paper_need_id": "Başlamak için bir meyve kimliği yaz.",

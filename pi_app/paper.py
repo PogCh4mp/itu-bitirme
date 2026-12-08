@@ -1,7 +1,7 @@
 """Paper mode (ACCEE 2027 field set): capture log in the format of fruitpi_kit's pi/capture.py (no Streamlit, testable).
 
 The paper's protocol differs from the thesis' guided capture:
-  - every physical fruit has an ID (AP01 apple, BN01 banana, OR01 orange, PR01 pear) and is photographed under
+  - every physical fruit has an ID (AP01 apple, BN01 banana, OR01 orange, PR01 pear, PG01 pomegranate) and is photographed under
     3 lights (L1 window daylight, L2 ceiling fluorescent, L3 dim warm LED) x 2 backgrounds (B1 plain white,
     B2 cluttered) x 4 angles = 24 photos;
   - quality is labelled per FRUIT later, by two annotators who do not see each other's labels, so nothing is labelled
@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image
 
-PREFIX_TO_FRUIT = {"AP": "apple", "BN": "banana", "OR": "orange", "PR": "pear"}
+PREFIX_TO_FRUIT = {"AP": "apple", "BN": "banana", "OR": "orange", "PR": "pear", "PG": "pomegranate"}
 PAPER_LIGHTS = ("L1", "L2", "L3")
 PAPER_BACKGROUNDS = ("B1", "B2")
 ANGLES = 4
@@ -30,9 +30,9 @@ FIELDS = ["relpath", "fruit_id", "fruit", "lighting", "background", "angle",
 def parse_fruit_id(text):
     """'ap 7' / 'AP07' -> ('AP07', 'apple'). Raises ValueError with a readable message otherwise."""
     s = re.sub(r"\s+", "", str(text)).upper()
-    m = re.match(r"^(AP|BN|OR|PR)(\d{1,3})$", s)
+    m = re.match(r"^(AP|BN|OR|PR|PG)(\d{1,3})$", s)
     if not m:
-        raise ValueError(f"{text!r}: expected AP/BN/OR/PR followed by a number, e.g. AP01")
+        raise ValueError(f"{text!r}: expected AP/BN/OR/PR/PG followed by a number, e.g. AP01")
     fid = f"{m.group(1)}{int(m.group(2)):02d}"
     return fid, PREFIX_TO_FRUIT[m.group(1)]
 

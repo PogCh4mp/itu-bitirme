@@ -358,6 +358,8 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
 - Dec 8 (evening): paper-mode tip now says calibrate white once only (45ccb63); `run.sh` passes `FRUITQC_PROJECT` as
   `--project` (sourced local.env vars were not exported, 90d02ae). Pi `local.env` has `FRUITQC_PROJECT=paper`: the
   dashboard now starts in paper mode (verified).
+  Field fruits shared with the paper (Yaman): apple, banana, orange, pomegranate, pear — **no lime** in the field set
+  (thesis must say lime field accuracy is not measured); pear = unseen fruit (UNFAMILIAR check). Paper-mode ID PG = pomegranate.
 ---
 
 ## 10. Open problems and next steps (in this order)

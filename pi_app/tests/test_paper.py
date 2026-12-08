@@ -16,7 +16,7 @@ def frame():
 
 
 @pytest.mark.parametrize("raw,fid,fruit", [("AP01", "AP01", "apple"), ("ap 7", "AP07", "apple"),
-                                           ("pr12", "PR12", "pear"), ("OR003", "OR03", "orange")])
+                                           ("pr12", "PR12", "pear"), ("pg7", "PG07", "pomegranate"), ("OR003", "OR03", "orange")])
 def test_fruit_ids_are_normalised(raw, fid, fruit):
     assert parse_fruit_id(raw) == (fid, fruit)
 
