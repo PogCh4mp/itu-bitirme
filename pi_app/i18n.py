@@ -318,7 +318,7 @@ TEXTS["en"].update({
     "paper_saved": "Saved {path}",
     "paper_condition_done": "All four angles done in this condition. Change the light or background, or type the next fruit.",
     "paper_tips": "- One fruit, centred in the square, 25–30 cm from the lens\n- Same distance for every fruit\n"
-                  "- Press ⚪ Calibrate white once whenever the light changes",
+                  "- Press ⚪ Calibrate white only once, at the start (white paper, L1); do not recalibrate when the light changes: the colour difference is part of the condition",
     "paper_progress": "Paper set: progress per fruit",
     "paper_empty": "No paper photos yet.",
     "paper_folder": "Folder: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit's pi_index.py reads it as is)",
@@ -362,7 +362,7 @@ TEXTS["tr"].update({
     "paper_saved": "Kaydedildi: {path}",
     "paper_condition_done": "Bu koşulda dört açı da tamam. Işığı ya da arka planı değiştir veya sıradaki meyveyi yaz.",
     "paper_tips": "- Tek meyve, karenin ortasında, mercekten 25–30 cm\n- Her meyvede aynı uzaklık\n"
-                  "- Işık her değiştiğinde bir kez ⚪ Beyazı kalibre et'e bas",
+                  "- ⚪ Beyazı kalibre et'e yalnızca başta bir kez bas (beyaz kâğıt, L1); ışık değişince yeniden basma: renk farkı koşulun parçası",
     "paper_progress": "Bildiri seti: meyve başına ilerleme",
     "paper_empty": "Henüz bildiri fotoğrafı yok.",
     "paper_folder": "Klasör: {folder} (images/<ID>/…, capture_log.csv — fruitpi_kit'in pi_index.py'si doğrudan okur)",
