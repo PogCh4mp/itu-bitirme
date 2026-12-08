@@ -388,7 +388,8 @@ Then look at the wrong images (`captures/all/<capture_id>.jpg`) and the heatmaps
 distance/size, or the fruit itself (e.g. a pale pomegranate variety that looks unlike the dataset's red ones)?
 
 ### 10.2 Collect field photos
-About 30 per fruit × quality (≈450) with the Guided capture screen. Protocol:
+**Field fruits (final, Dec 8): apple, banana, orange, pomegranate + pear (unseen, true fruit "other"); no lime.**
+About 30 per fruit × quality for the four (≈360) + ~30 pears, with the Guided capture screen. Protocol:
 - one fruit centred at 25–30 cm (for "mixed": a few fruits of different quality together, as in the dataset);
 - vary background (table, white paper, black, cloth), light (daylight, lamp) and the fruit's side; under LED light with
   the NoIR camera, press "⚪ Calibrate white" once per light setting;

@@ -332,10 +332,13 @@ Table 6.x lists the labelled field photographs. `[FIELD RESULT PENDING: fill fro
 |---|---|---|---|---|---|
 | apple | n | n | n | n | n |
 | banana | n | n | n | n | n |
-| lime | n | n | n | n | n |
 | orange | n | n | n | n | n |
 | pomegranate | n | n | n | n | n |
 | **all** | n | n | n | n | n |
+| pear (unseen, not in "all") | n | n | n | n | n |
+
+Lime is not part of the field set (§3.3.2). For pears, the result is the share flagged UNFAMILIAR or UNCERTAIN
+`[FIELD RESULT PENDING]`, compared with the share of real trained fruit flagged the same way `[FIELD RESULT PENDING]`.
 
 Camera: Raspberry Pi AI Camera (IMX500), fixed white balance, `[TODO: distance in cm]`. Lights and backgrounds per
 session are in `captures/session_log.csv`. The NoIR session of 19 October is `[kept apart / excluded]` because of its

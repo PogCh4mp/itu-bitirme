@@ -140,6 +140,8 @@ UNFAMILIAR before and after re-fitting the threshold.]`
   (for example between the two pretrained backbones) should not be read as rankings.
 - **Latency is not throughput.** 6.9 ms per image is the model alone; a sorting line also needs fruit presentation,
   triggering and an actuator, none of which is part of this work.
+- **No lime in the field set.** Lime was not available locally, so its field accuracy is not measured; the test-set
+  result for lime (§6.2) is the only evidence for it.
 - **Small field set.** `[FIELD RESULT PENDING: number of photographs and sessions; classes with too few examples to
   report.]`
 
