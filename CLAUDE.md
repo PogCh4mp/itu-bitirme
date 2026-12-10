@@ -360,6 +360,8 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   dashboard now starts in paper mode (verified).
   Field fruits shared with the paper (Yaman): apple, banana, orange, pomegranate, pear — **no lime** in the field set
   (thesis must say lime field accuracy is not measured); pear = unseen fruit (UNFAMILIAR check). Paper-mode ID PG = pomegranate.
+- Dec 10: **pear dropped from both field sets** (Yaman): not photographed or measured, only used live to show UNFAMILIAR.
+  Thesis §3.3.2 and §6.8.1 updated. First paper-mode photos taken today (L1/B1: BN01, AP01, OR01, PG01).
 ---
 
 ## 10. Open problems and next steps (in this order)
@@ -388,8 +390,8 @@ Then look at the wrong images (`captures/all/<capture_id>.jpg`) and the heatmaps
 distance/size, or the fruit itself (e.g. a pale pomegranate variety that looks unlike the dataset's red ones)?
 
 ### 10.2 Collect field photos
-**Field fruits (final, Dec 8): apple, banana, orange, pomegranate + pear (unseen, true fruit "other"); no lime.**
-About 30 per fruit × quality for the four (≈360) + ~30 pears, with the Guided capture screen. Protocol:
+**Field fruits (final): apple, banana, orange, pomegranate; no lime, no pear** (Dec 10, Yaman: pear is not photographed
+or measured, only shown live to demonstrate UNFAMILIAR). About 30 per fruit × quality for the four (≈360), with the Guided capture screen. Protocol:
 - one fruit centred at 25–30 cm (for "mixed": a few fruits of different quality together, as in the dataset);
 - vary background (table, white paper, black, cloth), light (daylight, lamp) and the fruit's side; under LED light with
   the NoIR camera, press "⚪ Calibrate white" once per light setting;

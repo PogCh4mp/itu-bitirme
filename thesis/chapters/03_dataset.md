@@ -120,8 +120,9 @@ dashboard, so that the data pipeline is part of the deliverable rather than a on
 
 ### 3.3.2 Capture protocol
 
-- **Fruits.** Apple, banana, orange and pomegranate, the four trained fruits that were available locally, and pear,
-  which the model has never seen and is photographed only to test the UNFAMILIAR check (§4.7). Lime is not in the field
+- **Fruits.** Apple, banana, orange and pomegranate, the four trained fruits that were available locally. Fruit the
+  model has never seen (a pear) is shown to the dashboard only in the live demonstration of the UNFAMILIAR check
+  (§4.7); it is not photographed or measured. Lime is not in the field
   set, so its field accuracy is not measured. The same physical fruits are also photographed for a separate conference
   paper; its photographs are a different set with its own protocol and are not used here.
 - **Setup.** The Pi camera looks down at a work surface; the fruit is placed in the centre of the preview square,
@@ -136,8 +137,8 @@ dashboard, so that the data pipeline is part of the deliverable rather than a on
   (*Redo*: blurred, badly framed, not labelled) or enters the true fruit and quality (*Wrong*). Only labels the
   operator is sure of are entered; a fruit that is neither clearly good nor clearly bad is not forced into a class.
   The label is the operator's judgement, with the same subjectivity as the original dataset's annotators.
-- **Target size.** About 30 photographs per fruit × quality for the four trained fruits (12 classes, roughly 360) and
-  about 30 pears, spread over several sessions. Pears are labelled with the true fruit *other* in the log.
+- **Target size.** About 30 photographs per fruit × quality for the four trained fruits (12 classes, roughly 360),
+  spread over several sessions.
   `[FIELD RESULT PENDING: achieved counts]`
 
 ### 3.3.3 What is recorded
