@@ -1,0 +1,17 @@
+relpath,fruit_id,fruit,lighting,background,angle,capturer,timestamp,width,height,backend
+images/BN01/BN01_L1_B1_a1_20261210-151645.jpg,BN01,banana,L1,B1,1,yaman,20261210-151645,640,480,picamera
+images/BN01/BN01_L1_B1_a2_20261210-151731.jpg,BN01,banana,L1,B1,2,yaman,20261210-151731,640,480,picamera
+images/BN01/BN01_L1_B1_a3_20261210-151738.jpg,BN01,banana,L1,B1,3,yaman,20261210-151738,640,480,picamera
+images/BN01/BN01_L1_B1_a4_20261210-151744.jpg,BN01,banana,L1,B1,4,yaman,20261210-151744,640,480,picamera
+images/AP01/AP01_L1_B1_a1_20261210-152303.jpg,AP01,apple,L1,B1,1,yaman,20261210-152303,640,480,picamera
+images/AP01/AP01_L1_B1_a2_20261210-152318.jpg,AP01,apple,L1,B1,2,yaman,20261210-152318,640,480,picamera
+images/AP01/AP01_L1_B1_a3_20261210-152327.jpg,AP01,apple,L1,B1,3,yaman,20261210-152327,640,480,picamera
+images/AP01/AP01_L1_B1_a4_20261210-152337.jpg,AP01,apple,L1,B1,4,yaman,20261210-152337,640,480,picamera
+images/OR01/OR01_L1_B1_a1_20261210-152525.jpg,OR01,orange,L1,B1,1,yaman,20261210-152525,640,480,picamera
+images/OR01/OR01_L1_B1_a2_20261210-152538.jpg,OR01,orange,L1,B1,2,yaman,20261210-152538,640,480,picamera
+images/OR01/OR01_L1_B1_a3_20261210-152546.jpg,OR01,orange,L1,B1,3,yaman,20261210-152546,640,480,picamera
+images/OR01/OR01_L1_B1_a4_20261210-152559.jpg,OR01,orange,L1,B1,4,yaman,20261210-152559,640,480,picamera
+images/PG01/PG01_L1_B1_a1_20261210-152648.jpg,PG01,pomegranate,L1,B1,1,yaman,20261210-152648,640,480,picamera
+images/PG01/PG01_L1_B1_a2_20261210-152657.jpg,PG01,pomegranate,L1,B1,2,yaman,20261210-152657,640,480,picamera
+images/PG01/PG01_L1_B1_a3_20261210-152709.jpg,PG01,pomegranate,L1,B1,3,yaman,20261210-152709,640,480,picamera
+images/PG01/PG01_L1_B1_a4_20261210-152717.jpg,PG01,pomegranate,L1,B1,4,yaman,20261210-152717,640,480,picamera
