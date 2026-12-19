@@ -2,7 +2,7 @@
 
 The paper's protocol differs from the thesis' guided capture:
   - every physical fruit has an ID (AP01 apple, BN01 banana, OR01 orange, PR01 pear, PG01 pomegranate) and is photographed under
-    3 lights (L1 window daylight, L2 ceiling fluorescent, L3 dim warm LED) x 2 backgrounds (B1 plain white,
+    3 lights (L1 window daylight, L2 white light, L3 warm ceiling fluorescent) x 2 backgrounds (B1 plain white,
     B2 cluttered) x 4 angles = 24 photos;
   - quality is labelled per FRUIT later, by two annotators who do not see each other's labels, so nothing is labelled
     here and no model prediction is shown (it would bias the annotators);

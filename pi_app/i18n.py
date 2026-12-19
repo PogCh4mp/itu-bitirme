@@ -284,12 +284,12 @@ TEXTS = {
 # ---------------------------------------------------------------- project switch and paper mode (ACCEE 2027)
 NAMES["en"].update({
     "thesis": "Graduation project", "paper": "Paper (ACCEE 2027)",
-    "L1": "window daylight", "L2": "ceiling fluorescent", "L3": "dim warm LED", "B1": "plain white", "B2": "cluttered",
+    "L1": "window daylight", "L2": "white light", "L3": "warm ceiling fluorescent", "B1": "plain white", "B2": "cluttered",
     "pear": "pear",
 })
 NAMES["tr"].update({
     "thesis": "Bitirme projesi", "paper": "Bildiri (ACCEE 2027)",
-    "L1": "pencere gün ışığı", "L2": "tavan floresanı", "L3": "loş sıcak LED", "B1": "düz beyaz", "B2": "karışık",
+    "L1": "pencere gün ışığı", "L2": "beyaz ışık", "L3": "sıcak (sarı) tavan floresanı", "B1": "düz beyaz", "B2": "karışık",
     "pear": "armut",
 })
 TEXTS["en"].update({
@@ -298,7 +298,7 @@ TEXTS["en"].update({
                     "2027 paper (fruit ID, 3 lights × 2 backgrounds × 4 angles, no prediction shown). The two keep separate "
                     "folders and logs.",
     "paper_tagline": "Field set for the paper: every fruit, every condition, every angle",
-    "paper_conditions_help": "Set once per sitting. L1 window daylight · L2 ceiling fluorescent · L3 dim warm LED; "
+    "paper_conditions_help": "Set once per sitting. L1 window daylight · L2 white light · L3 warm ceiling fluorescent; "
                              "B1 plain white · B2 cluttered.",
     "paper_capturer": "Taken by",
     "paper_title": "Paper field set (ACCEE 2027)",
@@ -342,7 +342,7 @@ TEXTS["tr"].update({
     "project_help": "Bitirme projesi: FruitQC modeli, etiketli rehberli çekim. Bildiri: ACCEE 2027 bildirisinin saha seti "
                     "(meyve kimliği, 3 ışık × 2 arka plan × 4 açı, tahmin gösterilmez). İkisinin klasörleri ve kayıtları ayrıdır.",
     "paper_tagline": "Bildiri saha seti: her meyve, her koşul, her açı",
-    "paper_conditions_help": "Her oturumda bir kez ayarla. L1 pencere gün ışığı · L2 tavan floresanı · L3 loş sıcak LED; "
+    "paper_conditions_help": "Her oturumda bir kez ayarla. L1 pencere gün ışığı · L2 beyaz ışık · L3 sıcak (sarı) tavan floresanı; "
                              "B1 düz beyaz · B2 karışık.",
     "paper_capturer": "Çeken",
     "paper_title": "Bildiri saha seti (ACCEE 2027)",
