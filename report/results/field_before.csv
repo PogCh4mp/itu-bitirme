@@ -1,0 +1,593 @@
+capture_id,group,true_fruit,true_quality,light,background,pf,pq,conf,energy,unf,unc
+BN01_L1_B1_a1_20261217-142318,BN01,banana,good,daylight,white paper,banana,good,0.6577990055084229,-1.9312767860739153,True,False
+BN01_L1_B1_a2_20261217-142326,BN01,banana,good,daylight,white paper,banana,good,0.6336162090301514,-1.8451403069384689,True,False
+BN01_L1_B1_a3_20261217-142332,BN01,banana,good,daylight,white paper,banana,good,0.6879659295082092,-1.9880411893678933,True,False
+BN01_L1_B1_a4_20261217-142347,BN01,banana,good,daylight,white paper,banana,good,0.7822980880737305,-2.663161396480127,False,False
+BN02_L1_B1_a1_20261217-142453,BN02,banana,good,daylight,white paper,banana,good,0.515651285648346,-1.8068269123976881,True,False
+BN02_L1_B1_a2_20261217-142503,BN02,banana,good,daylight,white paper,banana,good,0.6580543518066406,-1.8633653625173872,True,False
+BN02_L1_B1_a3_20261217-142511,BN02,banana,good,daylight,white paper,banana,good,0.39828282594680786,-1.6216516899727274,True,True
+BN02_L1_B1_a4_20261217-142538,BN02,banana,good,daylight,white paper,banana,good,0.7722903490066528,-2.22333420436922,True,False
+BN03_L1_B1_a1_20261217-142618,BN03,banana,good,daylight,white paper,banana,good,0.616275429725647,-1.881330349116882,True,False
+BN03_L1_B1_a2_20261217-142624,BN03,banana,good,daylight,white paper,banana,good,0.506697416305542,-1.601272946005698,True,False
+BN03_L1_B1_a3_20261217-142634,BN03,banana,good,daylight,white paper,banana,good,0.5005502700805664,-1.6746644814214258,True,False
+BN03_L1_B1_a4_20261217-142647,BN03,banana,good,daylight,white paper,banana,good,0.7314662933349609,-2.204019281621247,True,False
+BN04_L1_B1_a1_20261217-142725,BN04,banana,good,daylight,white paper,banana,good,0.702815592288971,-2.1635789130316994,True,False
+BN04_L1_B1_a2_20261217-142731,BN04,banana,good,daylight,white paper,banana,good,0.5811683535575867,-2.0429555244618998,True,False
+BN04_L1_B1_a3_20261217-142736,BN04,banana,good,daylight,white paper,banana,good,0.600699245929718,-2.0323620298143843,True,False
+BN04_L1_B1_a4_20261217-143036,BN04,banana,good,daylight,white paper,banana,good,0.7149146795272827,-2.0229672461931845,True,False
+BN05_L1_B1_a1_20261217-143042,BN05,banana,good,daylight,white paper,banana,good,0.7141814231872559,-2.017967652420349,True,False
+BN05_L1_B1_a2_20261217-143050,BN05,banana,good,daylight,white paper,banana,good,0.759921133518219,-2.5983354707148374,False,False
+BN05_L1_B1_a3_20261217-143337,BN05,banana,good,daylight,white paper,banana,good,0.6891290545463562,-2.4814563781160928,False,False
+BN05_L1_B1_a4_20261217-143355,BN05,banana,good,daylight,white paper,banana,good,0.7886803150177002,-2.6443142634834156,False,False
+BN06_L1_B1_a1_20261217-143411,BN06,banana,good,daylight,white paper,banana,good,0.5942091941833496,-1.8258760791163695,True,False
+BN06_L1_B1_a2_20261217-143419,BN06,banana,good,daylight,white paper,banana,good,0.5956977009773254,-1.5984429427419309,True,False
+BN06_L1_B1_a3_20261217-143428,BN06,banana,good,daylight,white paper,banana,good,0.6529161334037781,-2.02844396673186,True,False
+BN06_L1_B1_a4_20261217-143515,BN06,banana,good,daylight,white paper,banana,good,0.5775111317634583,-1.8442299912971967,True,False
+BN07_L1_B1_a1_20261217-143830,BN07,banana,bad,daylight,white paper,banana,bad,0.8616675138473511,-2.9646138518021212,False,False
+BN07_L1_B1_a2_20261217-143838,BN07,banana,bad,daylight,white paper,banana,bad,0.7461350560188293,-2.8534784355131664,False,False
+BN07_L1_B1_a3_20261217-143858,BN07,banana,bad,daylight,white paper,banana,bad,0.8151289224624634,-3.148779269888369,False,False
+BN07_L1_B1_a4_20261217-143904,BN07,banana,bad,daylight,white paper,banana,mixed,0.41338595747947693,-2.618951538647611,False,True
+OR01_L1_B1_a1_20261217-144126,OR01,orange,good,daylight,white paper,orange,good,0.3491820991039276,-1.4374351527301108,True,True
+OR01_L1_B1_a2_20261217-144131,OR01,orange,good,daylight,white paper,orange,good,0.7674137949943542,-2.142379026630713,True,False
+OR01_L1_B1_a3_20261217-144138,OR01,orange,good,daylight,white paper,orange,good,0.7356426119804382,-2.072175537518596,True,False
+OR01_L1_B1_a4_20261217-144143,OR01,orange,good,daylight,white paper,orange,good,0.3883136510848999,-1.5548646244986093,True,True
+OR02_L1_B1_a1_20261217-144306,OR02,orange,good,daylight,white paper,orange,good,0.8413528800010681,-2.505512103110041,False,False
+OR02_L1_B1_a2_20261217-144312,OR02,orange,good,daylight,white paper,orange,good,0.5652120113372803,-1.804732844756592,True,False
+OR02_L1_B1_a3_20261217-144320,OR02,orange,good,daylight,white paper,orange,good,0.8641202449798584,-2.6355468996790186,False,False
+OR03_L1_B1_a1_20261217-144354,OR03,orange,good,daylight,white paper,orange,good,0.707862377166748,-1.9492644337843152,True,False
+OR03_L1_B1_a2_20261217-144403,OR03,orange,good,daylight,white paper,orange,good,0.8358327150344849,-2.413619708373936,False,False
+OR03_L1_B1_a3_20261217-144407,OR03,orange,good,daylight,white paper,lime,good,0.5046542286872864,-1.5899553444208314,True,False
+OR03_L1_B1_a4_20261217-144413,OR03,orange,good,daylight,white paper,orange,good,0.7087969779968262,-1.96737415949266,True,False
+OR04_L1_B1_a1_20261217-144438,OR04,orange,good,daylight,white paper,lime,good,0.6012334227561951,-1.6659945912593246,True,False
+OR04_L1_B1_a2_20261217-144444,OR04,orange,good,daylight,white paper,orange,good,0.403336763381958,-1.5674061057184536,True,True
+OR04_L1_B1_a3_20261217-144453,OR04,orange,good,daylight,white paper,lime,good,0.5752418041229248,-1.6531729499582413,True,False
+OR04_L1_B1_a4_20261217-144500,OR04,orange,good,daylight,white paper,lime,good,0.5977950692176819,-1.7737536507878517,True,False
+OR05_L1_B1_a1_20261217-144532,OR05,orange,good,daylight,white paper,orange,good,0.6280136108398438,-1.7666740306794668,True,False
+OR05_L1_B1_a2_20261217-144544,OR05,orange,good,daylight,white paper,orange,good,0.4818958342075348,-1.5591162961704839,True,True
+OR05_L1_B1_a3_20261217-144552,OR05,orange,good,daylight,white paper,orange,good,0.44151049852371216,-1.5221172872294384,True,True
+OR05_L1_B1_a4_20261217-144601,OR05,orange,good,daylight,white paper,orange,good,0.5407079458236694,-1.6734941565252048,True,False
+OR06_L1_B1_a1_20261217-144617,OR06,orange,good,daylight,white paper,orange,good,0.6351709961891174,-1.9637136521807153,True,False
+OR06_L1_B1_a2_20261217-144621,OR06,orange,good,daylight,white paper,orange,good,0.5916650891304016,-1.7455411973336425,True,False
+OR06_L1_B1_a3_20261217-144626,OR06,orange,good,daylight,white paper,orange,good,0.8862770795822144,-2.750354149042558,False,False
+OR06_L1_B1_a4_20261217-144635,OR06,orange,good,daylight,white paper,orange,good,0.529936671257019,-1.7142744060327333,True,False
+OR02_L1_B1_a4_20261217-144746,OR02,orange,good,daylight,white paper,lime,good,0.43864378333091736,-1.6568233755536115,True,True
+AP01_L1_B1_a1_20261217-145116,AP01,apple,good,daylight,white paper,apple,good,0.4229660928249359,-1.951264076281355,True,True
+AP01_L1_B1_a2_20261217-145127,AP01,apple,good,daylight,white paper,apple,good,0.7967096567153931,-2.365266021290653,False,False
+AP01_L1_B1_a3_20261217-145131,AP01,apple,good,daylight,white paper,apple,good,0.7563347220420837,-2.44697956508225,False,False
+AP01_L1_B1_a4_20261217-145137,AP01,apple,good,daylight,white paper,apple,good,0.37683942914009094,-1.8538124134782907,True,True
+AP02_L1_B1_a1_20261217-145205,AP02,apple,good,daylight,white paper,apple,good,0.3526120185852051,-2.0453761186487487,True,True
+AP02_L1_B1_a2_20261217-145211,AP02,apple,good,daylight,white paper,apple,good,0.41179290413856506,-1.9282795753894972,True,True
+AP02_L1_B1_a3_20261217-145216,AP02,apple,good,daylight,white paper,apple,good,0.6300542950630188,-2.223387165628104,True,False
+AP02_L1_B1_a4_20261217-145220,AP02,apple,good,daylight,white paper,apple,good,0.6743535399436951,-2.5923230445285905,False,False
+AP03_L1_B1_a1_20261217-145234,AP03,apple,good,daylight,white paper,lime,good,0.25696125626564026,-1.4265180603703533,True,True
+AP03_L1_B1_a2_20261217-145241,AP03,apple,good,daylight,white paper,apple,good,0.49562525749206543,-1.9368443890868932,True,True
+AP03_L1_B1_a3_20261217-145247,AP03,apple,good,daylight,white paper,apple,good,0.5584577322006226,-1.6868118990240386,True,False
+AP03_L1_B1_a4_20261217-145251,AP03,apple,good,daylight,white paper,apple,good,0.7828723192214966,-2.355623070935612,False,False
+AP04_L1_B1_a1_20261217-145308,AP04,apple,good,daylight,white paper,apple,good,0.40621447563171387,-1.6602198423220333,True,True
+AP04_L1_B1_a2_20261217-145314,AP04,apple,good,daylight,white paper,apple,good,0.3679896593093872,-1.5989289697569307,True,True
+AP04_L1_B1_a3_20261217-145319,AP04,apple,good,daylight,white paper,apple,good,0.22035394608974457,-1.9178629115072328,True,True
+AP04_L1_B1_a4_20261217-145324,AP04,apple,good,daylight,white paper,apple,good,0.7208347320556641,-2.2469305733472873,True,False
+AP05_L1_B1_a1_20261217-145341,AP05,apple,good,daylight,white paper,lime,good,0.15754608809947968,-1.4096577193243625,True,True
+AP05_L1_B1_a2_20261217-145349,AP05,apple,good,daylight,white paper,lime,good,0.35765597224235535,-1.602034314368241,True,True
+AP05_L1_B1_a3_20261217-145355,AP05,apple,good,daylight,white paper,apple,good,0.26082369685173035,-1.5100247018097608,True,True
+AP05_L1_B1_a4_20261217-145402,AP05,apple,good,daylight,white paper,apple,good,0.21592481434345245,-1.3912604288594985,True,True
+AP06_L1_B1_a1_20261217-145417,AP06,apple,good,daylight,white paper,apple,good,0.6125683188438416,-1.731336855633556,True,False
+AP06_L1_B1_a2_20261217-145422,AP06,apple,good,daylight,white paper,apple,good,0.3926312327384949,-1.4909166696091676,True,True
+AP06_L1_B1_a3_20261217-145448,AP06,apple,good,daylight,white paper,apple,good,0.35383155941963196,-1.6061497648754264,True,True
+AP06_L1_B1_a4_20261217-145453,AP06,apple,good,daylight,white paper,lime,bad,0.23664498329162598,-1.5914205707838338,True,True
+OR07_L1_B1_a1_20261217-150057,OR07,orange,bad,daylight,white paper,orange,bad,0.20175206661224365,-1.507042698434676,True,True
+OR07_L1_B1_a2_20261217-150108,OR07,orange,bad,daylight,white paper,lime,good,0.23720555007457733,-1.5257572521212988,True,True
+OR07_L1_B1_a3_20261217-150118,OR07,orange,bad,daylight,white paper,orange,bad,0.46431615948677063,-1.9854923407941891,True,True
+OR07_L1_B1_a4_20261217-150123,OR07,orange,bad,daylight,white paper,orange,good,0.6104815602302551,-1.737487162305161,True,False
+PG01_L1_B1_a1_20261217-150155,PG01,pomegranate,good,daylight,white paper,apple,good,0.4359520375728607,-1.4009836877853352,True,True
+PG01_L1_B1_a2_20261217-150204,PG01,pomegranate,good,daylight,white paper,apple,good,0.6766589283943176,-2.0120110592306117,True,False
+PG01_L1_B1_a3_20261217-150212,PG01,pomegranate,good,daylight,white paper,apple,good,0.8019915819168091,-2.2641854262884884,True,False
+PG01_L1_B1_a4_20261217-150217,PG01,pomegranate,good,daylight,white paper,apple,good,0.567110002040863,-1.6987284692690676,True,False
+PG02_L1_B1_a1_20261217-150235,PG02,pomegranate,good,daylight,white paper,apple,good,0.6320505142211914,-2.1369631378531744,True,False
+PG02_L1_B1_a2_20261217-150254,PG02,pomegranate,good,daylight,white paper,apple,good,0.4989721477031708,-2.4742023244654705,False,True
+PG02_L1_B1_a3_20261217-150302,PG02,pomegranate,good,daylight,white paper,apple,good,0.6791421175003052,-2.3328127924513202,True,False
+PG02_L1_B1_a4_20261217-150316,PG02,pomegranate,good,daylight,white paper,apple,bad,0.6321879029273987,-2.3526820134788107,False,False
+PG03_L1_B1_a1_20261217-150342,PG03,pomegranate,good,daylight,white paper,lime,mixed,0.18129989504814148,-1.589106519287401,True,True
+PG03_L1_B1_a2_20261217-150349,PG03,pomegranate,good,daylight,white paper,apple,good,0.7072500586509705,-2.354686491057371,False,False
+PG03_L1_B1_a3_20261217-150354,PG03,pomegranate,good,daylight,white paper,apple,good,0.7427151799201965,-2.2091403254709205,True,False
+PG03_L1_B1_a4_20261217-150358,PG03,pomegranate,good,daylight,white paper,apple,good,0.6566846370697021,-2.04088119079364,True,False
+PG04_L1_B1_a1_20261217-150414,PG04,pomegranate,good,daylight,white paper,apple,good,0.851034939289093,-2.6820300362432623,False,False
+PG04_L1_B1_a2_20261217-150421,PG04,pomegranate,good,daylight,white paper,apple,good,0.8743063807487488,-2.7958802720223654,False,False
+PG04_L1_B1_a3_20261217-150426,PG04,pomegranate,good,daylight,white paper,apple,good,0.83318692445755,-2.6625747089347556,False,False
+PG04_L1_B1_a4_20261217-150433,PG04,pomegranate,good,daylight,white paper,apple,good,0.8651654124259949,-2.712307529585049,False,False
+PG05_L1_B1_a1_20261217-150447,PG05,pomegranate,good,daylight,white paper,apple,good,0.6884072422981262,-2.101549167895413,True,False
+PG05_L1_B1_a2_20261217-150452,PG05,pomegranate,good,daylight,white paper,apple,good,0.8677037358283997,-2.709724306606566,False,False
+PG05_L1_B1_a3_20261217-150459,PG05,pomegranate,good,daylight,white paper,apple,good,0.8219599723815918,-2.468768268782869,False,False
+PG05_L1_B1_a4_20261217-150522,PG05,pomegranate,good,daylight,white paper,lime,bad,0.19399826228618622,-1.5525000601198693,True,True
+PG06_L1_B1_a1_20261217-150531,PG06,pomegranate,good,daylight,white paper,lime,bad,0.3442746698856354,-1.6792030115091388,True,True
+PG06_L1_B1_a2_20261217-150540,PG06,pomegranate,good,daylight,white paper,lime,good,0.1748969703912735,-1.6386702217448077,True,True
+PG06_L1_B1_a3_20261217-150547,PG06,pomegranate,good,daylight,white paper,orange,good,0.24173326790332794,-1.5309442304613707,True,True
+PG06_L1_B1_a4_20261217-150554,PG06,pomegranate,good,daylight,white paper,lime,bad,0.1857874095439911,-1.459264661706717,True,True
+PG01_L1_B2_a1_20261217-152035,PG01,pomegranate,good,daylight,cluttered,apple,good,0.28269603848457336,-1.6524813493662434,True,True
+PG01_L1_B2_a2_20261217-152042,PG01,pomegranate,good,daylight,cluttered,apple,good,0.8125838041305542,-2.687594187188275,False,False
+PG01_L1_B2_a3_20261217-152047,PG01,pomegranate,good,daylight,cluttered,apple,good,0.29773369431495667,-1.82460681190684,True,True
+PG01_L1_B2_a4_20261217-152053,PG01,pomegranate,good,daylight,cluttered,apple,mixed,0.22560159862041473,-1.612558883655245,True,True
+PG02_L1_B2_a1_20261217-152106,PG02,pomegranate,good,daylight,cluttered,apple,good,0.6487786769866943,-2.2491215510897202,True,False
+PG02_L1_B2_a2_20261217-152114,PG02,pomegranate,good,daylight,cluttered,apple,good,0.7298869490623474,-2.465247844571378,False,False
+PG02_L1_B2_a3_20261217-152122,PG02,pomegranate,good,daylight,cluttered,apple,good,0.7092869281768799,-2.378453001880398,False,False
+PG02_L1_B2_a4_20261217-152129,PG02,pomegranate,good,daylight,cluttered,apple,good,0.4263744354248047,-1.8846349050780404,True,True
+PG03_L1_B2_a1_20261217-152141,PG03,pomegranate,good,daylight,cluttered,apple,good,0.827849805355072,-2.33384963447386,True,False
+PG03_L1_B2_a2_20261217-152147,PG03,pomegranate,good,daylight,cluttered,apple,good,0.8901028633117676,-2.971142456757026,False,False
+PG03_L1_B2_a3_20261217-152152,PG03,pomegranate,good,daylight,cluttered,apple,good,0.8284562230110168,-2.6172386814860658,False,False
+PG03_L1_B2_a4_20261217-152156,PG03,pomegranate,good,daylight,cluttered,apple,good,0.8814350962638855,-2.919516579751637,False,False
+PG04_L1_B2_a1_20261217-152208,PG04,pomegranate,good,daylight,cluttered,apple,good,0.778867781162262,-2.5466103640365763,False,False
+PG04_L1_B2_a2_20261217-152214,PG04,pomegranate,good,daylight,cluttered,apple,good,0.3409232795238495,-1.8347297489866115,True,True
+PG04_L1_B2_a3_20261217-152218,PG04,pomegranate,good,daylight,cluttered,apple,good,0.9002416133880615,-3.041558610831067,False,False
+PG04_L1_B2_a4_20261217-152223,PG04,pomegranate,good,daylight,cluttered,apple,good,0.6806950569152832,-2.227255094767729,True,False
+PG05_L1_B2_a1_20261217-152232,PG05,pomegranate,good,daylight,cluttered,apple,good,0.8689970374107361,-2.7966701272065992,False,False
+PG05_L1_B2_a2_20261217-152238,PG05,pomegranate,good,daylight,cluttered,apple,good,0.8605883717536926,-2.8149966481517725,False,False
+PG05_L1_B2_a3_20261217-152242,PG05,pomegranate,good,daylight,cluttered,apple,good,0.8484100103378296,-2.736398652856648,False,False
+PG05_L1_B2_a4_20261217-152248,PG05,pomegranate,good,daylight,cluttered,apple,good,0.8299106955528259,-2.6155589900193954,False,False
+PG06_L1_B2_a1_20261217-152301,PG06,pomegranate,good,daylight,cluttered,apple,good,0.8786481618881226,-2.88633560577345,False,False
+PG06_L1_B2_a2_20261217-152305,PG06,pomegranate,good,daylight,cluttered,apple,good,0.8906465172767639,-2.915805283550992,False,False
+PG06_L1_B2_a3_20261217-152311,PG06,pomegranate,good,daylight,cluttered,apple,good,0.8494894504547119,-2.7010019200499524,False,False
+PG06_L1_B2_a4_20261217-152319,PG06,pomegranate,good,daylight,cluttered,apple,good,0.8668788075447083,-2.8363985635001967,False,False
+OR01_L1_B2_a1_20261217-152413,OR01,orange,good,daylight,cluttered,orange,good,0.8357509970664978,-2.3777427115924232,False,False
+OR01_L1_B2_a2_20261217-152425,OR01,orange,good,daylight,cluttered,orange,good,0.788305401802063,-2.2312718452249185,True,False
+OR01_L1_B2_a3_20261217-152430,OR01,orange,good,daylight,cluttered,apple,good,0.4376808702945709,-1.3836323066092033,True,True
+OR01_L1_B2_a4_20261217-152436,OR01,orange,good,daylight,cluttered,orange,good,0.5793185234069824,-1.641388310300464,True,False
+OR02_L1_B2_a1_20261217-152458,OR02,orange,good,daylight,cluttered,orange,good,0.415554940700531,-1.4834533766997073,True,True
+OR02_L1_B2_a2_20261217-152502,OR02,orange,good,daylight,cluttered,orange,good,0.7017757296562195,-1.7995140220514683,True,False
+OR02_L1_B2_a3_20261217-152516,OR02,orange,good,daylight,cluttered,orange,good,0.5139017105102539,-1.515954344473423,True,False
+OR02_L1_B2_a4_20261217-152523,OR02,orange,good,daylight,cluttered,orange,good,0.47205665707588196,-1.6001315993721212,True,True
+OR03_L1_B2_a1_20261217-152540,OR03,orange,good,daylight,cluttered,orange,good,0.8973777294158936,-2.8388592746242334,False,False
+OR03_L1_B2_a2_20261217-152544,OR03,orange,good,daylight,cluttered,orange,good,0.8145251274108887,-2.3707802866100196,False,False
+OR03_L1_B2_a3_20261217-152547,OR03,orange,good,daylight,cluttered,orange,good,0.3756035566329956,-1.2995806745119713,True,True
+OR03_L1_B2_a4_20261217-152553,OR03,orange,good,daylight,cluttered,orange,good,0.632934033870697,-1.500927356913945,True,False
+OR04_L1_B2_a1_20261217-152609,OR04,orange,good,daylight,cluttered,apple,good,0.6367909908294678,-1.8963744375016398,True,False
+OR04_L1_B2_a2_20261217-152615,OR04,orange,good,daylight,cluttered,orange,good,0.5524380207061768,-1.6077622390058273,True,False
+OR04_L1_B2_a3_20261217-152619,OR04,orange,good,daylight,cluttered,apple,good,0.6469395756721497,-1.8908460020649032,True,False
+OR04_L1_B2_a4_20261217-152625,OR04,orange,good,daylight,cluttered,apple,good,0.7404546141624451,-1.9583676683248483,True,False
+OR06_L1_B2_a1_20261217-152641,OR06,orange,good,daylight,cluttered,apple,good,0.5926220417022705,-1.4698996738941577,True,False
+OR06_L1_B2_a2_20261217-152645,OR06,orange,good,daylight,cluttered,orange,good,0.4225917458534241,-1.363504802218646,True,True
+OR06_L1_B2_a3_20261217-152649,OR06,orange,good,daylight,cluttered,apple,good,0.48017725348472595,-1.5624150703308894,True,True
+OR06_L1_B2_a4_20261217-152655,OR06,orange,good,daylight,cluttered,apple,good,0.5931957960128784,-1.4268683293368642,True,False
+AP01_L1_B2_a1_20261217-152837,AP01,apple,good,daylight,cluttered,apple,good,0.6219492554664612,-2.2758769963786043,True,False
+AP01_L1_B2_a2_20261217-152843,AP01,apple,good,daylight,cluttered,apple,mixed,0.23231925070285797,-1.4045558462425094,True,True
+AP01_L1_B2_a3_20261217-152849,AP01,apple,good,daylight,cluttered,banana,mixed,0.25987154245376587,-1.4917048525896666,True,True
+AP01_L1_B2_a4_20261217-152853,AP01,apple,good,daylight,cluttered,apple,good,0.5035542845726013,-2.069468169149598,True,False
+AP02_L1_B2_a1_20261217-152909,AP02,apple,good,daylight,cluttered,apple,good,0.2144998013973236,-1.542932300336922,True,True
+AP02_L1_B2_a2_20261217-152914,AP02,apple,good,daylight,cluttered,apple,good,0.5940549969673157,-2.132474427563092,True,False
+AP02_L1_B2_a3_20261217-152919,AP02,apple,good,daylight,cluttered,apple,mixed,0.22729820013046265,-1.3152762122130048,True,True
+AP02_L1_B2_a4_20261217-152922,AP02,apple,good,daylight,cluttered,apple,good,0.2501024603843689,-1.7040527510176646,True,True
+AP03_L1_B2_a1_20261217-152949,AP03,apple,good,daylight,cluttered,apple,good,0.7436144351959229,-2.444393807412275,False,False
+AP03_L1_B2_a2_20261217-152954,AP03,apple,good,daylight,cluttered,apple,good,0.3349743187427521,-1.7572372294611505,True,True
+AP03_L1_B2_a3_20261217-152959,AP03,apple,good,daylight,cluttered,apple,good,0.8104956746101379,-2.607534941773067,False,False
+AP03_L1_B2_a4_20261217-153003,AP03,apple,good,daylight,cluttered,apple,good,0.6136645078659058,-2.158858214322522,True,False
+AP04_L1_B2_a1_20261217-153021,AP04,apple,good,daylight,cluttered,apple,good,0.8851648569107056,-2.915924947859754,False,False
+AP04_L1_B2_a2_20261217-153025,AP04,apple,good,daylight,cluttered,apple,good,0.7867445349693298,-2.398038235870571,False,False
+AP04_L1_B2_a3_20261217-153028,AP04,apple,good,daylight,cluttered,apple,good,0.8688097596168518,-2.8159957595847427,False,False
+AP04_L1_B2_a4_20261217-153034,AP04,apple,good,daylight,cluttered,apple,good,0.8699687123298645,-2.797985885705351,False,False
+AP05_L1_B2_a1_20261217-153149,AP05,apple,good,daylight,cluttered,apple,good,0.4429483413696289,-1.918467470978291,True,True
+AP05_L1_B2_a2_20261217-153154,AP05,apple,good,daylight,cluttered,apple,good,0.8085102438926697,-2.6266960100744705,False,False
+AP05_L1_B2_a3_20261217-153159,AP05,apple,good,daylight,cluttered,banana,mixed,0.16061434149742126,-1.4452057789055692,True,True
+AP05_L1_B2_a4_20261217-153229,AP05,apple,good,daylight,cluttered,apple,good,0.4870556592941284,-1.9136274842949774,True,True
+AP06_L1_B2_a1_20261217-153244,AP06,apple,good,daylight,cluttered,apple,good,0.5687726736068726,-1.6304468679201487,True,False
+AP06_L1_B2_a2_20261217-153249,AP06,apple,good,daylight,cluttered,apple,good,0.882179319858551,-2.84314341843726,False,False
+AP06_L1_B2_a3_20261217-153254,AP06,apple,good,daylight,cluttered,apple,good,0.5000327229499817,-1.804809156483059,True,False
+AP06_L1_B2_a4_20261217-153259,AP06,apple,good,daylight,cluttered,apple,good,0.3838951885700226,-1.7886640235982176,True,True
+BN01_L1_B2_a1_20261217-153609,BN01,banana,good,daylight,cluttered,banana,good,0.6850864291191101,-1.8093889501036444,True,False
+BN01_L1_B2_a2_20261217-153614,BN01,banana,good,daylight,cluttered,banana,good,0.7227017879486084,-2.1216459685158546,True,False
+BN01_L1_B2_a3_20261217-153619,BN01,banana,good,daylight,cluttered,banana,good,0.5951982736587524,-2.2789429978534415,True,False
+BN01_L1_B2_a4_20261217-153629,BN01,banana,good,daylight,cluttered,banana,good,0.6753326058387756,-1.9724738492129492,True,False
+BN02_L1_B2_a1_20261217-153659,BN02,banana,good,daylight,cluttered,banana,good,0.8104370832443237,-2.488676545008984,False,False
+BN02_L1_B2_a2_20261217-153704,BN02,banana,good,daylight,cluttered,banana,good,0.7311066389083862,-2.1584872623657283,True,False
+BN02_L1_B2_a3_20261217-153710,BN02,banana,good,daylight,cluttered,banana,good,0.6503315567970276,-2.52204528977559,False,False
+BN02_L1_B2_a4_20261217-153715,BN02,banana,good,daylight,cluttered,banana,good,0.5136711001396179,-2.412219024589183,False,False
+BN03_L1_B2_a1_20261217-153725,BN03,banana,good,daylight,cluttered,banana,good,0.6812431812286377,-2.1746862772252404,True,False
+BN03_L1_B2_a2_20261217-153731,BN03,banana,good,daylight,cluttered,banana,good,0.6290459036827087,-1.8555535130215413,True,False
+BN03_L1_B2_a3_20261217-153735,BN03,banana,good,daylight,cluttered,banana,good,0.6447402834892273,-2.1434333296270305,True,False
+BN03_L1_B2_a4_20261217-153744,BN03,banana,good,daylight,cluttered,banana,good,0.6361767649650574,-1.7815110131597716,True,False
+BN04_L1_B2_a1_20261217-153756,BN04,banana,good,daylight,cluttered,banana,good,0.8029631972312927,-2.504695257047462,False,False
+BN04_L1_B2_a2_20261217-153801,BN04,banana,good,daylight,cluttered,banana,good,0.866966962814331,-3.0083809644936332,False,False
+BN04_L1_B2_a3_20261217-153806,BN04,banana,good,daylight,cluttered,banana,good,0.5126115083694458,-1.6689215032816758,True,False
+BN04_L1_B2_a4_20261217-153824,BN04,banana,good,daylight,cluttered,banana,good,0.8057949542999268,-2.4306343633693896,False,False
+BN05_L1_B2_a1_20261217-153838,BN05,banana,good,daylight,cluttered,banana,good,0.8158448338508606,-2.631889860576865,False,False
+BN05_L1_B2_a2_20261217-153842,BN05,banana,good,daylight,cluttered,banana,good,0.6202843189239502,-2.429299589453567,False,False
+BN05_L1_B2_a3_20261217-153848,BN05,banana,good,daylight,cluttered,banana,good,0.4975607097148895,-1.6055922162204792,True,True
+BN05_L1_B2_a4_20261217-153900,BN05,banana,good,daylight,cluttered,banana,good,0.7570056319236755,-2.4988631138249575,False,False
+BN06_L1_B2_a1_20261217-153920,BN06,banana,good,daylight,cluttered,banana,good,0.602795422077179,-1.6960454694931375,True,False
+BN06_L1_B2_a2_20261217-153928,BN06,banana,good,daylight,cluttered,banana,good,0.8426775932312012,-2.9211695109925717,False,False
+BN06_L1_B2_a3_20261217-153933,BN06,banana,good,daylight,cluttered,banana,good,0.7252616286277771,-1.9332754394325793,True,False
+BN06_L1_B2_a4_20261217-153939,BN06,banana,good,daylight,cluttered,banana,good,0.8654947280883789,-2.9523668673681107,False,False
+OR07_L1_B2_a1_20261217-154043,OR07,orange,bad,daylight,cluttered,apple,good,0.2157994508743286,-1.6375172196452952,True,True
+OR07_L1_B2_a2_20261217-154054,OR07,orange,bad,daylight,cluttered,orange,good,0.16090577840805054,-1.3067216644004722,True,True
+OR07_L1_B2_a3_20261217-154059,OR07,orange,bad,daylight,cluttered,apple,good,0.3442087173461914,-1.3388177516542954,True,True
+OR07_L1_B2_a4_20261217-154103,OR07,orange,bad,daylight,cluttered,apple,bad,0.17953035235404968,-1.449039615270327,True,True
+BN07_L1_B2_a1_20261217-154121,BN07,banana,bad,daylight,cluttered,banana,bad,0.7408859133720398,-3.0375995730850467,False,False
+BN07_L1_B2_a2_20261217-154126,BN07,banana,bad,daylight,cluttered,banana,bad,0.8043338656425476,-3.048416957064935,False,False
+BN07_L1_B2_a3_20261217-154130,BN07,banana,bad,daylight,cluttered,banana,bad,0.7789003252983093,-2.859696914727329,False,False
+BN07_L1_B2_a4_20261217-154134,BN07,banana,bad,daylight,cluttered,banana,bad,0.8853062391281128,-3.256512774414276,False,False
+OR05_L1_B2_a1_20261217-154230,OR05,orange,good,daylight,cluttered,orange,good,0.827096700668335,-2.293467785275798,True,False
+OR05_L1_B2_a2_20261217-154235,OR05,orange,good,daylight,cluttered,orange,good,0.517155647277832,-1.680625824117075,True,False
+OR05_L1_B2_a3_20261217-154238,OR05,orange,good,daylight,cluttered,apple,good,0.4359777569770813,-1.3931036352010124,True,True
+OR05_L1_B2_a4_20261217-154242,OR05,orange,good,daylight,cluttered,orange,good,0.7652109265327454,-2.202273566525154,True,False
+BN01_L3_B2_a1_20261220-002907,BN01,banana,good,warm fluorescent,cluttered,banana,good,0.7072218656539917,-2.0000663013888182,True,False
+BN01_L3_B2_a2_20261220-002929,BN01,banana,good,warm fluorescent,cluttered,banana,good,0.6792062520980835,-2.355420123761691,False,False
+BN01_L3_B2_a3_20261220-002937,BN01,banana,good,warm fluorescent,cluttered,banana,good,0.7251056432723999,-1.9562309520054442,True,False
+BN01_L3_B2_a4_20261220-002956,BN01,banana,good,warm fluorescent,cluttered,banana,good,0.5987663865089417,-1.7515728894639908,True,False
+BN02_L3_B2_a1_20261220-003011,BN02,banana,good,warm fluorescent,cluttered,banana,good,0.4748067855834961,-1.493914892442005,True,True
+BN02_L3_B2_a2_20261220-003018,BN02,banana,good,warm fluorescent,cluttered,banana,good,0.801419734954834,-2.2623810988809763,True,False
+BN02_L3_B2_a3_20261220-003026,BN02,banana,good,warm fluorescent,cluttered,banana,good,0.7681920528411865,-2.1151384819776844,True,False
+BN02_L3_B2_a4_20261220-003030,BN02,banana,good,warm fluorescent,cluttered,banana,good,0.6835992336273193,-1.7965159955966716,True,False
+BN03_L3_B2_a1_20261220-003101,BN03,banana,good,warm fluorescent,cluttered,banana,good,0.6286780834197998,-1.7867634491250044,True,False
+BN03_L3_B2_a2_20261220-003106,BN03,banana,good,warm fluorescent,cluttered,banana,good,0.7882425785064697,-2.263265069027191,True,False
+BN03_L3_B2_a3_20261220-003110,BN03,banana,good,warm fluorescent,cluttered,banana,good,0.593058168888092,-1.8400030544927939,True,False
+BN03_L3_B2_a4_20261220-003115,BN03,banana,good,warm fluorescent,cluttered,banana,good,0.7117915749549866,-1.7705856739749541,True,False
+BN04_L3_B2_a1_20261220-003126,BN04,banana,good,warm fluorescent,cluttered,banana,good,0.6672472953796387,-1.7859760906385347,True,False
+BN04_L3_B2_a2_20261220-003130,BN04,banana,good,warm fluorescent,cluttered,banana,good,0.5337797999382019,-1.5755733950405537,True,False
+BN04_L3_B2_a3_20261220-003134,BN04,banana,good,warm fluorescent,cluttered,banana,good,0.6338295340538025,-1.7878314082448066,True,False
+BN04_L3_B2_a4_20261220-003137,BN04,banana,good,warm fluorescent,cluttered,banana,good,0.690415620803833,-1.9040376296326098,True,False
+BN05_L3_B2_a1_20261220-003149,BN05,banana,good,warm fluorescent,cluttered,banana,good,0.7018473148345947,-1.8720809832431184,True,False
+BN05_L3_B2_a2_20261220-003153,BN05,banana,good,warm fluorescent,cluttered,banana,good,0.8567299246788025,-2.62026937996518,False,False
+BN05_L3_B2_a3_20261220-003208,BN05,banana,good,warm fluorescent,cluttered,banana,good,0.5120713710784912,-1.6980277431450341,True,False
+BN05_L3_B2_a4_20261220-003212,BN05,banana,good,warm fluorescent,cluttered,banana,good,0.3918527662754059,-1.5512799499562973,True,True
+BN06_L3_B2_a1_20261220-003230,BN06,banana,good,warm fluorescent,cluttered,banana,good,0.3982711434364319,-1.406323820572776,True,True
+BN06_L3_B2_a2_20261220-003233,BN06,banana,good,warm fluorescent,cluttered,banana,good,0.5027221441268921,-1.6044689367615068,True,False
+BN06_L3_B2_a3_20261220-003238,BN06,banana,good,warm fluorescent,cluttered,banana,good,0.8075169324874878,-2.122438518705324,True,False
+BN06_L3_B2_a4_20261220-003243,BN06,banana,good,warm fluorescent,cluttered,banana,good,0.6004465818405151,-1.712299047193211,True,False
+OR01_L3_B2_a1_20261220-003334,OR01,orange,good,warm fluorescent,cluttered,apple,good,0.6552279591560364,-1.565700857396015,True,False
+OR01_L3_B2_a2_20261220-003343,OR01,orange,good,warm fluorescent,cluttered,apple,good,0.392706960439682,-1.3965038959737166,True,True
+OR01_L3_B2_a3_20261220-003352,OR01,orange,good,warm fluorescent,cluttered,apple,good,0.7254995703697205,-1.8005869618810477,True,False
+OR01_L3_B2_a4_20261220-003401,OR01,orange,good,warm fluorescent,cluttered,apple,good,0.47173744440078735,-1.4744849452011572,True,True
+OR02_L3_B2_a1_20261220-003418,OR02,orange,good,warm fluorescent,cluttered,orange,good,0.543379008769989,-1.7077361522824623,True,False
+OR02_L3_B2_a2_20261220-003425,OR02,orange,good,warm fluorescent,cluttered,orange,good,0.5128896832466125,-1.4967256366301083,True,False
+OR02_L3_B2_a3_20261220-003429,OR02,orange,good,warm fluorescent,cluttered,apple,good,0.5682481527328491,-1.3561057811493535,True,False
+OR02_L3_B2_a4_20261220-003433,OR02,orange,good,warm fluorescent,cluttered,orange,good,0.5074523687362671,-1.8139677019980862,True,False
+OR03_L3_B2_a1_20261220-003443,OR03,orange,good,warm fluorescent,cluttered,apple,good,0.5741857886314392,-1.4389072175719768,True,False
+OR03_L3_B2_a2_20261220-003448,OR03,orange,good,warm fluorescent,cluttered,orange,good,0.4670557975769043,-1.8410382075758962,True,True
+OR03_L3_B2_a3_20261220-003453,OR03,orange,good,warm fluorescent,cluttered,apple,good,0.3640281856060028,-1.0486516813333877,True,True
+OR03_L3_B2_a4_20261220-003457,OR03,orange,good,warm fluorescent,cluttered,apple,good,0.5894759893417358,-1.6272682259591593,True,False
+OR04_L3_B2_a1_20261220-003511,OR04,orange,good,warm fluorescent,cluttered,apple,good,0.6866390705108643,-1.7906038955440065,True,False
+OR04_L3_B2_a2_20261220-003517,OR04,orange,good,warm fluorescent,cluttered,apple,good,0.731731653213501,-1.6875312954583657,True,False
+OR04_L3_B2_a3_20261220-003522,OR04,orange,good,warm fluorescent,cluttered,orange,good,0.516898512840271,-1.4270787275952534,True,False
+OR04_L3_B2_a4_20261220-003528,OR04,orange,good,warm fluorescent,cluttered,apple,good,0.6152312159538269,-1.8839121583093537,True,False
+OR05_L3_B2_a1_20261220-003540,OR05,orange,good,warm fluorescent,cluttered,orange,good,0.44271233677864075,-1.5375813858041014,True,True
+OR05_L3_B2_a2_20261220-003545,OR05,orange,good,warm fluorescent,cluttered,apple,good,0.4699796438217163,-1.271879232460923,True,True
+OR05_L3_B2_a3_20261220-003552,OR05,orange,good,warm fluorescent,cluttered,orange,good,0.3981904089450836,-1.210975608401279,True,True
+OR05_L3_B2_a4_20261220-003557,OR05,orange,good,warm fluorescent,cluttered,apple,good,0.6378563642501831,-1.2853779278481792,True,False
+OR06_L3_B2_a1_20261220-003614,OR06,orange,good,warm fluorescent,cluttered,orange,good,0.5612882971763611,-1.7316879826500018,True,False
+OR06_L3_B2_a2_20261220-003618,OR06,orange,good,warm fluorescent,cluttered,orange,good,0.4291728436946869,-1.2553839343951345,True,True
+OR06_L3_B2_a3_20261220-003622,OR06,orange,good,warm fluorescent,cluttered,apple,good,0.3439083397388458,-1.0478295261102375,True,True
+OR06_L3_B2_a4_20261220-003625,OR06,orange,good,warm fluorescent,cluttered,apple,good,0.40471017360687256,-1.3640997081959654,True,True
+PG01_L3_B2_a1_20261220-003746,PG01,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8044788241386414,-2.611221348587263,False,False
+PG01_L3_B2_a2_20261220-003751,PG01,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8935540318489075,-3.0214916545144326,False,False
+PG01_L3_B2_a3_20261220-003800,PG01,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8450693488121033,-2.7998306679541565,False,False
+PG01_L3_B2_a4_20261220-003809,PG01,pomegranate,good,warm fluorescent,cluttered,apple,good,0.7733334898948669,-2.3466653174831213,True,False
+PG02_L3_B2_a1_20261220-003823,PG02,pomegranate,good,warm fluorescent,cluttered,apple,good,0.6589399576187134,-2.0380327249471843,True,False
+PG02_L3_B2_a2_20261220-003828,PG02,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8970280289649963,-2.9862190224597973,False,False
+PG02_L3_B2_a3_20261220-003833,PG02,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8380417823791504,-2.8306645662289616,False,False
+PG02_L3_B2_a4_20261220-003840,PG02,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8960204720497131,-3.0915632106923283,False,False
+PG03_L3_B2_a1_20261220-003859,PG03,pomegranate,good,warm fluorescent,cluttered,apple,good,0.5633313655853271,-2.078575444252806,True,False
+PG03_L3_B2_a2_20261220-003904,PG03,pomegranate,good,warm fluorescent,cluttered,apple,good,0.7656874656677246,-2.666116977813534,False,False
+PG03_L3_B2_a3_20261220-003911,PG03,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8204851746559143,-2.732386832809672,False,False
+PG03_L3_B2_a4_20261220-003916,PG03,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8325605392456055,-2.8115562995400767,False,False
+PG04_L3_B2_a1_20261220-003930,PG04,pomegranate,good,warm fluorescent,cluttered,banana,mixed,0.34000512957572937,-1.4894980213184965,True,True
+PG04_L3_B2_a2_20261220-003935,PG04,pomegranate,good,warm fluorescent,cluttered,banana,mixed,0.16949976980686188,-1.6286642729935523,True,True
+PG04_L3_B2_a3_20261220-003940,PG04,pomegranate,good,warm fluorescent,cluttered,banana,mixed,0.2780255079269409,-1.6116711572537794,True,True
+PG04_L3_B2_a4_20261220-003944,PG04,pomegranate,good,warm fluorescent,cluttered,apple,mixed,0.1972815841436386,-1.463836763480319,True,True
+PG05_L3_B2_a1_20261220-003957,PG05,pomegranate,good,warm fluorescent,cluttered,apple,mixed,0.21415790915489197,-1.6542233104682103,True,True
+PG05_L3_B2_a2_20261220-004002,PG05,pomegranate,good,warm fluorescent,cluttered,apple,good,0.34376129508018494,-1.9048559433166563,True,True
+PG05_L3_B2_a3_20261220-004008,PG05,pomegranate,good,warm fluorescent,cluttered,banana,mixed,0.22122468054294586,-1.566090402255741,True,True
+PG05_L3_B2_a4_20261220-004016,PG05,pomegranate,good,warm fluorescent,cluttered,banana,mixed,0.266579270362854,-1.6374390441122633,True,True
+PG06_L3_B2_a1_20261220-004029,PG06,pomegranate,good,warm fluorescent,cluttered,apple,good,0.8149570226669312,-2.608284423078473,False,False
+PG06_L3_B2_a2_20261220-004034,PG06,pomegranate,good,warm fluorescent,cluttered,apple,good,0.6506397128105164,-2.2627576409566235,True,False
+PG06_L3_B2_a3_20261220-004038,PG06,pomegranate,good,warm fluorescent,cluttered,apple,good,0.7873996496200562,-2.7117336102360947,False,False
+PG06_L3_B2_a4_20261220-004044,PG06,pomegranate,good,warm fluorescent,cluttered,apple,good,0.7603189945220947,-2.3663178793894213,False,False
+AP01_L3_B2_a1_20261220-004131,AP01,apple,good,warm fluorescent,cluttered,apple,good,0.7503823637962341,-2.5118089364713247,False,False
+AP01_L3_B2_a2_20261220-004135,AP01,apple,good,warm fluorescent,cluttered,apple,good,0.6877975463867188,-2.359292102431328,False,False
+AP01_L3_B2_a3_20261220-004139,AP01,apple,good,warm fluorescent,cluttered,apple,good,0.7279608845710754,-2.45343739576351,False,False
+AP01_L3_B2_a4_20261220-004144,AP01,apple,good,warm fluorescent,cluttered,apple,good,0.8684048056602478,-2.8523093144336165,False,False
+AP02_L3_B2_a1_20261220-004156,AP02,apple,good,warm fluorescent,cluttered,banana,mixed,0.5384595990180969,-2.313856934987694,True,False
+AP02_L3_B2_a2_20261220-004201,AP02,apple,good,warm fluorescent,cluttered,apple,good,0.20687229931354523,-1.6617097244694379,True,True
+AP02_L3_B2_a3_20261220-004206,AP02,apple,good,warm fluorescent,cluttered,lime,bad,0.19092270731925964,-1.524547112520287,True,True
+AP02_L3_B2_a4_20261220-004211,AP02,apple,good,warm fluorescent,cluttered,apple,mixed,0.16821540892124176,-1.5566666289836544,True,True
+AP03_L3_B2_a1_20261220-004227,AP03,apple,good,warm fluorescent,cluttered,apple,good,0.2698022127151489,-1.591821567735518,True,True
+AP03_L3_B2_a2_20261220-004231,AP03,apple,good,warm fluorescent,cluttered,apple,good,0.6903305053710938,-2.371560500589826,False,False
+AP03_L3_B2_a3_20261220-004236,AP03,apple,good,warm fluorescent,cluttered,apple,mixed,0.24278399348258972,-1.6852942114498306,True,True
+AP03_L3_B2_a4_20261220-004241,AP03,apple,good,warm fluorescent,cluttered,apple,good,0.629252552986145,-2.2649764844275064,True,False
+AP04_L3_B2_a1_20261220-004303,AP04,apple,good,warm fluorescent,cluttered,apple,mixed,0.16882507503032684,-1.3897759112827712,True,True
+AP04_L3_B2_a2_20261220-004309,AP04,apple,good,warm fluorescent,cluttered,apple,good,0.49276813864707947,-1.887825660793311,True,True
+AP04_L3_B2_a3_20261220-004314,AP04,apple,good,warm fluorescent,cluttered,apple,good,0.6525386571884155,-2.3063299357207914,True,False
+AP04_L3_B2_a4_20261220-004320,AP04,apple,good,warm fluorescent,cluttered,apple,good,0.5682958960533142,-2.0501574325387635,True,False
+AP05_L3_B2_a1_20261220-004332,AP05,apple,good,warm fluorescent,cluttered,apple,mixed,0.28104138374328613,-1.7854022997425285,True,True
+AP05_L3_B2_a2_20261220-004340,AP05,apple,good,warm fluorescent,cluttered,apple,good,0.42882513999938965,-1.9973924062188555,True,True
+AP05_L3_B2_a3_20261220-004346,AP05,apple,good,warm fluorescent,cluttered,apple,good,0.4475010931491852,-2.065703276786726,True,True
+AP05_L3_B2_a4_20261220-004351,AP05,apple,good,warm fluorescent,cluttered,apple,mixed,0.20172186195850372,-1.5921349468319272,True,True
+AP06_L3_B2_a1_20261220-004400,AP06,apple,good,warm fluorescent,cluttered,apple,mixed,0.2585071623325348,-1.622051535581621,True,True
+AP06_L3_B2_a2_20261220-004406,AP06,apple,good,warm fluorescent,cluttered,apple,good,0.48308131098747253,-1.9993222826198156,True,True
+AP06_L3_B2_a3_20261220-004411,AP06,apple,good,warm fluorescent,cluttered,apple,good,0.4802706837654114,-1.9533317178276433,True,True
+AP06_L3_B2_a4_20261220-004416,AP06,apple,good,warm fluorescent,cluttered,banana,mixed,0.23986108601093292,-1.6616012105324631,True,True
+AP01_L3_B1_a1_20261220-004908,AP01,apple,good,warm fluorescent,white paper,lime,bad,0.2778332233428955,-1.9808227575186945,True,True
+AP01_L3_B1_a2_20261220-004914,AP01,apple,good,warm fluorescent,white paper,lime,bad,0.810697615146637,-2.8867346355197827,False,False
+AP01_L3_B1_a3_20261220-004922,AP01,apple,good,warm fluorescent,white paper,lime,bad,0.2419174760580063,-1.8078159683317354,True,True
+AP01_L3_B1_a4_20261220-004929,AP01,apple,good,warm fluorescent,white paper,apple,good,0.5079635381698608,-2.0329831728484873,True,False
+AP02_L3_B1_a1_20261220-004942,AP02,apple,good,warm fluorescent,white paper,apple,good,0.42378413677215576,-1.930610161183508,True,True
+AP02_L3_B1_a2_20261220-004947,AP02,apple,good,warm fluorescent,white paper,lime,bad,0.41993018984794617,-1.880500387306859,True,True
+AP02_L3_B1_a3_20261220-004957,AP02,apple,good,warm fluorescent,white paper,apple,mixed,0.22622783482074738,-1.717259658348958,True,True
+AP02_L3_B1_a4_20261220-005018,AP02,apple,good,warm fluorescent,white paper,apple,bad,0.3088218569755554,-1.3748896897671958,True,True
+AP03_L3_B1_a1_20261220-005034,AP03,apple,good,warm fluorescent,white paper,lime,bad,0.5616869926452637,-2.137863296212416,True,False
+AP03_L3_B1_a2_20261220-005040,AP03,apple,good,warm fluorescent,white paper,lime,bad,0.6296930909156799,-2.255810281629763,True,False
+AP03_L3_B1_a3_20261220-005047,AP03,apple,good,warm fluorescent,white paper,lime,bad,0.204339861869812,-1.800696610760893,True,True
+AP03_L3_B1_a4_20261220-005055,AP03,apple,good,warm fluorescent,white paper,apple,good,0.6147531270980835,-2.1785734468418005,True,False
+AP04_L3_B1_a1_20261220-005105,AP04,apple,good,warm fluorescent,white paper,apple,good,0.42481735348701477,-2.1397679936549947,True,True
+AP04_L3_B1_a2_20261220-005111,AP04,apple,good,warm fluorescent,white paper,apple,good,0.24179677665233612,-1.921805063802404,True,True
+AP04_L3_B1_a3_20261220-005116,AP04,apple,good,warm fluorescent,white paper,apple,good,0.5832921266555786,-2.2339946109379114,True,False
+AP04_L3_B1_a4_20261220-005121,AP04,apple,good,warm fluorescent,white paper,apple,good,0.6519709229469299,-2.8326400562602227,False,False
+AP05_L3_B1_a1_20261220-005132,AP05,apple,good,warm fluorescent,white paper,apple,bad,0.2862263321876526,-1.83038788034934,True,True
+AP05_L3_B1_a2_20261220-005140,AP05,apple,good,warm fluorescent,white paper,apple,bad,0.4163808524608612,-1.9846133780645627,True,True
+AP05_L3_B1_a3_20261220-005148,AP05,apple,good,warm fluorescent,white paper,apple,bad,0.45498019456863403,-2.5279133228439847,False,True
+AP05_L3_B1_a4_20261220-005155,AP05,apple,good,warm fluorescent,white paper,apple,good,0.5245492458343506,-2.4062959194828357,False,False
+AP06_L3_B1_a1_20261220-005214,AP06,apple,good,warm fluorescent,white paper,lime,bad,0.5713773965835571,-2.293075813050685,True,False
+AP06_L3_B1_a2_20261220-005219,AP06,apple,good,warm fluorescent,white paper,apple,good,0.3925761878490448,-1.8016166987541955,True,True
+AP06_L3_B1_a3_20261220-005228,AP06,apple,good,warm fluorescent,white paper,lime,bad,0.2635064423084259,-1.8409132985753627,True,True
+AP06_L3_B1_a4_20261220-005236,AP06,apple,good,warm fluorescent,white paper,apple,good,0.6589255332946777,-2.361627247925275,False,False
+BN01_L3_B1_a1_20261220-005322,BN01,banana,good,warm fluorescent,white paper,banana,good,0.7847070693969727,-2.3834284570808046,False,False
+BN01_L3_B1_a2_20261220-005329,BN01,banana,good,warm fluorescent,white paper,banana,good,0.8444198369979858,-2.7360022211380115,False,False
+BN01_L3_B1_a3_20261220-005337,BN01,banana,good,warm fluorescent,white paper,banana,good,0.7229865193367004,-2.253143951832617,True,False
+BN01_L3_B1_a4_20261220-005344,BN01,banana,good,warm fluorescent,white paper,banana,good,0.7792186737060547,-2.346634677856797,True,False
+BN02_L3_B1_a1_20261220-005358,BN02,banana,good,warm fluorescent,white paper,banana,good,0.5729146003723145,-1.7238278635453166,True,False
+BN02_L3_B1_a2_20261220-005410,BN02,banana,good,warm fluorescent,white paper,banana,good,0.6666306853294373,-1.7939625829199997,True,False
+BN02_L3_B1_a3_20261220-005419,BN02,banana,good,warm fluorescent,white paper,banana,good,0.702555239200592,-2.0220572691360723,True,False
+BN02_L3_B1_a4_20261220-005426,BN02,banana,good,warm fluorescent,white paper,banana,good,0.5577312707901001,-2.261349938678383,True,False
+BN03_L3_B1_a1_20261220-005442,BN03,banana,good,warm fluorescent,white paper,banana,good,0.790328323841095,-2.2077646785465883,True,False
+BN03_L3_B1_a2_20261220-005447,BN03,banana,good,warm fluorescent,white paper,banana,good,0.6637783050537109,-1.9666339136583195,True,False
+BN03_L3_B1_a3_20261220-005455,BN03,banana,good,warm fluorescent,white paper,banana,good,0.827134370803833,-2.52270302232071,False,False
+BN03_L3_B1_a4_20261220-005501,BN03,banana,good,warm fluorescent,white paper,banana,good,0.7085095047950745,-1.8812854692751246,True,False
+BN04_L3_B1_a1_20261220-005516,BN04,banana,good,warm fluorescent,white paper,banana,good,0.7433304786682129,-2.0680592555200166,True,False
+BN04_L3_B1_a2_20261220-005522,BN04,banana,good,warm fluorescent,white paper,banana,good,0.6197673082351685,-2.3486611936281645,True,False
+BN04_L3_B1_a3_20261220-005534,BN04,banana,good,warm fluorescent,white paper,banana,good,0.6979646682739258,-1.9592911457165239,True,False
+BN04_L3_B1_a4_20261220-005540,BN04,banana,good,warm fluorescent,white paper,banana,good,0.7003600597381592,-2.088306797353465,True,False
+BN05_L3_B1_a1_20261220-005558,BN05,banana,good,warm fluorescent,white paper,banana,good,0.8119202852249146,-2.317517895030131,True,False
+BN05_L3_B1_a2_20261220-005604,BN05,banana,good,warm fluorescent,white paper,banana,good,0.7948750257492065,-2.469775716345837,False,False
+BN05_L3_B1_a3_20261220-005609,BN05,banana,good,warm fluorescent,white paper,banana,good,0.7727264165878296,-2.4650378839527467,False,False
+BN05_L3_B1_a4_20261220-005616,BN05,banana,good,warm fluorescent,white paper,banana,good,0.6860411763191223,-1.929602724187439,True,False
+BN06_L3_B1_a1_20261220-005643,BN06,banana,good,warm fluorescent,white paper,banana,good,0.7140271067619324,-2.4182547735182824,False,False
+BN06_L3_B1_a2_20261220-005648,BN06,banana,good,warm fluorescent,white paper,banana,good,0.7192855477333069,-2.2764063973682074,True,False
+BN06_L3_B1_a3_20261220-005653,BN06,banana,good,warm fluorescent,white paper,banana,good,0.6957961320877075,-2.748803808331665,False,False
+BN06_L3_B1_a4_20261220-005657,BN06,banana,good,warm fluorescent,white paper,banana,good,0.6367605328559875,-2.2791948691055053,True,False
+OR01_L3_B1_a1_20261220-005728,OR01,orange,good,warm fluorescent,white paper,orange,good,0.41402360796928406,-1.3619741199032998,True,True
+OR01_L3_B1_a2_20261220-005735,OR01,orange,good,warm fluorescent,white paper,lime,good,0.4041890799999237,-1.6226990068883724,True,True
+OR01_L3_B1_a3_20261220-005742,OR01,orange,good,warm fluorescent,white paper,lime,good,0.3930564224720001,-1.5199117067586734,True,True
+OR01_L3_B1_a4_20261220-005746,OR01,orange,good,warm fluorescent,white paper,orange,good,0.27237677574157715,-1.58448693153622,True,True
+OR02_L3_B1_a1_20261220-005757,OR02,orange,good,warm fluorescent,white paper,orange,bad,0.2536261975765228,-1.5255865193383622,True,True
+OR02_L3_B1_a2_20261220-005811,OR02,orange,good,warm fluorescent,white paper,orange,good,0.3579575717449188,-1.471472602807855,True,True
+OR02_L3_B1_a3_20261220-005816,OR02,orange,good,warm fluorescent,white paper,orange,bad,0.23328186571598053,-1.425319435794703,True,True
+OR02_L3_B1_a4_20261220-005833,OR02,orange,good,warm fluorescent,white paper,apple,good,0.24881446361541748,-1.4469730047327638,True,True
+OR03_L3_B1_a1_20261220-005852,OR03,orange,good,warm fluorescent,white paper,orange,good,0.38548457622528076,-1.380811170840278,True,True
+OR03_L3_B1_a2_20261220-005859,OR03,orange,good,warm fluorescent,white paper,orange,good,0.6907863616943359,-1.8222518651567952,True,False
+OR03_L3_B1_a3_20261220-005903,OR03,orange,good,warm fluorescent,white paper,lime,bad,0.3115953505039215,-1.6550119995233303,True,True
+OR03_L3_B1_a4_20261220-005907,OR03,orange,good,warm fluorescent,white paper,orange,bad,0.60775226354599,-2.1228028363566893,True,False
+OR04_L3_B1_a1_20261220-005921,OR04,orange,good,warm fluorescent,white paper,orange,bad,0.3700330853462219,-1.6410170999168243,True,True
+OR04_L3_B1_a2_20261220-005926,OR04,orange,good,warm fluorescent,white paper,orange,bad,0.2728755474090576,-1.366529712196062,True,True
+OR04_L3_B1_a3_20261220-005933,OR04,orange,good,warm fluorescent,white paper,orange,good,0.1583273857831955,-1.2623675855325434,True,True
+OR04_L3_B1_a4_20261220-005938,OR04,orange,good,warm fluorescent,white paper,orange,bad,0.27794602513313293,-1.5348805411430244,True,True
+OR05_L3_B1_a1_20261220-005949,OR05,orange,good,warm fluorescent,white paper,lime,good,0.5294418334960938,-2.00078037446967,True,False
+OR05_L3_B1_a2_20261220-005955,OR05,orange,good,warm fluorescent,white paper,orange,good,0.39841926097869873,-1.3290478828961132,True,True
+OR05_L3_B1_a3_20261220-010000,OR05,orange,good,warm fluorescent,white paper,lime,bad,0.3014999330043793,-1.816960772616538,True,True
+OR05_L3_B1_a4_20261220-010005,OR05,orange,good,warm fluorescent,white paper,orange,good,0.3155529797077179,-1.6566327100877936,True,True
+OR06_L3_B1_a1_20261220-010019,OR06,orange,good,warm fluorescent,white paper,orange,good,0.22546005249023438,-1.2898968301696137,True,True
+OR06_L3_B1_a2_20261220-010028,OR06,orange,good,warm fluorescent,white paper,orange,bad,0.3134009838104248,-1.4257771446101535,True,True
+OR06_L3_B1_a3_20261220-010042,OR06,orange,good,warm fluorescent,white paper,lime,bad,0.24293829500675201,-1.3311387463281124,True,True
+OR06_L3_B1_a4_20261220-010046,OR06,orange,good,warm fluorescent,white paper,orange,bad,0.5673176646232605,-1.751583053682785,True,False
+PG01_L3_B1_a1_20261220-010203,PG01,pomegranate,good,warm fluorescent,white paper,apple,good,0.6322813034057617,-1.8872079856574988,True,False
+PG01_L3_B1_a2_20261220-010209,PG01,pomegranate,good,warm fluorescent,white paper,apple,good,0.629706621170044,-2.6091889105903583,False,False
+PG01_L3_B1_a3_20261220-010214,PG01,pomegranate,good,warm fluorescent,white paper,apple,good,0.7013777494430542,-2.8427478462562257,False,False
+PG01_L3_B1_a4_20261220-010219,PG01,pomegranate,good,warm fluorescent,white paper,apple,good,0.17072853446006775,-1.5177418466590726,True,True
+PG02_L3_B1_a1_20261220-010235,PG02,pomegranate,good,warm fluorescent,white paper,lime,mixed,0.17858736217021942,-1.390396254741173,True,True
+PG02_L3_B1_a2_20261220-010241,PG02,pomegranate,good,warm fluorescent,white paper,lime,bad,0.5269215106964111,-1.8553360843104154,True,False
+PG02_L3_B1_a3_20261220-010247,PG02,pomegranate,good,warm fluorescent,white paper,apple,bad,0.44342824816703796,-1.7641812650495534,True,True
+PG02_L3_B1_a4_20261220-010256,PG02,pomegranate,good,warm fluorescent,white paper,apple,bad,0.3132764399051666,-1.9603185737859241,True,True
+PG03_L3_B1_a1_20261220-010315,PG03,pomegranate,good,warm fluorescent,white paper,apple,bad,0.7806540131568909,-2.6430370149040545,False,False
+PG03_L3_B1_a2_20261220-010324,PG03,pomegranate,good,warm fluorescent,white paper,apple,bad,0.7509718537330627,-2.30718064808516,True,False
+PG03_L3_B1_a3_20261220-010335,PG03,pomegranate,good,warm fluorescent,white paper,apple,bad,0.3353904187679291,-1.7995476824872452,True,True
+PG03_L3_B1_a4_20261220-010340,PG03,pomegranate,good,warm fluorescent,white paper,apple,bad,0.6544216275215149,-2.664460463750458,False,False
+PG04_L3_B1_a1_20261220-010357,PG04,pomegranate,good,warm fluorescent,white paper,lime,bad,0.8448474407196045,-2.883083259251841,False,False
+PG04_L3_B1_a2_20261220-010422,PG04,pomegranate,good,warm fluorescent,white paper,lime,bad,0.31920021772384644,-1.519354044451986,True,True
+PG04_L3_B1_a3_20261220-010428,PG04,pomegranate,good,warm fluorescent,white paper,lime,bad,0.6158257722854614,-2.254193737043135,True,False
+PG04_L3_B1_a4_20261220-010433,PG04,pomegranate,good,warm fluorescent,white paper,lime,bad,0.7606678605079651,-2.353372290367732,False,False
+PG05_L3_B1_a1_20261220-010451,PG05,pomegranate,good,warm fluorescent,white paper,apple,bad,0.6427966356277466,-2.0250732158549845,True,False
+PG05_L3_B1_a2_20261220-010507,PG05,pomegranate,good,warm fluorescent,white paper,apple,bad,0.5299206376075745,-2.183184882423929,True,False
+PG05_L3_B1_a3_20261220-010512,PG05,pomegranate,good,warm fluorescent,white paper,apple,bad,0.7974925637245178,-2.382491342666291,False,False
+PG05_L3_B1_a4_20261220-010517,PG05,pomegranate,good,warm fluorescent,white paper,apple,good,0.8245002031326294,-3.023022623836052,False,False
+PG06_L3_B1_a1_20261220-010531,PG06,pomegranate,good,warm fluorescent,white paper,apple,good,0.5603088140487671,-2.5062138743539633,False,False
+PG06_L3_B1_a2_20261220-010537,PG06,pomegranate,good,warm fluorescent,white paper,apple,good,0.8694316744804382,-2.951318640699364,False,False
+PG06_L3_B1_a3_20261220-010542,PG06,pomegranate,good,warm fluorescent,white paper,apple,bad,0.561398446559906,-2.3971897071155643,False,False
+PG06_L3_B1_a4_20261220-010549,PG06,pomegranate,good,warm fluorescent,white paper,apple,bad,0.41747790575027466,-2.131625864096912,True,True
+BN01_L2_B1_a1_20261220-225301,BN01,banana,good,white light,white paper,banana,good,0.6634066700935364,-1.9226742152249432,True,False
+BN01_L2_B1_a2_20261220-225309,BN01,banana,good,white light,white paper,banana,good,0.6307429671287537,-3.0626396074654116,False,False
+BN01_L2_B1_a3_20261220-225318,BN01,banana,good,white light,white paper,banana,good,0.7147263288497925,-2.19976967081746,True,False
+BN01_L2_B1_a4_20261220-225327,BN01,banana,good,white light,white paper,banana,good,0.735362708568573,-2.857906875201896,False,False
+BN02_L2_B1_a1_20261220-225346,BN02,banana,good,white light,white paper,banana,good,0.6433255672454834,-2.1527785854189694,True,False
+BN02_L2_B1_a2_20261220-225354,BN02,banana,good,white light,white paper,banana,good,0.7196781039237976,-1.8961132184893246,True,False
+BN02_L2_B1_a3_20261220-225402,BN02,banana,good,white light,white paper,banana,good,0.6289366483688354,-2.2692169351217504,True,False
+BN02_L2_B1_a4_20261220-225411,BN02,banana,good,white light,white paper,banana,good,0.6775522828102112,-2.2599304495263532,True,False
+BN03_L2_B1_a1_20261220-225426,BN03,banana,good,white light,white paper,banana,good,0.5137789249420166,-1.9603397556611126,True,False
+BN03_L2_B1_a2_20261220-225434,BN03,banana,good,white light,white paper,banana,good,0.7090961337089539,-2.0856257938369835,True,False
+BN03_L2_B1_a3_20261220-225440,BN03,banana,good,white light,white paper,banana,good,0.786000669002533,-2.4907696579990066,False,False
+BN03_L2_B1_a4_20261220-225454,BN03,banana,good,white light,white paper,banana,good,0.49771901965141296,-2.5562659884736423,False,True
+BN04_L2_B1_a1_20261220-225459,BN04,banana,good,white light,white paper,banana,good,0.4668969511985779,-2.5413475547447937,False,True
+BN04_L2_B1_a2_20261220-225506,BN04,banana,good,white light,white paper,banana,good,0.738686203956604,-2.4106345501574515,False,False
+BN04_L2_B1_a3_20261220-225511,BN04,banana,good,white light,white paper,banana,good,0.8113903999328613,-2.7642270231501893,False,False
+BN04_L2_B1_a4_20261220-225518,BN04,banana,good,white light,white paper,banana,bad,0.7695986032485962,-2.6162543832514586,False,False
+BN05_L2_B1_a1_20261220-225536,BN05,banana,good,white light,white paper,banana,good,0.4547255337238312,-2.3611782178760308,False,True
+BN05_L2_B1_a2_20261220-225543,BN05,banana,good,white light,white paper,banana,good,0.7693349123001099,-2.8196393589159596,False,False
+BN05_L2_B1_a3_20261220-225550,BN05,banana,good,white light,white paper,banana,good,0.6363000869750977,-2.5866711860641938,False,False
+BN05_L2_B1_a4_20261220-225556,BN05,banana,good,white light,white paper,banana,good,0.771916925907135,-2.341599283205486,True,False
+BN06_L2_B1_a1_20261220-225610,BN06,banana,good,white light,white paper,banana,good,0.5506399273872375,-1.9326629563333122,True,False
+BN06_L2_B1_a2_20261220-225616,BN06,banana,good,white light,white paper,banana,good,0.7954431176185608,-2.420162944049162,False,False
+BN06_L2_B1_a3_20261220-225623,BN06,banana,good,white light,white paper,banana,good,0.7259355187416077,-2.3969922089178817,False,False
+BN06_L2_B1_a4_20261220-225627,BN06,banana,good,white light,white paper,banana,good,0.6820338368415833,-2.2010248398114842,True,False
+OR01_L2_B1_a1_20261220-225713,OR01,orange,good,white light,white paper,orange,good,0.3922874927520752,-1.7513521945267563,True,True
+OR01_L2_B1_a2_20261220-225718,OR01,orange,good,white light,white paper,orange,bad,0.3736743927001953,-1.9282660965635614,True,True
+OR01_L2_B1_a3_20261220-225728,OR01,orange,good,white light,white paper,orange,good,0.5230637788772583,-1.597697771777371,True,False
+OR01_L2_B1_a4_20261220-225746,OR01,orange,good,white light,white paper,orange,good,0.5565014481544495,-1.6243988555593494,True,False
+OR02_L2_B1_a1_20261220-225807,OR02,orange,good,white light,white paper,orange,bad,0.5432046055793762,-1.87500180797596,True,False
+OR02_L2_B1_a2_20261220-225817,OR02,orange,good,white light,white paper,orange,good,0.35286271572113037,-1.4343075606755216,True,True
+OR02_L2_B1_a3_20261220-225823,OR02,orange,good,white light,white paper,orange,good,0.3867236375808716,-1.451140440037701,True,True
+OR02_L2_B1_a4_20261220-225829,OR02,orange,good,white light,white paper,orange,good,0.24265064299106598,-1.3397868016458938,True,True
+OR03_L2_B1_a1_20261220-225850,OR03,orange,good,white light,white paper,orange,good,0.5114830136299133,-1.545250896454285,True,False
+OR03_L2_B1_a2_20261220-225904,OR03,orange,good,white light,white paper,orange,good,0.31533655524253845,-1.4625702690779434,True,True
+OR03_L2_B1_a3_20261220-225915,OR03,orange,good,white light,white paper,orange,good,0.3693941533565521,-1.4588335127241991,True,True
+OR03_L2_B1_a4_20261220-225920,OR03,orange,good,white light,white paper,orange,good,0.5680077075958252,-1.6113753365264047,True,False
+OR04_L2_B1_a1_20261220-225938,OR04,orange,good,white light,white paper,orange,good,0.362142950296402,-1.9360927659121565,True,True
+OR04_L2_B1_a2_20261220-225945,OR04,orange,good,white light,white paper,orange,good,0.6612529158592224,-1.8648318942908013,True,False
+OR04_L2_B1_a3_20261220-225950,OR04,orange,good,white light,white paper,orange,good,0.3787318766117096,-1.6261309038923,True,True
+OR04_L2_B1_a4_20261220-225958,OR04,orange,good,white light,white paper,orange,good,0.5754939317703247,-1.7818348883838038,True,False
+OR05_L2_B1_a1_20261220-230054,OR05,orange,good,white light,white paper,orange,good,0.3821260929107666,-1.8274831676940162,True,True
+OR05_L2_B1_a2_20261220-230059,OR05,orange,good,white light,white paper,orange,good,0.379287987947464,-1.564468682048284,True,True
+OR05_L2_B1_a3_20261220-230104,OR05,orange,good,white light,white paper,orange,good,0.5670127272605896,-1.601233055953939,True,False
+OR05_L2_B1_a4_20261220-230109,OR05,orange,good,white light,white paper,orange,good,0.7403395175933838,-2.0040106008719407,True,False
+OR06_L2_B1_a1_20261220-230155,OR06,orange,good,white light,white paper,lime,good,0.5475849509239197,-1.6294890502606512,True,False
+OR06_L2_B1_a2_20261220-230201,OR06,orange,good,white light,white paper,orange,good,0.43523237109184265,-1.5621823189882231,True,True
+OR06_L2_B1_a3_20261220-230211,OR06,orange,good,white light,white paper,lime,good,0.43846073746681213,-1.5699461747397565,True,True
+OR06_L2_B1_a4_20261220-230219,OR06,orange,good,white light,white paper,orange,good,0.460282564163208,-1.5252658852941332,True,True
+AP01_L2_B1_a1_20261220-230316,AP01,apple,good,white light,white paper,apple,bad,0.8274500370025635,-2.581937732778187,False,False
+AP01_L2_B1_a2_20261220-230321,AP01,apple,good,white light,white paper,apple,bad,0.5437769293785095,-2.393621509562527,False,False
+AP01_L2_B1_a3_20261220-230328,AP01,apple,good,white light,white paper,apple,bad,0.659520149230957,-2.1199337371211673,True,False
+AP01_L2_B1_a4_20261220-230334,AP01,apple,good,white light,white paper,apple,bad,0.456659734249115,-1.9405236375763462,True,True
+AP02_L2_B1_a1_20261220-230354,AP02,apple,good,white light,white paper,orange,bad,0.36160901188850403,-1.609453756708781,True,True
+AP02_L2_B1_a2_20261220-230402,AP02,apple,good,white light,white paper,apple,good,0.3923742175102234,-1.8803467569712486,True,True
+AP02_L2_B1_a3_20261220-230407,AP02,apple,good,white light,white paper,apple,good,0.7742853164672852,-2.7456977535113007,False,False
+AP02_L2_B1_a4_20261220-230416,AP02,apple,good,white light,white paper,apple,good,0.7366772890090942,-2.7944924679918137,False,False
+AP03_L2_B1_a1_20261220-230433,AP03,apple,good,white light,white paper,lime,good,0.30055856704711914,-1.7298061447608108,True,True
+AP03_L2_B1_a2_20261220-230437,AP03,apple,good,white light,white paper,apple,good,0.5623650550842285,-1.6097160608760221,True,False
+AP03_L2_B1_a3_20261220-230445,AP03,apple,good,white light,white paper,apple,good,0.2931356132030487,-1.5800999727463088,True,True
+AP03_L2_B1_a4_20261220-230456,AP03,apple,good,white light,white paper,apple,bad,0.49343228340148926,-1.9745838588353033,True,True
+AP04_L2_B1_a1_20261220-230511,AP04,apple,good,white light,white paper,apple,good,0.4145376682281494,-2.299910985856034,True,True
+AP04_L2_B1_a2_20261220-230516,AP04,apple,good,white light,white paper,lime,bad,0.4013683497905731,-1.4966059048761298,True,True
+AP04_L2_B1_a3_20261220-230536,AP04,apple,good,white light,white paper,apple,bad,0.5377389192581177,-2.286964076253737,True,False
+AP04_L2_B1_a4_20261220-230543,AP04,apple,good,white light,white paper,apple,bad,0.3259357213973999,-1.9742287175901105,True,True
+AP05_L2_B1_a1_20261220-230556,AP05,apple,good,white light,white paper,apple,good,0.5108489990234375,-2.277516147928785,True,False
+AP05_L2_B1_a2_20261220-230602,AP05,apple,good,white light,white paper,apple,bad,0.4050810933113098,-2.258701390439037,True,True
+AP05_L2_B1_a3_20261220-230608,AP05,apple,good,white light,white paper,apple,good,0.7547777891159058,-2.2877019775647804,True,False
+AP05_L2_B1_a4_20261220-230613,AP05,apple,good,white light,white paper,apple,bad,0.5089898705482483,-3.0069511553199453,False,False
+AP06_L2_B1_a1_20261220-230633,AP06,apple,good,white light,white paper,apple,bad,0.47841736674308777,-1.8149556760022914,True,True
+AP06_L2_B1_a2_20261220-230639,AP06,apple,good,white light,white paper,apple,bad,0.44105765223503113,-1.598735683345823,True,True
+AP06_L2_B1_a3_20261220-230646,AP06,apple,good,white light,white paper,apple,bad,0.3797428607940674,-1.8239194398344596,True,True
+AP06_L2_B1_a4_20261220-230652,AP06,apple,good,white light,white paper,apple,bad,0.34157779812812805,-1.7240392593558447,True,True
+PG01_L2_B1_a1_20261220-230751,PG01,pomegranate,good,white light,white paper,apple,good,0.5949371457099915,-2.025149914082596,True,False
+PG01_L2_B1_a2_20261220-230758,PG01,pomegranate,good,white light,white paper,apple,bad,0.5313461422920227,-2.3204862868076255,True,False
+PG01_L2_B1_a3_20261220-230805,PG01,pomegranate,good,white light,white paper,apple,bad,0.6433779001235962,-2.6893018771596675,False,False
+PG01_L2_B1_a4_20261220-230811,PG01,pomegranate,good,white light,white paper,apple,good,0.6644008755683899,-2.9196062018724214,False,False
+PG02_L2_B1_a1_20261220-230830,PG02,pomegranate,good,white light,white paper,apple,good,0.7683998346328735,-2.779095054376606,False,False
+PG02_L2_B1_a2_20261220-230836,PG02,pomegranate,good,white light,white paper,apple,good,0.8958640098571777,-3.1075143054167573,False,False
+PG02_L2_B1_a3_20261220-230847,PG02,pomegranate,good,white light,white paper,apple,good,0.38808673620224,-1.7580630000434694,True,True
+PG02_L2_B1_a4_20261220-230854,PG02,pomegranate,good,white light,white paper,apple,good,0.7658323645591736,-2.5527475893642615,False,False
+PG03_L2_B1_a1_20261220-230909,PG03,pomegranate,good,white light,white paper,apple,good,0.44733381271362305,-2.4432107397678045,False,True
+PG03_L2_B1_a2_20261220-230915,PG03,pomegranate,good,white light,white paper,apple,good,0.5638660788536072,-2.8348832785027467,False,False
+PG03_L2_B1_a3_20261220-230923,PG03,pomegranate,good,white light,white paper,apple,good,0.759109377861023,-2.328674788691012,True,False
+PG03_L2_B1_a4_20261220-230929,PG03,pomegranate,good,white light,white paper,apple,good,0.6850574612617493,-2.936650708863563,False,False
+PG04_L2_B1_a1_20261220-230949,PG04,pomegranate,good,white light,white paper,apple,bad,0.5913950800895691,-2.7330938175228847,False,False
+PG04_L2_B1_a2_20261220-230959,PG04,pomegranate,good,white light,white paper,apple,good,0.7995992302894592,-2.812785706338832,False,False
+PG04_L2_B1_a3_20261220-231012,PG04,pomegranate,good,white light,white paper,apple,bad,0.7104097008705139,-2.150461666418176,True,False
+PG04_L2_B1_a4_20261220-231024,PG04,pomegranate,good,white light,white paper,apple,bad,0.36182594299316406,-2.0413845071377636,True,True
+PG05_L2_B1_a1_20261220-231041,PG05,pomegranate,good,white light,white paper,apple,bad,0.38893744349479675,-1.583685148377549,True,True
+PG05_L2_B1_a2_20261220-231048,PG05,pomegranate,good,white light,white paper,lime,bad,0.6641640067100525,-2.0679930073856245,True,False
+PG05_L2_B1_a3_20261220-231054,PG05,pomegranate,good,white light,white paper,apple,bad,0.3752910792827606,-1.7957950054769745,True,True
+PG05_L2_B1_a4_20261220-231103,PG05,pomegranate,good,white light,white paper,orange,bad,0.3039945960044861,-1.6087055072373042,True,True
+PG06_L2_B1_a1_20261220-231118,PG06,pomegranate,good,white light,white paper,apple,bad,0.29820144176483154,-1.517816013929371,True,True
+PG06_L2_B1_a2_20261220-231134,PG06,pomegranate,good,white light,white paper,apple,bad,0.5560051798820496,-1.9764799373214381,True,False
+PG06_L2_B1_a3_20261220-231142,PG06,pomegranate,good,white light,white paper,apple,bad,0.31212902069091797,-1.5728516540343245,True,True
+PG06_L2_B1_a4_20261220-231147,PG06,pomegranate,good,white light,white paper,apple,good,0.6032570004463196,-2.581208656957485,False,False
+PG01_L2_B2_a1_20261220-231556,PG01,pomegranate,good,white light,cluttered,apple,mixed,0.26048702001571655,-1.3847850505230244,True,True
+PG01_L2_B2_a2_20261220-231601,PG01,pomegranate,good,white light,cluttered,apple,good,0.8024376630783081,-2.6868689709283835,False,False
+PG01_L2_B2_a3_20261220-231606,PG01,pomegranate,good,white light,cluttered,apple,good,0.6980595588684082,-2.568205065635075,False,False
+PG01_L2_B2_a4_20261220-231612,PG01,pomegranate,good,white light,cluttered,apple,mixed,0.2987198531627655,-1.8518872133589854,True,True
+PG02_L2_B2_a1_20261220-231625,PG02,pomegranate,good,white light,cluttered,apple,good,0.7839973568916321,-2.6240091720509495,False,False
+PG02_L2_B2_a2_20261220-231630,PG02,pomegranate,good,white light,cluttered,apple,good,0.6715793013572693,-2.534769901442342,False,False
+PG02_L2_B2_a3_20261220-231634,PG02,pomegranate,good,white light,cluttered,apple,bad,0.3289058804512024,-1.9558986760086414,True,True
+PG02_L2_B2_a4_20261220-231639,PG02,pomegranate,good,white light,cluttered,apple,good,0.5982856750488281,-2.0164937251978783,True,False
+PG03_L2_B2_a1_20261220-231651,PG03,pomegranate,good,white light,cluttered,apple,good,0.353866845369339,-2.007652174813313,True,True
+PG03_L2_B2_a2_20261220-231655,PG03,pomegranate,good,white light,cluttered,apple,good,0.5612763166427612,-2.2236744972513813,True,False
+PG03_L2_B2_a3_20261220-231700,PG03,pomegranate,good,white light,cluttered,apple,good,0.41539567708969116,-1.7354920058120875,True,True
+PG03_L2_B2_a4_20261220-231706,PG03,pomegranate,good,white light,cluttered,apple,mixed,0.31985074281692505,-1.839289368592013,True,True
+PG04_L2_B2_a1_20261220-231720,PG04,pomegranate,good,white light,cluttered,apple,good,0.5274590253829956,-1.750167793624676,True,False
+PG04_L2_B2_a2_20261220-231728,PG04,pomegranate,good,white light,cluttered,apple,good,0.8088948130607605,-2.5892281802986465,False,False
+PG04_L2_B2_a3_20261220-231733,PG04,pomegranate,good,white light,cluttered,apple,good,0.8069977760314941,-2.741793860347878,False,False
+PG04_L2_B2_a4_20261220-231741,PG04,pomegranate,good,white light,cluttered,apple,good,0.5717727541923523,-1.888134111942297,True,False
+PG05_L2_B2_a1_20261220-231808,PG05,pomegranate,good,white light,cluttered,apple,good,0.6768764853477478,-1.8960961141910053,True,False
+PG05_L2_B2_a2_20261220-231813,PG05,pomegranate,good,white light,cluttered,apple,good,0.7863420844078064,-2.5823219540750757,False,False
+PG05_L2_B2_a3_20261220-231817,PG05,pomegranate,good,white light,cluttered,apple,good,0.8195407390594482,-2.6715584384657696,False,False
+PG05_L2_B2_a4_20261220-231822,PG05,pomegranate,good,white light,cluttered,apple,good,0.8222119212150574,-2.7050026825010054,False,False
+PG06_L2_B2_a1_20261220-231834,PG06,pomegranate,good,white light,cluttered,apple,good,0.7808416485786438,-2.472694607379207,False,False
+PG06_L2_B2_a2_20261220-231838,PG06,pomegranate,good,white light,cluttered,apple,good,0.7690765857696533,-2.416641690272791,False,False
+PG06_L2_B2_a3_20261220-231842,PG06,pomegranate,good,white light,cluttered,apple,good,0.8432028889656067,-2.7949021091879,False,False
+PG06_L2_B2_a4_20261220-231849,PG06,pomegranate,good,white light,cluttered,apple,good,0.5700040459632874,-1.744901890034538,True,False
+BN01_L2_B2_a1_20261220-232003,BN01,banana,good,white light,cluttered,banana,good,0.4409976601600647,-2.7266621016708497,False,True
+BN01_L2_B2_a2_20261220-232009,BN01,banana,good,white light,cluttered,banana,good,0.8463637828826904,-2.5343024632280438,False,False
+BN01_L2_B2_a3_20261220-232027,BN01,banana,good,white light,cluttered,banana,good,0.4749920070171356,-2.809490864507833,False,True
+BN01_L2_B2_a4_20261220-232033,BN01,banana,good,white light,cluttered,banana,good,0.890336275100708,-3.2005134393376733,False,False
+BN02_L2_B2_a1_20261220-232046,BN02,banana,good,white light,cluttered,banana,bad,0.6442176699638367,-2.8918288591721653,False,False
+BN02_L2_B2_a2_20261220-232053,BN02,banana,good,white light,cluttered,banana,good,0.6810390949249268,-1.893211688939282,True,False
+BN02_L2_B2_a3_20261220-232059,BN02,banana,good,white light,cluttered,banana,good,0.7542107701301575,-2.632220425524107,False,False
+BN02_L2_B2_a4_20261220-232104,BN02,banana,good,white light,cluttered,banana,good,0.8017454743385315,-2.4001774747177724,False,False
+BN03_L2_B2_a1_20261220-232125,BN03,banana,good,white light,cluttered,banana,good,0.6774099469184875,-1.8280423883060042,True,False
+BN03_L2_B2_a2_20261220-232129,BN03,banana,good,white light,cluttered,banana,good,0.6168282628059387,-2.501172998621443,False,False
+BN03_L2_B2_a3_20261220-232132,BN03,banana,good,white light,cluttered,banana,good,0.5623189806938171,-3.041235069085539,False,False
+BN03_L2_B2_a4_20261220-232136,BN03,banana,good,white light,cluttered,banana,good,0.5635519623756409,-2.66048608667129,False,False
+BN04_L2_B2_a1_20261220-232146,BN04,banana,good,white light,cluttered,banana,good,0.6036608219146729,-1.7942927732981417,True,False
+BN04_L2_B2_a2_20261220-232151,BN04,banana,good,white light,cluttered,banana,good,0.9012649059295654,-3.0062234754571047,False,False
+BN04_L2_B2_a3_20261220-232213,BN04,banana,good,white light,cluttered,banana,good,0.5917540788650513,-2.39277523436147,False,False
+BN04_L2_B2_a4_20261220-232217,BN04,banana,good,white light,cluttered,banana,good,0.7083783149719238,-1.9261562812368502,True,False
+BN05_L2_B2_a1_20261220-232228,BN05,banana,good,white light,cluttered,banana,good,0.662530243396759,-2.060259090209947,True,False
+BN05_L2_B2_a2_20261220-232232,BN05,banana,good,white light,cluttered,banana,good,0.4903762936592102,-1.6717558169217335,True,True
+BN05_L2_B2_a3_20261220-232236,BN05,banana,good,white light,cluttered,banana,good,0.5287666916847229,-1.5918943855232133,True,False
+BN05_L2_B2_a4_20261220-232239,BN05,banana,good,white light,cluttered,banana,bad,0.5251630544662476,-2.7820133468535997,False,False
+BN06_L2_B2_a1_20261220-232254,BN06,banana,good,white light,cluttered,banana,good,0.6494652032852173,-1.8212747610321807,True,False
+BN06_L2_B2_a2_20261220-232259,BN06,banana,good,white light,cluttered,banana,good,0.43739601969718933,-1.4731719612869194,True,True
+BN06_L2_B2_a3_20261220-232302,BN06,banana,good,white light,cluttered,banana,good,0.5738083720207214,-1.6894447997469109,True,False
+BN06_L2_B2_a4_20261220-232308,BN06,banana,good,white light,cluttered,banana,good,0.6430889964103699,-2.287443569184312,True,False
+AP01_L2_B2_a1_20261220-232404,AP01,apple,good,white light,cluttered,apple,good,0.5393792986869812,-1.893299320545372,True,False
+AP01_L2_B2_a2_20261220-232409,AP01,apple,good,white light,cluttered,apple,good,0.5760160088539124,-2.0221022784453675,True,False
+AP01_L2_B2_a3_20261220-232414,AP01,apple,good,white light,cluttered,apple,good,0.460701584815979,-1.9913535393847077,True,True
+AP01_L2_B2_a4_20261220-232417,AP01,apple,good,white light,cluttered,apple,good,0.3384098708629608,-1.7638555681480075,True,True
+AP02_L2_B2_a1_20261220-232434,AP02,apple,good,white light,cluttered,apple,good,0.49049827456474304,-1.8630374242651608,True,True
+AP02_L2_B2_a2_20261220-232440,AP02,apple,good,white light,cluttered,apple,good,0.34628137946128845,-1.4918942231193204,True,True
+AP02_L2_B2_a3_20261220-232449,AP02,apple,good,white light,cluttered,banana,mixed,0.3234441876411438,-1.454558700530359,True,True
+AP02_L2_B2_a4_20261220-232454,AP02,apple,good,white light,cluttered,apple,good,0.5731037259101868,-2.148311857628552,True,False
+AP03_L2_B2_a1_20261220-232543,AP03,apple,good,white light,cluttered,apple,mixed,0.2968917489051819,-1.5613020323042397,True,True
+AP03_L2_B2_a2_20261220-232550,AP03,apple,good,white light,cluttered,apple,good,0.7890980839729309,-2.6317322734620694,False,False
+AP03_L2_B2_a3_20261220-232554,AP03,apple,good,white light,cluttered,apple,good,0.3219927251338959,-1.733658435982714,True,True
+AP03_L2_B2_a4_20261220-232558,AP03,apple,good,white light,cluttered,apple,good,0.3955734372138977,-1.9181797368413294,True,True
+AP04_L2_B2_a1_20261220-232619,AP04,apple,good,white light,cluttered,apple,mixed,0.30067723989486694,-1.9611418117765256,True,True
+AP04_L2_B2_a2_20261220-232625,AP04,apple,good,white light,cluttered,apple,mixed,0.3607252240180969,-1.6604606299829467,True,True
+AP04_L2_B2_a3_20261220-232630,AP04,apple,good,white light,cluttered,apple,mixed,0.3193467855453491,-1.924008134407722,True,True
+AP04_L2_B2_a4_20261220-232634,AP04,apple,good,white light,cluttered,apple,good,0.2853933572769165,-1.8191880147994293,True,True
+AP05_L2_B2_a1_20261220-232645,AP05,apple,good,white light,cluttered,apple,mixed,0.3394649624824524,-1.7611565041401978,True,True
+AP05_L2_B2_a2_20261220-232650,AP05,apple,good,white light,cluttered,apple,good,0.34673187136650085,-1.806584125318671,True,True
+AP05_L2_B2_a3_20261220-232654,AP05,apple,good,white light,cluttered,apple,good,0.6980140209197998,-2.3379664390940884,True,False
+AP05_L2_B2_a4_20261220-232700,AP05,apple,good,white light,cluttered,apple,good,0.31546297669410706,-1.4983143972527033,True,True
+AP06_L2_B2_a1_20261220-232710,AP06,apple,good,white light,cluttered,apple,good,0.7160548567771912,-2.559130619880878,False,False
+AP06_L2_B2_a2_20261220-232715,AP06,apple,good,white light,cluttered,apple,good,0.4578079581260681,-2.13991097759726,True,True
+AP06_L2_B2_a3_20261220-232718,AP06,apple,good,white light,cluttered,apple,good,0.6029214262962341,-2.4926141414479073,False,False
+AP06_L2_B2_a4_20261220-232721,AP06,apple,good,white light,cluttered,apple,mixed,0.30804431438446045,-2.070203886761675,True,True
+OR01_L2_B2_a1_20261220-232805,OR01,orange,good,white light,cluttered,orange,good,0.7268359661102295,-1.8322090078330087,True,False
+OR01_L2_B2_a2_20261220-232809,OR01,orange,good,white light,cluttered,apple,good,0.47335585951805115,-1.4029080634680957,True,True
+OR01_L2_B2_a3_20261220-232813,OR01,orange,good,white light,cluttered,apple,good,0.4147712290287018,-1.4084081674206492,True,True
+OR01_L2_B2_a4_20261220-232819,OR01,orange,good,white light,cluttered,orange,good,0.472035676240921,-1.3450293079311038,True,True
+OR02_L2_B2_a1_20261220-232842,OR02,orange,good,white light,cluttered,orange,good,0.6145060658454895,-1.5415152312201346,True,False
+OR02_L2_B2_a2_20261220-232846,OR02,orange,good,white light,cluttered,orange,good,0.6536020636558533,-1.575174707958489,True,False
+OR02_L2_B2_a3_20261220-232853,OR02,orange,good,white light,cluttered,orange,good,0.5987086296081543,-1.438141685326992,True,False
+OR02_L2_B2_a4_20261220-232858,OR02,orange,good,white light,cluttered,orange,good,0.6322113275527954,-1.6020689318712276,True,False
+OR03_L2_B2_a1_20261220-232931,OR03,orange,good,white light,cluttered,orange,good,0.6188891530036926,-1.4873399953966229,True,False
+OR03_L2_B2_a2_20261220-232936,OR03,orange,good,white light,cluttered,orange,good,0.6851280331611633,-1.7148867617680112,True,False
+OR03_L2_B2_a3_20261220-232943,OR03,orange,good,white light,cluttered,orange,good,0.6847215890884399,-1.7500364569323097,True,False
+OR03_L2_B2_a4_20261220-232948,OR03,orange,good,white light,cluttered,orange,good,0.4735864996910095,-1.546516487244501,True,True
+OR04_L2_B2_a1_20261220-232958,OR04,orange,good,white light,cluttered,orange,good,0.5582836866378784,-1.560301358279741,True,False
+OR04_L2_B2_a2_20261220-233002,OR04,orange,good,white light,cluttered,orange,good,0.6135674715042114,-1.596334379919749,True,False
+OR04_L2_B2_a3_20261220-233005,OR04,orange,good,white light,cluttered,orange,good,0.6337863206863403,-1.5509823917436738,True,False
+OR04_L2_B2_a4_20261220-233010,OR04,orange,good,white light,cluttered,orange,good,0.7349557876586914,-1.8760128319189344,True,False
+OR05_L2_B2_a1_20261220-233022,OR05,orange,good,white light,cluttered,orange,good,0.5508579015731812,-1.3840062754615283,True,False
+OR05_L2_B2_a2_20261220-233026,OR05,orange,good,white light,cluttered,orange,good,0.5643304586410522,-1.355702387747669,True,False
+OR05_L2_B2_a3_20261220-233030,OR05,orange,good,white light,cluttered,orange,good,0.5960776209831238,-1.4316642296888313,True,False
+OR05_L2_B2_a4_20261220-233035,OR05,orange,good,white light,cluttered,orange,good,0.6100565791130066,-1.4817155059205664,True,False
+OR06_L2_B2_a1_20261220-233047,OR06,orange,good,white light,cluttered,orange,good,0.5868311524391174,-1.5277697158980015,True,False
+OR06_L2_B2_a2_20261220-233051,OR06,orange,good,white light,cluttered,orange,good,0.6705346703529358,-1.7058243868889935,True,False
+OR06_L2_B2_a3_20261220-233055,OR06,orange,good,white light,cluttered,orange,good,0.7499397397041321,-1.8305544538608847,True,False
+OR06_L2_B2_a4_20261220-233101,OR06,orange,good,white light,cluttered,orange,good,0.5684327483177185,-1.5123590683216193,True,False

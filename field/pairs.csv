@@ -1,0 +1,27 @@
+# Saha seti: aynı fiziksel meyvenin taze ve bozulmuş hali (Yaman, 20.12.2026).
+# Taze hali 17-20 Aralık'ta çekildi; bozulunca yeni ID ile yeniden çekilir. physical_id = taze halin ID'si.
+# BN06 ve OR06'nın bozuk hali çekilmez; BN07 ve OR07 baştan bozuk alınan ayrı meyvelerdir (eşsiz).
+# Kullanım: python src/pi_index.py ... --pairs saha_meyve_eslesme.csv ; evaluate.py --group-col group_id (varsayılan)
+fruit_id,physical_id
+AP07,AP01
+AP08,AP02
+AP09,AP03
+AP10,AP04
+AP11,AP05
+AP12,AP06
+BN08,BN01
+BN09,BN02
+BN10,BN03
+BN11,BN04
+BN12,BN05
+OR08,OR01
+OR09,OR02
+OR10,OR03
+OR11,OR04
+OR12,OR05
+PG07,PG01
+PG08,PG02
+PG09,PG03
+PG10,PG04
+PG11,PG05
+PG12,PG06

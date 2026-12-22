@@ -18,6 +18,7 @@ runs/*/logits/
 pi_app/captures/
 pi_app/captures_paper/
 demo_captures/
+field/captures/
 pi_app/benchmark_results/
 
 # per-device settings and secrets
