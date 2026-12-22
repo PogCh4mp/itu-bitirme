@@ -94,14 +94,14 @@ def test_capture_continue_redo_and_correct(app):
     click(at, "Capture")
     click(at, "Wrong")
     assert at.subheader[0].value.startswith("3 ·")
-    next(x for x in at.selectbox if x.label == "True fruit").select("lime")
+    next(x for x in at.selectbox if x.label == "True fruit").select("pomegranate")
     next(x for x in at.selectbox if x.label == "True quality").select("bad")
     next(b for b in at.button if "Save label" in b.label).click().run()
     assert at.subheader[0].value.startswith("1 ·")
     rows = list(csv.DictReader(open(at.caps / "session_log.csv")))
     assert [r["decision"] for r in rows] == ["accepted", "retaken", "corrected"]
-    assert (rows[2]["true_fruit"], rows[2]["true_quality"]) == ("lime", "bad")
-    assert len(list((at.caps / "lime_bad").glob("*.jpg"))) == 1
+    assert (rows[2]["true_fruit"], rows[2]["true_quality"]) == ("pomegranate", "bad")
+    assert len(list((at.caps / "pomegranate_bad").glob("*.jpg"))) == 1
     assert len(list((at.caps / "all").glob("*[!l].jpg"))) == 3  # every capture is kept ...
     assert len(list((at.caps / "all").glob("*_full.jpg"))) == 3  # ... together with the whole camera frame
     assert rows[2]["full_image"].endswith("_full.jpg") and rows[2]["mode"] == "guided_capture" and rows[2]["session"]

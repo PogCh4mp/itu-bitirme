@@ -89,6 +89,11 @@ def t(key, **kw):
     return i18n.text(LANG, key, **kw)
 
 
+def tq(bundle, key):
+    """Text that explains the quality classes: models since run v2 have no *mixed* class."""
+    return t(key if "mixed" in bundle.qualities else f"{key}_2")
+
+
 def n(key):
     return i18n.name(LANG, key)
 
@@ -136,7 +141,7 @@ def render(result, bundle, meta="", result_variant=None):
     if result.fruit_overlay is not None:
         pics[1].markdown(img_html(result.fruit_overlay, t("fruit_evidence", x=n(d.fruit))), unsafe_allow_html=True)
         pics[2].markdown(img_html(result.quality_overlay, t("quality_evidence", x=n(d.quality))), unsafe_allow_html=True)
-    help_text = (t("help_unfamiliar") if d.unfamiliar else t("help_uncertain") if d.uncertain else t(f"help_{d.quality}"))
+    help_text = (t("help_unfamiliar") if d.unfamiliar else tq(bundle, "help_uncertain") if d.uncertain else t(f"help_{d.quality}"))
     card, probs = st.columns([1, 1.3], gap="medium")
     card.markdown(
         f'<div class="fq-card" style="border-left: 6px solid {color}">'
@@ -340,7 +345,7 @@ if mode == "Guided capture":
                     ss.update(gc_phase="result", gc_result=result, gc_id=log.new_capture(result, frame), gc_variant=variant,
                               gc_conditions=conditions)  # conditions as they were at capture time
                     st.rerun()
-            st.markdown(t("tips"))
+            st.markdown(tq(bundle, "tips"))
 
     elif ss.gc_phase == "result":
         result = ss.gc_result
@@ -370,7 +375,7 @@ if mode == "Guided capture":
         with c2.form("gc_label"):
             true_fruit = st.selectbox(t("true_fruit"), fruit_options, index=fruit_options.index(d.fruit), format_func=n)
             true_quality = st.selectbox(t("true_quality"), bundle.qualities, index=bundle.qualities.index(d.quality),
-                                        format_func=n, help=t("true_quality_help"))
+                                        format_func=n, help=tq(bundle, "true_quality_help"))
             saved = st.form_submit_button(t("save_label"), type="primary")
         if saved:
             finish("corrected", true_fruit=true_fruit, true_quality=true_quality)
@@ -460,4 +465,4 @@ with st.expander(t("about")):
         + t("about_test", device=t("about_device", device=bundle.device_eval["device"]) if bundle.device_eval else "",
             fruit_f1=tv["fruit_macro_f1"], quality_f1=tv["quality_macro_f1"], exact=tv["exact_match"],
             bad_recall=tv["bad_recall"], swap=tv["good_bad_swap"]) + "\n\n"
-        + t("about_actions"))
+        + tq(bundle, "about_actions"))

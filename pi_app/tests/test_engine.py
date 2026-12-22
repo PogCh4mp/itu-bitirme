@@ -94,9 +94,9 @@ def test_engine_heatmaps_match_full_cam(tmp_path):
     engine = Engine(bundle, bundle.explainable_variants()[0], threads=2)
     _, x = engine.prepare(np.full((300, 300, 3), 128, np.uint8))
     _, _, A, _, _ = engine.predict(x)
-    fmap, qmap = engine.heatmaps(A, 1, 2, "gradcam")
+    fmap, qmap = engine.heatmaps(A, 1, len(bundle.qualities) - 1, "gradcam")
     np.testing.assert_allclose(fmap, normalize_map(cam_maps(A, engine.heads[0])[1]), atol=1e-6)
-    np.testing.assert_allclose(qmap, normalize_map(cam_maps(A, engine.heads[1])[2]), atol=1e-6)
+    np.testing.assert_allclose(qmap, normalize_map(cam_maps(A, engine.heads[1])[-1]), atol=1e-6)
 
 
 @needs_bundle

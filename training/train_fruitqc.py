@@ -3,7 +3,7 @@
 # ## Training, experiments and export
 #
 # Builds on **FruitQ-GradeX** (Dutta et al., ICRITO 2025): one shared backbone, two heads —
-# **fruit** (apple, banana, lime, orange, pomegranate) and **quality** (good, mixed, bad) — plus dual
+# **fruit** (apple, banana, orange, pomegranate) and **quality** (good, bad) — plus dual
 # Grad-CAM explanations, compressed for a Raspberry Pi 5.
 #
 # | ID | Model | Split | Purpose |
@@ -21,11 +21,11 @@
 # **Before running**
 # - **Colab:** with the project folder on Drive (e.g. `My Drive/BATU/archive/`), open this notebook from
 #   `archive/fruitqc/training/` with Google Colaboratory. Runtime → Change runtime type → **T4 GPU**. Runtime → Run all.
-#   It finds `archive/fruitqc/data/fruitnet_clean.zip` and saves results to `archive/fruitqc/runs/v1/`.
+#   It finds `archive/fruitqc/data/fruitnet_clean.zip` and saves results to `archive/fruitqc/runs/v2/`.
 # - **Kaggle:** *Add Input → Upload* `fruitnet_clean.zip` as a private dataset. Settings → Accelerator **GPU**, **Internet on**. Run all.
-#   Results are in `/kaggle/working/runs/v1/` (Output tab).
+#   Results are in `/kaggle/working/runs/v2/` (Output tab).
 #
-# Expect **~1.5–2 h** on a T4. Each experiment is saved as soon as it finishes: if the session disconnects, just
+# Expect **~3–4 h** on a T4 (run v1: about 50 min for each of E1–E4, 21 min for each pruned model). Each experiment is saved as soon as it finishes: if the session disconnects, just
 # **Run all** again and finished experiments are loaded instead of retrained.
 #
 # **Output:** `fruitqc_bundle.zip` (all ONNX models, heatmap head weights, calibration, thresholds, report tables
@@ -121,7 +121,14 @@ elif (IN_COLAB or IN_KAGGLE) and not SMOKE:
 # ## 2. Configuration
 
 # %%
-RUN_NAME = os.environ.get("FRUITQC_RUN", "v1")  # re-running with the same name resumes finished experiments
+RUN_NAME = os.environ.get("FRUITQC_RUN", "v2")  # re-running with the same name resumes finished experiments
+# Scope since run v2 (Dec 22): four fruits, good/bad, the same classes as the field photos. Run v1 had lime and *mixed* too;
+# the *mixed* photos are now a challenge test (section 9b), never trained on.
+FRUITS = ["apple", "banana", "orange", "pomegranate"]
+QUALITIES = ["good", "bad"]
+# Wrong labels in FruitNet, checked by eye: (folder fruit, quality, file prefix, true fruit, number of images). The 15 photos
+# show bananas on the ground; without the count check a changed dataset would silently stay uncorrected.
+LABEL_FIXES = [("apple", "good", "IMG20200730", "banana", 15)]
 S = 224
 SEED = 42
 
@@ -275,19 +282,38 @@ def find_data():
 
 
 DATA = find_data()
-LABELS = json.loads((DATA / "labels.json").read_text())
-FRUITS, QUALITIES = LABELS["fruits"], LABELS["qualities"]
-COMBOS = [f"{f}_{q}" for f in FRUITS for q in QUALITIES]  # label15 = fruit_id * 3 + quality_id
-GOOD, MIXED, BAD = (QUALITIES.index(q) for q in ("good", "mixed", "bad"))
+COMBOS = [f"{f}_{q}" for f in FRUITS for q in QUALITIES]  # combo_id = fruit_id * len(QUALITIES) + quality_id
+GOOD, BAD = QUALITIES.index("good"), QUALITIES.index("bad")
 SHARED_WITH_PAPER = [FRUITS.index(f) for f in ("apple", "banana", "orange")]
 
-df = pd.read_csv(DATA / "manifest.csv")
+RAW = pd.read_csv(DATA / "manifest.csv")
+
+
+def apply_scope(raw):
+    """-> (good/bad images of FRUITS with corrected labels, the *mixed* images of the same fruits). Splits and groups are
+    those of prepare_data.py. data_prep/make_scope.py writes the same tables for the scripts that run on the Mac."""
+    d = raw.copy()
+    for fruit, quality, prefix, true_fruit, n in LABEL_FIXES:
+        hit = (d.fruit == fruit) & (d.quality == quality) & d.path.str.contains(f"/{prefix}", regex=False)
+        assert hit.sum() == n, f"label fix {prefix}: {hit.sum()} images match, expected {n} — wrong dataset version?"
+        assert not (set(d.group[hit]) & set(d.group[~hit])), "a relabelled photo group also holds other photos"
+        d.loc[hit, "fruit"] = true_fruit
+    d = d[d.fruit.isin(FRUITS)]
+    mixed = d[d.quality == "mixed"].reset_index(drop=True)
+    d = d[d.quality.isin(QUALITIES)].reset_index(drop=True)
+    d["fruit_id"], d["quality_id"] = d.fruit.map(FRUITS.index), d.quality.map(QUALITIES.index)
+    d["combo_id"] = d.fruit_id * len(QUALITIES) + d.quality_id
+    return d, mixed
+
+
+df, MIXED_SET = apply_scope(RAW)
 if SMOKE:
     df = pd.concat([g.sample(min(len(g), 8 if split == "train" else 4), random_state=0)
-                    for (split, _), g in df.groupby(["split", "label15"])]).reset_index(drop=True)
+                    for (split, _), g in df.groupby(["split", "combo_id"])]).reset_index(drop=True)
+    MIXED_SET = MIXED_SET.sample(12, random_state=0).reset_index(drop=True)
 
-tr_idx, rest_idx = train_test_split(df.index, test_size=0.30, stratify=df.label15, random_state=SEED)
-va_idx, te_idx = train_test_split(rest_idx, test_size=0.50, stratify=df.label15[rest_idx], random_state=SEED)
+tr_idx, rest_idx = train_test_split(df.index, test_size=0.30, stratify=df.combo_id, random_state=SEED)
+va_idx, te_idx = train_test_split(rest_idx, test_size=0.50, stratify=df.combo_id[rest_idx], random_state=SEED)
 df["split_random"] = "train"
 df.loc[va_idx, "split_random"] = "val"
 df.loc[te_idx, "split_random"] = "test"
@@ -309,7 +335,7 @@ for kind, col in SPLIT_COLUMN.items():
 # %% [markdown]
 # ### Augmentation and sampling
 # - **Ours:** crops keep ≥ 60 % of the image (the defect or second fruit stays in frame), small hue jitter only
-#   (colour separates lime/orange and ripe/rotten), **random grayscale for every class** (in the raw data all
+#   (colour separates the fruits and ripe/rotten), **random grayscale for every class** (in the raw data all
 #   grayscale images are good pomegranates), mild blur. Balanced sampling: weight `(1/class size)^p · (1/group size)^p`.
 # - **Paper:** Keras `ImageDataGenerator` settings from FruitQ-GradeX — rotation ±40°, shift 20 %, zoom ±30 %,
 #   shear, flips, brightness 0.7–1.3, channel shift ±20, pixels scaled to [0, 1]. No balancing.
@@ -380,7 +406,7 @@ def make_loader(frame, tf, batch_size, balance_power=None):
     if balance_power == 0:
         return DataLoader(FruitDataset(frame, tf), shuffle=True, drop_last=True, **kw)
     p = balance_power
-    w = ((1 / frame.label15.map(frame.label15.value_counts())) ** p * (1 / frame.group.map(frame.group.value_counts())) ** p).to_numpy()
+    w = ((1 / frame.combo_id.map(frame.combo_id.value_counts())) ** p * (1 / frame.group.map(frame.group.value_counts())) ** p).to_numpy()
     sampler = WeightedRandomSampler(torch.as_tensor(w, dtype=torch.double), num_samples=len(frame), replacement=True)
     return DataLoader(FruitDataset(frame, tf), sampler=sampler, drop_last=True, **kw)
 
@@ -574,8 +600,8 @@ def metric_suite(yf, pf, yq, pq, w=None):
 
 
 def paper_comparable(yf, yq, lq):
-    """Good-vs-bad accuracy on the fruits shared with FruitQ-GradeX (apple, banana, orange), mixed excluded."""
-    m = np.isin(yf, SHARED_WITH_PAPER) & (yq != MIXED)
+    """Good-vs-bad accuracy on the fruits shared with FruitQ-GradeX (apple, banana, orange)."""
+    m = np.isin(yf, SHARED_WITH_PAPER)
     pred = np.where(lq[m, GOOD] >= lq[m, BAD], GOOD, BAD)
     return float((pred == yq[m]).mean()) if m.any() else float("nan")
 
@@ -796,8 +822,8 @@ else:
 
 # %% [markdown]
 # ### Comparison table and leakage
-# `binary_quality_acc_shared` = good-vs-bad accuracy on apple, banana and orange with mixed images excluded —
-# the closest like-for-like number to the paper's quality accuracy (the paper's 4th fruit, guava, isn't in this dataset).
+# `binary_quality_acc_shared` = good-vs-bad accuracy on apple, banana and orange — the closest like-for-like number to
+# the paper's quality accuracy (the paper's 4th fruit is guava, ours is pomegranate).
 
 # %%
 def ci_str(r, k):
@@ -961,7 +987,7 @@ yf_test, yq_test = te.fruit_id.to_numpy(), te.quality_id.to_numpy()
 test_u8 = uint8_images(te)
 tr_g = get_split("group", "train")
 per_class = max(1, EVAL["n_calibration"] // len(COMBOS))
-calib_u8 = uint8_images(pd.concat([g.sample(min(len(g), per_class), random_state=0) for _, g in tr_g.groupby("label15")]))
+calib_u8 = uint8_images(pd.concat([g.sample(min(len(g), per_class), random_state=0) for _, g in tr_g.groupby("combo_id")]))
 
 VARIANTS = []
 for eid in ["effnet_lite0", "mobilenetv3", "paper_cnn"] + [f"{DEPLOY}_p{int(r * 100)}" for r in PRUNE_RATIOS]:
@@ -1121,9 +1147,42 @@ show(fig, FIG / f"calibration_{DEPLOY}.png")
 print(f"'uncertain' threshold {r['min_confidence']:.3f}: answers {cov_test[i]:.1%} of test images, {acc_test[i]:.2%} of those fully correct")
 
 # %% [markdown]
+# ## 9b. Challenge test: *mixed* photos
+# FruitNet's *mixed* photos show good and bad fruit of one type together. The model knows only good and bad and was never
+# trained on them, so there is no right quality answer. The question is whether it **hesitates**: is the joint confidence lower
+# than on ordinary test photos, and how many fall below the UNCERTAIN threshold? The fruit name does have a right answer.
+# Caution when reading the result: these photos are also different pictures (heaps, grass, blue sheet), so a low confidence
+# may come from the scene and not from the mixture. The INT8 numbers for the thesis come from an ARM CPU.
+
+# %%
+def auroc(low, high):
+    """Probability that a random value of `low` is below a random value of `high` (ties count half)."""
+    ranks = pd.Series(np.concatenate([low, high])).rank().to_numpy()
+    return float((ranks[len(low):].sum() - len(high) * (len(high) + 1) / 2) / (len(low) * len(high)))
+
+
+mixed_u8 = uint8_images(MIXED_SET)
+rows = {}
+for v in VARIANTS:
+    if v["experiment"] not in (DEPLOY, "mobilenetv3", "paper_cnn"):
+        continue
+    t_f, t_q = v["temperature"]["fruit"], v["temperature"]["quality"]
+    (lf_m, lq_m), (lf_t, lq_t) = run_onnx(BUNDLE / v["onnx"], mixed_u8), run_onnx(BUNDLE / v["onnx"], test_u8)
+    pm, qm, pt, qt = softmax(lf_m / t_f), softmax(lq_m / t_q), softmax(lf_t / t_f), softmax(lq_t / t_q)
+    cm_, ct = pm.max(1) * qm.max(1), pt.max(1) * qt.max(1)
+    rows[v["name"]] = {
+        "mixed photos": len(MIXED_SET), "fruit right": float((pm.argmax(1) == MIXED_SET.fruit.map(FRUITS.index)).mean()),
+        "answered good": float((qm.argmax(1) == GOOD).mean()), "answered bad": float((qm.argmax(1) == BAD).mean()),
+        "median joint conf, mixed": float(np.median(cm_)), "median joint conf, test": float(np.median(ct)),
+        "UNCERTAIN, mixed": float((cm_ < v["min_confidence"]).mean()), "UNCERTAIN, test": float((ct < v["min_confidence"]).mean()),
+        "AUROC (confidence separates them)": auroc(cm_, ct)}
+mixed_table = pd.DataFrame(rows).T
+mixed_table.index.name = "variant"
+save_table(mixed_table, "mixed_challenge")
+
+# %% [markdown]
 # ## 10. Explainability: dual Grad-CAM audit
-# Where does each head look? Check that **quality** focuses on defects and that **mixed** is decided from the
-# fruit, not from the grass / blue backdrop most mixed photos were shot on. Then the same images through the
+# Where does each head look? Check that **quality** focuses on defects. Then the same images through the
 # paper's CNN (Grad-CAM by backpropagation), and what producing both heatmaps costs at inference time.
 
 # %%
@@ -1146,7 +1205,7 @@ right = (pf_lab == yf_test) & (pq_lab == yq_test)
 rng = np.random.default_rng(SEED)
 gallery = []
 for q in range(len(QUALITIES)):
-    for ok, k in [(True, 2), (False, 2)]:
+    for ok, k in [(True, 3), (False, 3)]:
         pool = np.nonzero((yq_test == q) & (right == ok))[0]
         gallery += list(rng.choice(pool, min(k, len(pool)), replace=False))
 
@@ -1279,7 +1338,7 @@ if IN_COLAB:
 # The test set above comes from the same phone photo sessions as the training set. The real question for the thesis is
 # how the model does on **this Pi camera**, so the Pi app logs every labelled capture (`pi_app/captures/session_log.csv`,
 # backed up daily on the GitHub branch `pi-data`). This section:
-# 1. loads the labelled field photos (decisions `accepted` / `corrected` / `imported`, one of the 5 fruits × 3 qualities),
+# 1. loads the labelled field photos (decisions `accepted` / `corrected` / `imported`, one of the 4 fruits, good or bad),
 # 2. holds out whole **physical fruits** as a field test set: all photos of one fruit, fresh and spoiled, stay on one side
 #    (splitting randomly would leak the fruit into the test set — the same trap as the near-duplicates in FruitNet).
 #    The groups come from `field/import_paper_photos.py` (column `group`); a log without them is split by capture session,
@@ -1325,7 +1384,7 @@ def find_field():
 
 def load_field(folder):
     """Labelled field photos as a frame with the same columns the training code uses (path, fruit_id, quality_id,
-    label15, group) plus the Pi's own prediction. `group` = the physical fruit when the log has it, else the session."""
+    combo_id, group) plus the Pi's own prediction. `group` = the physical fruit when the log has it, else the session."""
     log = pd.read_csv(folder / "session_log.csv", dtype=str, keep_default_na=False)
     keep = (log["decision"].isin(["accepted", "corrected", "imported"]) & log["true_fruit"].isin(FRUITS)
             & log["true_quality"].isin(QUALITIES) & (log["image"] != ""))
@@ -1338,7 +1397,7 @@ def load_field(folder):
     f["fruit"], f["quality"] = f["true_fruit"], f["true_quality"]
     f["fruit_id"] = f["fruit"].map(FRUITS.index).astype(int)
     f["quality_id"] = f["quality"].map(QUALITIES.index).astype(int)
-    f["label15"] = f["fruit_id"] * len(QUALITIES) + f["quality_id"]
+    f["combo_id"] = f["fruit_id"] * len(QUALITIES) + f["quality_id"]
     f["session"] = np.where(f["session"].str.len() > 0, f["session"], f["time"].str[:10])  # old rows: the capture date
     own = f["group"] if "group" in f.columns else pd.Series("", index=f.index)  # physical fruit, from import_paper_photos.py
     f["by_fruit"] = own.str.len() > 0
@@ -1404,11 +1463,15 @@ def logsumexp_energy(lf):
     return -(m[:, 0] + np.log(np.exp(lf - m).sum(1)))
 
 
-def load_unfamiliar():
-    for c in (BUNDLE / "unfamiliar.json", Path("../pi_app/bundle/unfamiliar.json"), Path("../runs/v1/bundle/unfamiliar.json")):
-        if c.is_file():
-            return json.loads(c.read_text())
-    return {"score": "energy = -logsumexp(fruit_logits); higher = less familiar", "percentile": 99.0, "variants": {}}
+def fit_unfamiliar(variant, percentile=99.0):
+    """Threshold of one of this run's variants, fitted here on FruitNet validation. Never taken from another run: the variant
+    names are the same in every run, the energy scales are not. pi_app/fit_unfamiliar.py repeats this for all variants on ARM."""
+    va_ = get_split("group", "val").iloc[::2]
+    e = logsumexp_energy(run_onnx(BUNDLE / variant["onnx"], uint8_images(va_))[0])
+    thr = float(np.percentile(e, percentile))
+    return {"score": "energy = -logsumexp(fruit_logits); higher = less familiar", "percentile": percentile,
+            "variants": {variant["name"]: {"threshold": thr, "val_median": float(np.median(e)), "val_flagged": float((e > thr).mean()),
+                                           "fit": {"n_val": len(va_), "machine": platform.platform()}}}}
 
 
 def field_row(name, lf, lq, frame, temps, threshold=None):
@@ -1457,8 +1520,8 @@ if FIELD is not None and len(FIELD):
     field_u8 = uint8_images(FIELD)
     te_field = FIELD[FIELD.field_split == "test"]
     tr_field = FIELD[FIELD.field_split == "train"]
-    UNFAM = load_unfamiliar()
     deployed = next(v for v in VARIANTS if v["name"] == f"{DEPLOY}_int8")
+    UNFAM = fit_unfamiliar(deployed)
     thr_before = UNFAM["variants"].get(deployed["name"], {}).get("threshold")
     lf_all, lq_all = run_onnx(BUNDLE / deployed["onnx"], field_u8)
     FIELD_ROWS, FIELD_PRED = {}, {}

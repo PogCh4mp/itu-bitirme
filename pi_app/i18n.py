@@ -91,6 +91,7 @@ TEXTS = {
         "no_frame": "No camera frame yet — wait a second and try again.",
         "tips": "**Tips**\n- One fruit, or one batch for *mixed*, centred in the square\n"
                 "- Plain background, even light\n- 25–30 cm from the lens (the camera has fixed focus)",
+        "tips_2": "**Tips**\n- One fruit, centred in the square\n- Plain background, even light\n- 25–30 cm from the lens",
         "step2": "2 · Result",
         "is_right": "Is this result right?",
         "btn_continue": "✅ Continue",
@@ -108,6 +109,7 @@ TEXTS = {
         "true_fruit": "True fruit",
         "true_quality": "True quality",
         "true_quality_help": "good = fresh · bad = rotten or damaged · mixed = a batch with both",
+        "true_quality_help_2": "good = fresh · bad = rotten or damaged",
         "save_label": "Save label and continue",
         "back": "← Back to the result",
         "photos_log": "Photos & log",
@@ -140,12 +142,14 @@ TEXTS = {
         "about_actions": "**Actions:** ACCEPT = good · INSPECT = mixed batch (good and bad together) · REJECT = bad · "
                          "UNCERTAIN = confidence below the threshold · UNFAMILIAR = the picture doesn't look like any fruit "
                          "the model knows.",
+        "about_actions_2": "**Actions:** ACCEPT = good · REJECT = bad · UNCERTAIN = confidence below the threshold · UNFAMILIAR = the picture doesn't look like any fruit the model knows.",
         "what_model_sees": "What the model sees (centre crop)",
         "fruit_evidence": "Fruit evidence → {x}",
         "quality_evidence": "Quality evidence → {x}",
         "fruit": "Fruit",
         "quality": "Quality",
         "help_uncertain": "Low confidence — show one fruit (or one batch) clearly, centred, well lit.",
+        "help_uncertain_2": "Low confidence — show one fruit clearly, centred, well lit.",
         "help_unfamiliar": "Doesn't look like one of the fruits the model knows. If there is a fruit, label it — that is the "
                            "data the model needs.",
         "help_good": "Good: fresh fruit, no visible defects.",
@@ -218,6 +222,7 @@ TEXTS = {
         "no_frame": "Henüz kamera görüntüsü yok — bir saniye bekleyip tekrar deneyin.",
         "tips": "**İpuçları**\n- Tek meyve, *karışık* için birkaç meyve birlikte, karenin ortasında\n"
                 "- Sade arka plan, düzgün ışık\n- Lensten 25–30 cm (kameranın odağı sabit)",
+        "tips_2": "**İpuçları**\n- Tek meyve, karenin ortasında\n- Sade arka plan, düzgün ışık\n- Lensten 25–30 cm",
         "step2": "2 · Sonuç",
         "is_right": "Sonuç doğru mu?",
         "btn_continue": "✅ Doğru",
@@ -235,6 +240,7 @@ TEXTS = {
         "true_fruit": "Gerçek meyve",
         "true_quality": "Gerçek kalite",
         "true_quality_help": "iyi = taze · kötü = çürük ya da hasarlı · karışık = ikisinin bir arada olduğu grup",
+        "true_quality_help_2": "iyi = taze · kötü = çürük ya da hasarlı",
         "save_label": "Etiketi kaydet ve devam et",
         "back": "← Sonuca dön",
         "photos_log": "Fotoğraflar ve kayıt",
@@ -265,12 +271,14 @@ TEXTS = {
         "about_device": " ({device} üzerinde ölçüldü)",
         "about_actions": "**Kararlar:** KABUL = iyi · İNCELE = karışık grup (iyi ve kötü birlikte) · RED = kötü · "
                          "EMİN DEĞİL = güven eşiğin altında · TANIMADI = görüntü modelin bildiği hiçbir meyveye benzemiyor.",
+        "about_actions_2": "**Kararlar:** KABUL = iyi · RED = kötü · EMİN DEĞİL = güven eşiğin altında · TANIMADI = görüntü modelin bildiği meyvelere benzemiyor.",
         "what_model_sees": "Modelin gördüğü (orta kare)",
         "fruit_evidence": "Meyve kanıtı → {x}",
         "quality_evidence": "Kalite kanıtı → {x}",
         "fruit": "Meyve",
         "quality": "Kalite",
         "help_uncertain": "Düşük güven — tek bir meyveyi (ya da bir grubu) ortalanmış ve iyi aydınlatılmış gösterin.",
+        "help_uncertain_2": "Güven düşük: tek meyveyi net, ortada ve iyi ışıkta gösterin.",
         "help_unfamiliar": "Modelin bildiği meyvelerden birine benzemiyor. Meyve varsa etiketleyin — modelin ihtiyacı olan veri bu.",
         "help_good": "İyi: taze, görünür kusuru olmayan meyve.",
         "help_mixed": "Karışık: iyi ve kötü meyvenin bir arada olduğu grup.",

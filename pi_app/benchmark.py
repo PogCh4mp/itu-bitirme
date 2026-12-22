@@ -116,11 +116,17 @@ def bench_variant(bundle_root, name, threads, runs, field, queue):
         queue.put(dict(variant=name, error=f"{type(e).__name__}: {e}"))
 
 
-def load_testset(folder, size):
-    rows = [r for r in csv.DictReader(open(Path(folder) / "manifest.csv")) if r["split"] == "test"]
+def load_testset(folder, bundle):
+    rows, size = [r for r in csv.DictReader(open(Path(folder) / "manifest.csv")) if r["split"] == "test"], bundle.size
+    # Match classes by name: the numbers in the manifest follow the dataset's class order, which can differ from the model's
+    # (run v1: 5 fruits x 3 qualities, run v2: 4 x 2).
+    unknown = sorted({f"{r['fruit']}/{r['quality']}" for r in rows if r["fruit"] not in bundle.fruits or r["quality"] not in bundle.qualities})
+    if unknown:
+        raise SystemExit(f"{folder} has classes this model does not know: {', '.join(unknown)}. Use the matching dataset "
+                         "(v2 models: data/fruitnet_4x2, made by data_prep/make_scope.py).")
     X = np.stack([np.asarray(Image.open(Path(folder) / r["path"]).convert("RGB").resize((size, size), Image.BILINEAR))
                   for r in rows])  # whole image squashed to size x size, as in the training notebook's evaluation
-    return X, np.array([int(r["fruit_id"]) for r in rows]), np.array([int(r["quality_id"]) for r in rows])
+    return X, np.array([bundle.fruits.index(r["fruit"]) for r in rows]), np.array([bundle.qualities.index(r["quality"]) for r in rows])
 
 
 def macro_f1(y, p, n):
@@ -199,7 +205,7 @@ def main():
 
     test = {}
     if args.testset:
-        X, yf, yq = load_testset(args.testset, bundle.size)
+        X, yf, yq = load_testset(args.testset, bundle)
         print(f"\ntest-set accuracy on this device ({len(X)} images):")
         for name in names:
             test[name] = test_metrics(bundle, name, X, yf, yq)

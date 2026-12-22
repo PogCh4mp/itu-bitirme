@@ -53,6 +53,8 @@ def main():
     bundle = Bundle(args.bundle)
     data = Path(args.data)
     rows = [r for r in csv.DictReader(open(data / "manifest.csv")) if r["split"] == "val"][::args.every]
+    if any(r["fruit"] not in bundle.fruits or r["quality"] not in bundle.qualities for r in rows):
+        raise SystemExit(f"{data} has classes this model does not know; use the matching dataset (v2 models: data/fruitnet_4x2)")
     print(f"loading {len(rows)} validation images ...", flush=True)
     val = [Image.open(data / r["path"]).convert("RGB") for r in rows]
     synthetic = synthetic_non_fruit(np.random.default_rng(0))

@@ -377,6 +377,20 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   (title, declaration, acknowledgements, özet; [TODO]s for Yaman), `build.sh` orders the parts and strips our reference notes.
   After importing new field photos: rerun `field_before.py` + `field_analysis.py`, then update §6.8, abstract, özet, Ch. 7–8.
   Left: Table 6.14 / Figure 6.9 (fine-tuning), distance in cm, Pi RAM, setup photo, department template.
+- Dec 22 (evening): **thesis scope changed by Yaman: 4 fruits (apple, banana, orange, pomegranate) × good/bad; lime and *mixed* dropped; field
+  photos = the paper's.** The original brief (pasted Oct 2) asks for good/bad and names apple, banana, quince [sic], orange; the five fruits and
+  *mixed* were our choice, so "matching the project brief" (§3.1, §8.4) is wrong. No own *mixed* shoot; FruitNet's 648 *mixed* images of the
+  4 fruits become a challenge test (not validation). Retraining E1–E4 + pruning on 4×2: **run v2, notebook ready, NOT started**
+  (Yaman runs it on Colab, steps in `training/COLAB_v2.md`); the deployed model is still 5×3 (v1). Current INT8 with lime/mixed masked (ARM): FruitNet test 2,184 images both right 99.36 %; field 60.3 % [44.9, 74.5],
+  pomegranate 0/144; 81 *mixed* test images: 41 good / 40 bad, 46 % below 0.5 confidence.
+  **Label error also in our data**: 15 bananas in apple_good (`IMG20200730…`, train 10 / val 4 / test 1, seen by eye): fix before retraining.
+- Dec 22 (run v2 prepared): `train_fruitqc.py` = 4×2 scope + label fix inside the notebook (`apply_scope`; same zip on Drive, splits unchanged:
+  9,734 / 2,074 / 2,184 = 13,992, the paper's set), section 9b *mixed* challenge (648 photos), UNFAMILIAR threshold fitted per run (it used
+  to fall back to v1's file: same variant names, wrong scale). `data_prep/make_scope.py` → `data/fruitnet_4x2/` for the Mac scripts;
+  `benchmark.py`/`fit_unfamiliar.py` match classes by name and refuse the wrong dataset. Dashboard has texts without *mixed* (`*_2` keys);
+  tests pass with v1 (59) and a v2 smoke bundle (57 + 2 skipped). Whole notebook smoke-run on the Mac incl. field fine-tuning
+  (PyTorch needs the sandbox off). **After v2 arrives:** unzip to `runs/v2/bundle`, `benchmark.py --testset data/fruitnet_4x2`,
+  `fit_unfamiliar.py`, adapt `report/*.py` (paths and *mixed*/lime are hard-coded to v1), Pi benchmark, then thesis Ch. 1–8, Tables, özet.
 ---
 
 ## 10. Open problems and next steps (in this order)
