@@ -123,27 +123,39 @@ dashboard, so that the data pipeline is part of the deliverable rather than a on
 - **Fruits.** Apple, banana, orange and pomegranate, the four trained fruits that were available locally. Fruit the
   model has never seen (a pear) is shown to the dashboard only in the live demonstration of the UNFAMILIAR check
   (§4.7); it is not photographed or measured. Lime is not in the field
-  set, so its field accuracy is not measured. The same physical fruits are also photographed for a separate conference
-  paper; its photographs are a different set with its own protocol and are not used here.
+  set, so its field accuracy is not measured.
+- **Shared photographs.** The *good* and *bad* photographs are shared with a separate conference paper on a different
+  model, with the agreement of the thesis advisor and the paper's supervising co-author. They were taken with the same
+  Raspberry Pi and camera, in the paper-capture mode of the dashboard. Only the photographs are shared: the models, the
+  training and all results in this thesis are independent of the paper. The *mixed* photographs are taken for this
+  thesis alone, because the paper has no such class.
 - **Setup.** The Pi camera looks down at a work surface; the fruit is placed in the centre of the preview square,
   at a fixed working distance from the lens; the AI Camera's focus ring is turned once to the sharpest setting
-  at that distance (the dashboard shows a live sharpness value) and then left alone `[TODO: distance in cm]`. For *mixed*, several fruits of both qualities
+  at that distance (the dashboard shows a live sharpness value) and then left alone `[TODO: distance in cm]`. For the shared photographs the focus had not been tuned to its
+  optimum, the camera's automatic white balance was active and the exposure compensation was −0.25. For *mixed*, several fruits of both qualities
   are placed together, as in FruitNet.
-- **Variation.** Backgrounds (table, white paper, matte black card, cloth), light (daylight, lamp, both, dim) and the side of the fruit
-  facing the camera are varied on purpose. Each combination of day and place is a *session*, named with the date
+- **Variation.** Two backgrounds (plain white paper; a cluttered table with a patterned cloth, a book and small
+  objects), three lights (window daylight, white LED light from a phone, warm ceiling fluorescent light) and four
+  orientations of the fruit are combined for every shared fruit: 24 photographs per fruit. The same two backgrounds are
+  used for *mixed*, so that no class is tied to one background.
+- **Good and bad are partly the same fruits.** Fruits were photographed fresh, left to spoil and photographed again; a
+  few bad fruits were bought as such. A fruit's fresh photographs span up to three days (17 to 20 December 2026), during
+  which the bananas developed brown spots.
+- **Sessions.** Each combination of day and place is a *session*, named with the date
   first (for example `2026-11-20 kitchen lamp`); the session name, light and background are entered once in the
   dashboard and written into the log with every photo.
-- **Labelling.** After each capture the operator confirms the model's answer (*Continue*), discards a bad photo
+- **Labelling.** A shared photograph takes the quality label of its fruit, given by the operator. For the thesis' own
+  photographs, after each capture the operator confirms the model's answer (*Continue*), discards a bad photo
   (*Redo*: blurred, badly framed, not labelled) or enters the true fruit and quality (*Wrong*). Only labels the
   operator is sure of are entered; a fruit that is neither clearly good nor clearly bad is not forced into a class.
   The label is the operator's judgement, with the same subjectivity as the original dataset's annotators.
-- **Target size.** About 30 photographs per fruit × quality for the four trained fruits (12 classes, roughly 360),
-  spread over several sessions.
-  `[FIELD RESULT PENDING: achieved counts]`
+- **Target size.** At least 30 photographs per fruit × quality for the four fruits (12 classes). *Good* and *bad* exceed
+  this, but the number of independent fruits, not of photographs, limits what they can show: about six good and six bad
+  fruits per type. The counts reached are in Table 6.11.
 
 ### 3.3.3 What is recorded
 
-Every capture is one row of a CSV log with: timestamp and capture id; the model variant; predicted fruit and quality
+Every guided capture is one row of a CSV log with: timestamp and capture id; the model variant; predicted fruit and quality
 with their calibrated confidences, the joint confidence, the energy score and the resulting action; the operator's
 decision and, when given, the true labels and whether each head was right; inference time; the paths of the
 224-pixel crop the model saw and of the whole camera frame (kept so that a different crop or resolution can be tried
@@ -154,14 +166,14 @@ folder is backed up nightly to a dedicated Git branch (§4.8.3).
 
 ### 3.3.4 Splitting field photographs
 
-Field photographs are split by *session*, never at random: the newest sessions form the field test set
-(about one third of the sessions, at least one), the older ones are available for fine-tuning. A session is the field
-equivalent of a FruitNet near-duplicate group, the same fruit, surface and light photographed repeatedly, and the same
-leakage argument applies. Choosing the newest sessions as the test set makes the measurement resemble deployment: the
-model is judged on days it has never seen. With a single session the set is split by capture time as a weaker
-fallback, and this is reported as such.
+Field photographs are split by *physical fruit*, never at random. All photographs of one fruit, under every light and
+background and both fresh and spoiled, stay on the same side. A physical fruit is the field equivalent of a FruitNet
+near-duplicate group, and the same leakage argument applies. A *mixed* photograph belongs to the fruits it shows, and
+fruits photographed together are placed in one group. About one third of the groups of each fruit type, drawn with a
+fixed random seed, form the field test set; the rest are available for fine-tuning.
 
-**Table 3.2 — Field photographs per class and session.** `[FIELD RESULT PENDING]`
+This split tests the model on fruits it has not seen, but not on a new scene: the same table, camera position and lights
+occur on both sides. Accuracy after fine-tuning is therefore an estimate for this installation, not for another one.
 
 *Figure 3.2 — The capture setup (Raspberry Pi 5, camera, work surface) and the guided-capture screen.*
 `[TODO: photo + screenshot]`
@@ -170,7 +182,7 @@ fallback, and this is reported as such.
 
 The field images differ from the training distribution in ways that are expected to cost accuracy and that the field
 study is designed to expose: a different sensor and colour rendering (§4.8.1; the first session used a module without
-infrared filter, later sessions the AI Camera with a fixed white balance); a fixed camera distance and viewpoint instead of hand-held framing; indoor light; local fruit varieties
+infrared filter, later ones the AI Camera); a fixed camera distance and viewpoint instead of hand-held framing; indoor light; local fruit varieties
 (the pale pomegranate of §6.8 is one example); and a 640 × 480 source frame cropped to 480 × 480
 rather than a 256-pixel photograph. The first observations on the camera, before any fine-tuning, are reported in
 §6.8.

@@ -85,9 +85,10 @@ This thesis makes the following contributions. Each is supported by a measuremen
    energy-based UNFAMILIAR check that rejects pictures without a known fruit (an empty table, which the uncorrected
    model called "apple" with 93 % confidence). Every capture is logged with its conditions and backed up, so the
    station collects its own training data.
-6. **A field study on the real camera.** Field photographs are split by capture session, the deployed model is
-   measured on held-out sessions, fine-tuned on the others and measured again, with the FruitNet test set as a check
-   against forgetting. `[FIELD RESULT PENDING: before/after numbers]`
+6. **A field study on the real camera.** Field photographs are split by physical fruit, the deployed model is
+   measured on held-out fruits, fine-tuned on the others and measured again, with the FruitNet test set as a check
+   against forgetting. Before fine-tuning the model that scores 99.4 % on FruitNet gets both labels right on 56.6 % of
+   592 field photographs. `[FIELD RESULT PENDING: after fine-tuning; update the counts]`
 
 ## 1.5 Thesis structure
 

@@ -18,7 +18,7 @@ paper's protocol.**
 | E4 | FruitQ-GradeX CNN (re-implemented) | random | paper | random | effect of near-duplicate leakage |
 | C30, C50 | E1 pruned 30 % / 50 % of channels | from E1 | finetune | group | compression study |
 | Q | every model above exported FP32 and INT8 | – | – | – | quantization study (10 variants) |
-| F | E1 fine-tuned on field-train sessions | from E1 | finetune_field | group + field | field adaptation `[FIELD RESULT PENDING]` |
+| F | E1 fine-tuned on field-train fruits | from E1 | finetune_field | group + field | field adaptation `[FIELD RESULT PENDING]` |
 
 The family deployed to the Pi is fixed to EfficientNet-Lite0 after E1 and E2 were compared (§6.3.1); the notebook
 also supports choosing it automatically by validation score.
@@ -64,8 +64,8 @@ structured pruning, ONNX opset 17, ONNX Runtime's static quantization tool. Seed
 to 42; GPU non-determinism remains, so repeated runs differ in the last decimal.
 
 **Accuracy of exported models** was measured with ONNX Runtime on an ARM CPU (Apple M-series laptop, macOS,
-onnxruntime 1.30–1.31), because INT8 accuracy on Colab's x86 CPUs without VNNI is not representative (§4.6.1,
-Table 6.6). FP32 ONNX outputs were checked against the PyTorch logits (maximum absolute difference of order 10⁻⁵).
+onnxruntime 1.30–1.32), because INT8 accuracy on Colab's x86 CPUs without VNNI is not representative (§4.6.1,
+Table 6.7). FP32 ONNX outputs were checked against the PyTorch logits (maximum absolute difference of order 10⁻⁵).
 
 **Latency and memory** were measured on the deployment device: Raspberry Pi 5 Model B (Broadcom BCM2712,
 4 × Cortex-A76 at 2.4 GHz, `[TODO: RAM size]`), Raspberry Pi OS 64-bit (Debian 13), Python 3.13,
@@ -90,7 +90,7 @@ local network and over a Tailscale VPN to a phone.
 4. Deploy the bundle to the Pi through the Git repository; run the Pi benchmark (`benchmark.py`) and the self-test.
 5. Fit the unfamiliar-image thresholds on the validation split on ARM (`fit_unfamiliar.py`); verify on synthetic images
    and on the live camera.
-6. Field study: capture sessions with the guided-capture screen (§3.3.2); nightly backup; analysis and fine-tuning in
+6. Field study: photographs taken with the dashboard (§3.3.2); nightly backup; import and grouping by physical fruit; analysis and fine-tuning in
    the notebook's field section (§4.8.3); re-deploy; re-measure on the Pi. `[FIELD RESULT PENDING]`
 
 ## 5.5 Reproducibility
@@ -98,6 +98,5 @@ local network and over a Tailscale VPN to a phone.
 All code, the notebook, the result tables and this text are in one Git repository (`fruitqc`), with the trained models
 and the dataset copy on Google Drive; the Pi runs the same repository. The result tables in Chapter 6 are generated
 files (`report/results/`, `runs/v1/bundle/report/tables/`), not hand-typed numbers, and the test suite of the device
-application (38 tests: engine, decision rule, closed-form CAM against stored references, white-balance calibration on a
-simulated camera, logging, camera sources,
-guided-capture flow) runs on the laptop and on the Pi.
+application (59 tests: engine, decision rule, closed-form CAM against stored references, white-balance calibration on a
+simulated camera, focus measure, logging, camera sources, guided-capture flow, field-capture protocol) runs on the laptop and on the Pi.

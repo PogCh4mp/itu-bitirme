@@ -1,8 +1,5 @@
 # 8. Conclusion and Future Work
 
-`[DRAFT SKELETON — helper session, 2026-11-15. Numbers are those of Chapter 6 (FruitNet test split on ARM, latency on
-the Raspberry Pi 5). [FIELD RESULT PENDING] marks wait for §6.8.]`
-
 ## 8.1 Summary
 
 This thesis set out to build a fruit sorting station that recognises five fruits, grades their quality, explains
@@ -26,22 +23,26 @@ baseline reaches 95.2 % on the same test set.
 3. **Explanations without gradients.** For linear heads on pooled features, Grad-CAM and Grad-CAM++ reduce to a
    closed form, the class activation mapping of Zhou et al. (2016), which was verified against autograd and computed
    per head on the INT8 model inside an inference-only runtime. A deletion test shows that the cells the maps rank
-   highest matter 14 to 26 times more to the model than random cells; that they lie on the fruit is shown only
-   qualitatively.
+   highest matter 14 to 26 times more to the model than random cells; that they lie on the fruit was tested
+   only on field photographs, where the fruit is always near the centre.
 4. **Compression.** INT8 quantization cost 0.08 points for a 2.9-fold speed-up and a file 3.5 times smaller;
    structured pruning cost 3.4 points at 30 % and 10.6 points at 50 % with the recipe used. Quantized accuracy has to
    be measured on the target processor: on an x86 CPU the same files were wrong by up to 35 points.
 5. **A deployed station.** The dashboard grades live, shows both heatmaps, answers UNCERTAIN below a confidence
    threshold and UNFAMILIAR when an energy score indicates that no known fruit is in view, and logs every capture
    with its conditions, so that the station collects the data needed to improve it.
-6. **The field study.** `[FIELD RESULT PENDING: number of field photographs and sessions; accuracy of the deployed
-   model on held-out sessions; accuracy after fine-tuning; FruitNet accuracy after fine-tuning; share of genuine
-   fruit flagged UNFAMILIAR.]`
+6. **The field study.** On 592 photographs of 26 fruits from the device's own camera the deployed model gets both labels
+   right 56.6 % of the time (95 % interval 42.2–70.4), against 99.4 % on FruitNet. Bananas are always recognised,
+   pomegranates never. 72.0 % of these genuine fruits are flagged UNFAMILIAR, and the flag does not separate right
+   answers from wrong ones. `[FIELD RESULT PENDING: accuracy on held-out fruits after fine-tuning; FruitNet accuracy
+   after fine-tuning; update the counts.]`
 
 ## 8.3 What the work shows beyond its own numbers
 
 - Accuracy on a benchmark whose test images come from the same sessions as its training images is an upper bound
-  on accuracy in use. `[FIELD RESULT PENDING: the size of the gap observed here.]`
+  on accuracy in use, and here a loose one: the gap was 42.8 points.
+- Confidence and energy thresholds inherit the domain they were fitted on. They did not protect the sorter where it needed
+  protection most, on fruit that looks like another known fruit.
 - For an already efficient backbone, quantization is the compression step to try first, and the processor it will
   run on is the only valid place to measure it.
 - Explanations should be designed into the deployment. Choosing a head that is linear on pooled features made the
@@ -51,19 +52,22 @@ baseline reaches 95.2 % on the same test set.
 ## 8.4 Future work
 
 - **Field data at scale.** More sessions, sites and lighting conditions; a blind relabelling of a sample to measure
-  label bias (§7.6); `[FIELD RESULT PENDING: what the field study showed to be the weakest class or condition]`.
+  label bias (§7.6); more local varieties of pomegranate, the class that failed completely (§6.8.2).
 - **A "no fruit" class.** Training with an explicit background class, to complement the energy threshold, which has
   been tested only on easy negatives.
 - **More fruits.** Guava is already in the FruitNet archive (2,429 images) and was left out only to match the brief.
-- **Heatmaps against fruit masks.** The deletion test (§6.6.4) shows the maps are faithful to the model; an
-  energy ratio or pointing test against fruit masks would show whether that evidence lies on the fruit.
+- **Locating the fruit first.** In the field photographs the fruit covers a few per cent of the picture, and a tighter crop
+  recovers most apple and orange errors (Table 6.13). A small detector, or a camera mounted closer, would remove this
+  source of error before classification.
+- **Heatmaps against fruit masks.** The deletion test (§6.6.4) shows the maps are faithful to the model. The pointing test of
+  §6.8.2 should be repeated with fruit placed away from the centre of the picture, where it can separate looking at the
+  fruit from looking at the centre.
 - **Better pruning.** Iterative pruning with longer fine-tuning or task-aware importance, to test whether the
   result of §6.4 is a property of pruning or of the one-shot recipe.
 - **Calibration.** Refit the temperatures with the search restricted to T ≥ 1 in the next training run and report the
   resulting calibration error.
 - **Accelerators.** The closed-form maps need only the feature map and the head weights, so the same explanations
-  should carry over to a neural accelerator for the Raspberry Pi `[TODO: name the device only if it is cited or
-  tested]`.
+  should carry over to a neural accelerator, such as the one on the sensor of the AI Camera, which was not used here.
 - **Learning from corrections.** Periodic fine-tuning on operator-corrected captures, with held-out sessions as a
   guard against forgetting.
 - **Integration.** Triggering, fruit presentation on a conveyor and an actuator, which turn a per-image latency into

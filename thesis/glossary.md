@@ -1,6 +1,6 @@
 # List of abbreviations and terms
 
-For the front matter. One line each; the section where the term is introduced is given in brackets.
+The section where a term is introduced is given in brackets.
 
 ## Abbreviations
 
@@ -49,7 +49,8 @@ For the front matter. One line each; the section where the term is introduced is
 | Good↔bad swap rate | Share of good-or-bad images in which good was called bad or bad was called good [§5.2] |
 | Photo group | A set of near-duplicate images (augmented copies, bursts) that is kept on one side of the split [§3.2] |
 | Group split / random split | Splitting photo groups (leak-free) vs. splitting image files (the baseline's protocol) [§3.2.3] |
-| Session | One day and place of field capture; the unit by which field photographs are split [§3.3.4] |
+| Physical fruit | One individual fruit, fresh or later spoiled; the unit by which field photographs are split and resampled [§3.3.4] |
+| Session | One day and place of field capture [§3.3.2] |
 | Head | A linear layer on the pooled features that produces the logits of one task (fruit or quality) [§4.2.1] |
 | Closed-form CAM | Grad-CAM / Grad-CAM++ computed from the head weights and the feature map, without back-propagation [§4.5.2] |
 | Temperature | Scalar that divides the logits before the softmax; fitted per head for calibration [§4.4.1] |

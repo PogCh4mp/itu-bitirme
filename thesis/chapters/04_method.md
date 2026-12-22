@@ -228,8 +228,8 @@ During training the closed-form map is checked against the autograd implementati
 agree to single-precision rounding (relative error at most 10⁻⁴ of the map's peak, checked for every class, head and method). Three figures for the
 cost of the heatmaps appear in this thesis and measure different things. Computing both maps adds 4.4 ms to the 6.9 ms
 prediction on the Raspberry Pi 5 (11.3 ms per frame in the live loop). Drawing them, that is, up-sampling the 7 × 7
-maps to display size, colour-mapping and blending two overlays, brings the full per-frame path to 24.3 ms (Table 6.7).
-On the x86 training machine the maps alone add 0.5 ms (Table 6.8).
+maps to display size, colour-mapping and blending two overlays, brings the full per-frame path to 24.3 ms (Table 6.8).
+On the x86 training machine the maps alone add 0.5 ms (Table 6.9).
 
 The advantage to claim is neither novelty of the formula nor computation. Back-propagating through one linear layer is cheap in any framework. The
 advantage is *runtime independence*: the same ONNX file, INT8-quantized, running in an inference-only engine or on an
@@ -259,7 +259,7 @@ than the min–max. Three details were decided by measurement:
   carry INT8 zero-points for both activations and weights. It does *not* protect against the second point.
 - **Measure where the model runs.** On the x86 CPUs without the VNNI instruction set that Google Colab provides, the
   integer kernels saturate and the accuracy of the very same INT8 files collapses (the baseline CNN fell to 61 %,
-  Table 6.6); on an ARM CPU, Apple silicon or the Pi, the same file gives 95 %. Every INT8 accuracy in this thesis is
+  Table 6.7); on an ARM CPU, Apple silicon or the Pi, the same file gives 95 %. Every INT8 accuracy in this thesis is
   therefore measured on an ARM CPU (the Mac for the full test set, the Pi for latency), never on Colab, and the
   notebook prints a warning to that effect when it detects an x86 host.
 - **Percentile calibration, not MinMax.** For MobileNetV3 it reduced the INT8 accuracy loss on ARM from 2.6 to 0.6
@@ -300,7 +300,7 @@ about 1 % of genuine fruit photos are flagged, and the setting is sanity-checked
 noise, gradients), which must be flagged almost always. The check passed for every variant except the 50 %-pruned
 models, whose logits are too small overall to separate the two cases; their thresholds are stored but not used. The
 thresholds live in a small JSON file next to the model, and the score of every capture is logged so that the limit can
-be re-judged on field data, where genuine fruit may score higher than on FruitNet because of the domain gap.
+be re-judged on field data, where genuine fruit does score higher than on FruitNet (§6.8.2).
 
 ## 4.8 Edge deployment
 
@@ -321,8 +321,8 @@ selects the smallest sensor mode that keeps the full field of view (1640 × 1232
 scale it down. From 7 December the module is the Raspberry Pi AI Camera (Sony IMX500), which has an infrared
 filter and therefore uses the standard tuning; the application again selects a full-field mode (2028 × 1520) and
 scales it to 640 × 480. Its focus is set by hand, so the dashboard shows a live sharpness value (variance of the
-Laplacian in the centre square) to find the sharpest ring position, and the white balance is fixed once with a
-sheet of white paper. The camera's on-sensor neural accelerator is not used.
+Laplacian in the centre square) to find the sharpest ring position, and the white balance can be fixed once with a
+sheet of white paper (the photographs of §6.8 were taken with automatic white balance). The camera's on-sensor neural accelerator is not used.
 
 ### 4.8.2 The dashboard
 
@@ -362,9 +362,10 @@ folder per true class, which is exactly the layout the benchmark script reads to
 timer copies the capture folder into a dedicated Git branch every night, so the field data set is backed up off the
 device and reachable from the training notebook.
 
-The notebook's field section closes the loop. It loads the labelled field photos, holds out whole *capture sessions*
-as a field test set (the most recent sessions, so that the test simulates a new day rather than a random subset of a
-scene already seen), measures the deployed INT8 model on them, fine-tunes the deployed network on FruitNet-train plus
+The notebook's field section closes the loop. An import script first merges the photographs shared with the paper
+(§3.3.2) and the thesis' own captures into one folder and assigns every photograph to its physical fruit. The notebook
+then holds out about one third of the *physical fruits* of each type as a field test set (§3.3.4),
+measures the deployed INT8 model on them, fine-tunes the deployed network on FruitNet-train plus
 the field-train photos (repeated so that they form about 15 % of the batches), re-exports FP32 and INT8, re-fits the
 temperatures and the energy threshold, and writes a new model bundle. Checkpoints are still selected on the FruitNet
 validation split, so a drop on FruitNet after fine-tuning, that is, forgetting, is visible immediately, and the field

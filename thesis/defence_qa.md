@@ -1,6 +1,6 @@
 # Defence questions and model answers
 
-Prepared by the helper session on 2026-11-15 from the chapters and the review notes. 34 questions an examiner is
+Prepared on 2026-11-15 from the chapters and the review notes, field answers updated on 2026-12-22. 37 questions an examiner is
 likely to ask, grouped by chapter, each with a short answer to practise from. Numbers are the thesis's own: FruitNet
 held-out test split (2,565 images) measured on an ARM CPU; latency on the Raspberry Pi 5.
 
@@ -134,8 +134,8 @@ under-confident: ECE 0.081 for fruit and 0.061 for quality on the test split.
 **Q20. So your confidences are not calibrated. Does the UNCERTAIN threshold still mean anything?** **[WEAK]**
 They are under-confident, which is the safe direction: every correct validation answer still has a joint confidence of
 at least 0.83, and the single fruit-type error in the test set (0.45) falls below the 0.5 threshold. But the
-threshold was not re-derived for the floored temperatures, and its coverage on field images is unknown.
-`[FIELD RESULT PENDING]`
+threshold was not re-derived for the floored temperatures. On the field photographs 35.3 % fall below it and 63.7 % of the
+rest are right, so there it reduces errors but does not make the remaining answers trustworthy.
 
 **Q21. Why multiply the two confidences? The heads are not independent.**
 The product is the probability that both answers are right *if* the heads were independent; it is used as a
@@ -154,7 +154,9 @@ The defensible claim is narrow: with this recipe on this backbone, quantization 
 **Q24. How was the UNFAMILIAR threshold chosen, and what does it reject?** **[WEAK]**
 The 99th percentile of the energy score on validation images, so about 1 % of genuine fruit is flagged. It rejects
 all synthetic images (solid colours, noise, gradients) and an empty table on the real camera. It was not tested on
-hard negatives: a tomato, a hand, a fruit outside the five classes. It fails for the 50 %-pruned models.
+hard negatives: a tomato, a hand, a fruit outside the five classes. It fails for the 50 %-pruned models. And it does not
+transfer to the Pi's camera: 72.0 % of genuine field fruit is flagged, and the flagged photographs are not the wrong ones
+(58.5 % right among the flagged, 51.8 % among the others).
 
 ---
 
@@ -196,30 +198,52 @@ Two separate things. That the closed-form maps *are* Grad-CAM is verified numeri
 That they show what the model relies on was tested by deletion over all 2,565 test images (§6.6.4): blurring the
 10 % of cells a map ranks highest lowers the predicted probability by 0.103 (fruit) and 0.086 (quality), against
 0.004 and 0.006 for random cells of the same area, and the gap holds at 20 % and 40 %. Concede the remaining limit:
-without fruit masks the thesis does not measure whether that evidence lies on the fruit or on the background under it.
+whether that evidence lies on the fruit was checked only on field photographs, where the fruit is always near the centre
+(Q36).
 
 **Q31. Your baseline's heatmaps look at the background. Is that a fair comparison?**
 It is the same images, the same method (back-propagated for the baseline) and each model's last convolutional map,
 28 × 28 for the baseline and 7 × 7 for ours. It is consistent with the baseline's weaker quality accuracy, but it is
 an illustration, not a measurement.
 
-**Q32. What is the accuracy on your own camera?** **[WEAK — the central open question]**
-`[FIELD RESULT PENDING]` The only data so far is 18 labelled captures from one session with the NoIR camera, of which
-the operator accepted 9 and corrected 9, including a pale pomegranate called "apple" with high confidence. That is
-an indication of a domain gap, not a measurement. The protocol is in place: sessions held out, accuracy before and
-after fine-tuning, FruitNet accuracy as a check against forgetting.
+**Q32. What is the accuracy on your own camera?** **[WEAK — the central question]**
+Say the number first. On 592 photographs of 26 fruits the deployed model gets both labels right on 56.6 % (95 % interval
+42.2–70.4), against 99.4 % on FruitNet. Bananas are always recognised, pomegranates never; 125 of 144 pomegranate
+photographs are called apple. This is a finding, not an accident to be excused: the benchmark's training and test images
+come from the same sessions, so it could not show it. Concede the limits: almost all fruits in this set are good ones, so it
+does not measure how well bad fruit is caught, and 26 fruits give a wide interval.
+`[FIELD RESULT PENDING: accuracy on held-out fruits after fine-tuning.]`
+
+**Q35. Why does the model fail on pomegranates? You had thousands of them in training.**
+Number is not variety. FruitNet's pomegranates come from a few sessions, and the local ones look different to the network.
+Three explanations were tested. Framing: a tighter crop repairs apples and oranges but raises pomegranates only from 0 to
+20 %. Colour: in the October photographs, removing the colour gave the right fruit for only two of eight. Background: the maps
+peak on the fruit in the wrong answers too. What remains is the appearance of the fruit itself, which is an inference by
+elimination, not a proof; fine-tuning on local pomegranates is the direct test.
+
+**Q36. Your heatmaps sit on the fruit even when the answer is wrong. What use are they, then?**
+They answer "where did it look", not "is it right". They rule out one class of failure, looking at the border or background,
+and so point the repair towards the training data. They must not be read as a confidence signal. Concede also that the
+fruit was always near the centre: the centre cell alone touches it in 96 % of the photographs, so the 99 % is weak
+evidence.
+
+**Q37. Your safety checks failed in the field. Is the system safe to use?** **[WEAK]**
+Not on this camera without adaptation. The two checks withhold 73.5 % of the answers, and 51.6 % of the rest are right; most of
+the remaining errors are pomegranates accepted as good apples. The lesson the thesis draws is that thresholds fitted on
+benchmark data need the same field validation as the classifier. `[FIELD RESULT PENDING: after re-fitting.]`
 
 ---
 
 ## Chapters 7–8 — Discussion, limitations, future work
 
 **Q33. Your field labels are entered by someone who has just seen the model's answer. Isn't that biased?** **[WEAK]**
-Yes. *Continue* confirms the prediction with one click, so doubtful cases drift towards the model's answer and field
+For the 592 photographs measured so far, no: they were taken without showing a prediction, and the label is given per fruit.
+For the *mixed* photographs taken with the guided screen, yes. *Continue* confirms the prediction with one click, so doubtful cases drift towards the model's answer and field
 accuracy may be over-estimated. Mitigations: the protocol says to label only sure cases and to use *Redo* otherwise;
 a blind relabelling of a sample from the saved images would measure the bias and is listed as future work.
 
 **Q34. If you had three more months, what would you do first?**
-Finish the field study with several sessions and sites and a blind-labelled subset; add a background class instead
+Extend the field study to several sites and more fruits per type, with a blind-labelled subset; add a background class instead
 of relying on the energy threshold alone; test the heatmaps quantitatively; repeat the main experiments with three
 seeds; and try iterative pruning to see whether the pruning result is a property of the method or of the recipe.
 
@@ -229,12 +253,12 @@ seeds; and try iterative pruning to see whether the pruning result is a property
 
 | # | Topic | Concede | What would close it |
 |---|---|---|---|
-| Q32 | Field accuracy | Not measured yet; 18 early captures only | The field study of §6.8 |
+| Q32, Q37 | Field accuracy and safety checks | 56.6 % before fine-tuning; checks do not mark the errors | Fine-tuning on held-out fruits (§6.8.3); re-fitted thresholds |
 | Q5 | CAM novelty | The closed form is CAM (2016) | Nothing to close; frame the contribution as use on INT8 in an inference-only runtime |
 | Q25 | Single seed | No run-to-run variance | Three seeds for E1–E3 |
-| Q33 | Operator-biased labels | Labels entered after seeing the prediction | Blind relabelling of a sample |
-| Q30 | Heatmap location | Deletion test done (§6.6.4); location on the fruit still qualitative | Mask-based energy ratio |
+| Q33 | Operator-biased labels | Only the *mixed* labels are entered after seeing the prediction | Blind relabelling of a sample |
+| Q30 | Heatmap location | Deletion test done (§6.6.4); field pointing test limited by the centred fruit (§6.8.2) | Photographs with the fruit off-centre |
 | Q23 | Pruning | One-shot recipe only | Iterative pruning, longer fine-tune |
-| Q24, Q20 | UNFAMILIAR / UNCERTAIN | Easy negatives only; thresholds not validated on field data | Hard negatives; field energy and confidence distributions |
+| Q24, Q20 | UNFAMILIAR / UNCERTAIN | Easy negatives only; the energy threshold does not transfer to the camera | Hard negatives; thresholds re-fitted on field data |
 
 Also be ready for: Q4 (throughput not measured), Q12 (grouping can miss duplicates), Q13 (meaning of "mixed").

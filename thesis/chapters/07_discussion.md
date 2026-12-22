@@ -1,9 +1,5 @@
 # 7. Discussion
 
-`[DRAFT SKELETON — helper session, 2026-11-15. Paragraphs marked [FIELD RESULT PENDING] wait for the camera study of
-§6.8; sentences marked [TODO] wait for a decision or a check named in the mark. All numbers are those of Chapter 6:
-FruitNet test split measured on ARM, latency on the Raspberry Pi 5.]`
-
 This chapter interprets the results of Chapter 6: what the accuracy on FruitNet does and does not show (§7.1), why
 quantization and pruning behaved so differently (§7.2), what the closed-form heatmaps are good for and where they stop
 (§7.3), how far the two "I don't know" mechanisms can be relied on (§7.4), and the limitations and threats to validity
@@ -37,11 +33,18 @@ on another camera.
 augmented eight times. Reporting 16 errors in 2,565 files and 7 in 921 photo groups are both correct; the second is
 the more honest unit, and the group bootstrap intervals are computed on it.
 
-**The field study is the real test.** `[FIELD RESULT PENDING: field accuracy of the deployed model before
-fine-tuning, per class; the size of the drop from 99.4 %; which classes and conditions fail; comparison with the
-drop Ismail and Malik (2022) observed between test set and live operation (§2.7).]` The first 18 captures already
-pointed in this direction (§6.8). `[FIELD RESULT PENDING: accuracy after fine-tuning on field-train sessions; how
-many field photographs were needed; whether FruitNet accuracy was kept.]`
+**The field study is the real test, and the benchmark did not predict it.** On photographs from the device's own camera
+the network that is right on both labels for 99.4 % of the FruitNet test images is right on 56.6 % (Table 6.12). Nothing
+about the model changed between the two numbers, only the pictures. Ismail and Malik (2022) also saw accuracy fall when
+they moved from test sets to live fruit on a Raspberry Pi, but by 2.5 and 4.8 points (§2.7); the two studies differ in
+fruits, classes and protocol, so the sizes should not be compared directly. Two causes can be told apart here. The first
+is composition: in the field photographs the fruit covers a few per cent of the picture, and a tighter crop of the same
+photographs repairs most errors on apples and oranges (Table 6.13). That is a property of the installation and can be
+corrected by moving the camera closer or by locating the fruit before classifying it. The second is appearance: the
+local pomegranates are taken for apples at every crop but the tightest, and mostly there too. No change of framing
+corrects this; the training data must contain such fruit, which is what the fine-tuning of §6.8.3 tests.
+`[FIELD RESULT PENDING: accuracy after fine-tuning; how many field photographs were needed; whether FruitNet accuracy
+was kept.]`
 
 ## 7.2 Quantization versus pruning
 
@@ -53,7 +56,7 @@ between architecture and quantization cost observed on two networks, not an abla
 measured on its own, so the explanation through the two components is plausible but not shown here.
 
 **Why pruning was expensive.** Removing 30 % of the channels halved the operations and cost 3.4 points of exact match;
-50 % cost 10.6 points (INT8 variants, Table 6.5), with the quality head losing the most. Three
+50 % cost 10.6 points (INT8 variants, Table 6.6), with the quality head losing the most. Three
 explanations are plausible and the experiments do not separate them: (a) a mobile backbone found by architecture
 search has little redundancy left; (b) the pruning was one-shot with a 10-epoch fine-tune, whereas iterative
 schedules and longer fine-tuning usually recover more; (c) magnitude importance was computed without regard to
@@ -65,7 +68,7 @@ recipe, on this backbone and dataset*, quantization dominates pruning. It is not
 processor or with several cameras; on the Raspberry Pi 5 they buy nothing that the application can use.
 
 **Measure on the target.** INT8 accuracy measured on the training machine's x86 CPU differed from the same
-measurement on ARM by up to 35 points (Table 6.6). The files use signed 8-bit activations and weights, the setting ONNX Runtime
+measurement on ARM by up to 35 points (Table 6.7). The files use signed 8-bit activations and weights, the setting ONNX Runtime
 recommends, and they were still wrong on an x86 CPU without VNNI instructions and correct on ARM. Had the selection been made on those numbers, the thesis would have concluded that quantization destroys
 the baseline CNN and the pruned models. The general lesson is methodological: accuracy after quantization is a
 property of the model *and* the kernel implementation, and belongs in the device benchmark, not in the training
@@ -93,11 +96,16 @@ right kind.
 borders and grass for the baseline (Figure 6.6), and the quality map concentrates on visible defects. The images
 shown are selected, but a deletion test over the whole test split (§6.6.4) supports the maps quantitatively: deleting
 the cells a map ranks highest lowers the predicted probability 14 to 26 times as much as deleting random cells of the
-same area, for both heads. What remains unmeasured is *where* that evidence lies relative to the fruit, because no
-fruit masks exist for FruitNet; a mask-based energy ratio would close this gap.
-In particular the maps do not rule out the two shortcuts found in the audit (§3.2.1); the grayscale shortcut was
-addressed by augmentation, not verified by the maps. `[FIELD RESULT PENDING: do the maps of field failures show the
-model looking at the fruit and misjudging it, or looking at the background?]`
+same area, for both heads. *Where* that evidence lies relative to the fruit is unmeasured on FruitNet, for which no fruit masks
+exist. On the white-paper field photographs, where a mask can be computed, the maps peak on the fruit also when the
+answer is wrong (§6.8.2). Because the fruit was always near the centre of the picture, that test cannot separate looking
+at the fruit from looking at the centre; photographs with the fruit placed off-centre would.
+The maps do not rule out the two shortcuts found in the audit (§3.2.1); the grayscale shortcut was tested separately, by
+removing the colour from the test images (§6.3.5).
+
+**A plausible heatmap is not a correct answer.** The field photographs show the limit of these explanations plainly. For a
+pomegranate called apple, both maps sit neatly on the fruit (Figure 6.8). An operator who reads the map as a sign of
+trust would be misled: it shows that the network used the right part of the picture, not that it understood it.
 
 **Cost, stated honestly.** The saving in computation is small, because one layer of back-propagation is cheap. The
 gain is that no training framework is needed on the device, and that the method would carry over unchanged to an
@@ -116,15 +124,23 @@ fruit-type error in the test set falls below it. At the deployed threshold of 0.
 (0.16 %) are reported UNCERTAIN; they include the only fruit-type error and 2 of the 16 images with any error, and
 exact match on the answered images rises from 99.38 % to 99.45 % (`report/results/calibration_deployed.md`, measured
 on the Mac's ARM CPU). The threshold therefore costs almost no coverage on FruitNet, but it also catches few of the
-quality errors, which are made with high confidence. `[FIELD RESULT PENDING: share of field photographs reported UNCERTAIN, and
-accuracy on the rest.]`
+quality errors, which are made with high confidence. On the field photographs the threshold does more work but not
+enough: 35.3 % of them fall below it, and of the rest 63.7 % are right.
 
 **UNFAMILIAR.** The energy threshold flags 1 % of validation images by construction and all synthetic non-fruit
 images, and on the device it turned an empty table from "apple" into UNFAMILIAR. Its limits should be stated as
 clearly: solid colours, noise and gradients are easy negatives; nothing here shows that it rejects a tomato, a hand
 or a different fruit. The 50 %-pruned models failed even the easy check. And an energy threshold fitted on FruitNet
-may flag genuine fruit seen through a different camera. `[FIELD RESULT PENDING: share of genuine field fruit flagged
-UNFAMILIAR before and after re-fitting the threshold.]`
+may flag genuine fruit seen through a different camera. It does: 72.0 % of the field photographs, all of real trained
+fruit, are reported UNFAMILIAR. Re-fitting the threshold on field data would lower that share, but would not by itself
+make the check useful against wrong answers, because the flagged photographs are not the wrong ones (58.5 % right among
+the flagged, 51.8 % among the others). The energy score asks whether a picture resembles *some* known fruit. A local
+pomegranate that resembles an apple passes that test, and it is exactly the case in which the sorter errs with
+confidence. `[FIELD RESULT PENDING: share flagged after fine-tuning and re-fitting.]`
+
+**Both together.** On this camera the two checks withhold an answer on 73.5 % of the photographs and are right on
+51.6 % of the answers that remain. A rejection rule tuned on benchmark data should not be relied on as a safety net under a
+change of camera; it needs the same field validation as the classifier it protects.
 
 ## 7.5 Limitations
 
@@ -141,9 +157,10 @@ UNFAMILIAR before and after re-fitting the threshold.]`
 - **Latency is not throughput.** 6.9 ms per image is the model alone; a sorting line also needs fruit presentation,
   triggering and an actuator, none of which is part of this work.
 - **No lime in the field set.** Lime was not available locally, so its field accuracy is not measured; the test-set
-  result for lime (§6.2) is the only evidence for it.
-- **Small field set.** `[FIELD RESULT PENDING: number of photographs and sessions; classes with too few examples to
-  report.]`
+  result for lime (§6.3.2) is the only evidence for it.
+- **Small field set.** The 592 field photographs show 26 physical fruits, six good ones per type and two bad ones, bought
+  in one place at one time. The intervals over fruits are accordingly wide, and field accuracy on bad and *mixed* fruit
+  cannot be reported yet. `[TODO: update after the remaining captures]`
 
 ## 7.6 Threats to validity
 
@@ -154,20 +171,22 @@ UNFAMILIAR before and after re-fitting the threshold.]`
   The measured inflation is therefore a lower bound on what a truly independent test would show.
 - **Model selection on validation data of the same sessions.** Checkpoints, temperatures and thresholds were chosen
   on a validation split drawn from the same sessions as the test split.
-- **Self-labelled field photographs.** The operator who labels a capture sees the model's answer first (the
+- **Self-labelled field photographs.** The shared photographs carry one label per fruit, although a fruit can change
+  between its first and last photograph (§3.3.2). For the thesis' own captures, the operator who labels a photograph sees the model's answer first (the
   *Continue* button confirms it), which can bias labels towards the prediction. `[FIELD RESULT PENDING: how many
   labels were confirmations and how many corrections; consider relabelling a sample blind.]`
-- **Session split with few sessions.** With a handful of sessions the held-out field test set is a few days in one
-  place; a good result there does not establish generalisation to another site. `[FIELD RESULT PENDING: number of
-  test sessions.]`
+- **New fruits, same scene.** The field split holds out physical fruits, but the table, camera position and lights are
+  shared by both sides, and each type is represented by only a few fruits. A good result after fine-tuning does not
+  establish generalisation to another site. `[FIELD RESULT PENDING: number of test fruits.]`
 - **Fine-tuning and forgetting.** `[FIELD RESULT PENDING: FruitNet test accuracy after fine-tuning.]`
 - **Transcribed measurements.** The Raspberry Pi latency table was copied from the device's terminal output;
   `[TODO: replace by the machine-readable benchmark file]`.
 
 ## 7.7 Summary
 
-`[TODO after §6.8: three or four sentences. Draft: On FruitNet the task is solved by a quantized 3.8 MB network at
-6.9 ms per image on a Raspberry Pi 5, with explanations that need no training framework; the dataset cannot tell how
-the system behaves on its own camera; the field study shows [FIELD RESULT PENDING]; the main lessons are to split by
-group and by session, to measure quantized models on the target processor, and to treat benchmark accuracy as an
-upper bound on field accuracy.]`
+On FruitNet the task is solved by a quantized 3.8 MB network at 6.9 ms per image on a Raspberry Pi 5, with explanations
+that need no training framework. On the device's own camera the same network is right on little more than half of the
+photographs, and neither its confidence nor its energy score marks the errors reliably. The lessons that carry over to other
+projects are to split data by photo group and by physical object, to measure quantized models on the target processor,
+and to treat benchmark accuracy as an upper bound on accuracy in use. `[FIELD RESULT PENDING: one sentence on how much
+of the gap fine-tuning closes.]`

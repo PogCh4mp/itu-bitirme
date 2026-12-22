@@ -254,7 +254,7 @@ property is absent.
 | Dutta et al. (2025), baseline | FruitNet subset, 4 fruits × 2 qualities | random 80/20, no separate test set | yes, two heads | Grad-CAM (back-propagation) | none (future work) | none |
 | Kang & Gwak (2022) | fruit freshness images | n/s | yes (ensemble of multi-task CNNs) | n/s | n/s | n/s |
 | Ismail & Malik (2022) | apple and banana datasets | n/s | no | n/s | Raspberry Pi, real-time; quantization n/s | yes, live test on actual fruit |
-| **This thesis** | FruitNet, 5 fruits × 3 qualities, 17,097 images; field photos from the Pi camera | near-duplicate groups split 70/15/15; held-out test set; field photos split by session | yes, two linear heads | closed-form Grad-CAM and Grad-CAM++, one map per head, on the INT8 model | INT8 PTQ and structured pruning compared; Raspberry Pi 5, 6.9 ms per image | yes, field study `[FIELD RESULT PENDING]` |
+| **This thesis** | FruitNet, 5 fruits × 3 qualities, 17,097 images; field photos from the Pi camera | near-duplicate groups split 70/15/15; held-out test set; field photos split by physical fruit | yes, two linear heads | closed-form Grad-CAM and Grad-CAM++, one map per head, on the INT8 model | INT8 PTQ and structured pruning compared; Raspberry Pi 5, 6.9 ms per image | yes, 26 physical fruits under three lights and two backgrounds `[TODO: final count]` |
 
 The contribution of this thesis is thus not a more accurate FruitNet classifier, since several published models
 already exceed 99 % on the dataset's own splits, but an evaluation that can be trusted (a leak-free test set and a

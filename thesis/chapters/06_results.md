@@ -137,10 +137,10 @@ The calibration curves are shown in Figure 6.3. (Temperatures and ECE values are
 
 Every grayscale image in FruitNet is a good pomegranate (§3.2.1), and the counter-measure, random grayscale on all
 classes during training (§4.3), was a design decision, not a result. It was tested directly: each of the 2,379 colour
-images in the test split was converted to grayscale and classified again by the deployed model (Table 6.4b). Had the
+images in the test split was converted to grayscale and classified again by the deployed model (Table 6.5). Had the
 network learned "no colour → good pomegranate", images of the other fourteen classes would have flipped to that class.
 
-**Table 6.4b — Deployed model (INT8, ARM) on colour test images and on the same images converted to grayscale.**
+**Table 6.5 — Deployed model (INT8, ARM) on colour test images and on the same images converted to grayscale.**
 
 | images | both right, colour | both right, grayscale | fruit right, grayscale | grayscale answer "pomegranate / good" |
 |---|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ numbers are in `report/results/grayscale_shortcut.md`, produced by `report/grays
 
 ## 6.4 Compression: quantization vs. pruning
 
-**Table 6.5 — Compression ladder. Accuracy on the test split measured on an ARM CPU; latency on the Raspberry Pi 5
+**Table 6.6 — Compression ladder. Accuracy on the test split measured on an ARM CPU; latency on the Raspberry Pi 5
 (4 threads, batch 1, median of 100 runs).**
 
 | variant | size (MB) | MACs (G) | both right [CI] | fruit F1 | quality F1 | bad recall | exact-match drop vs. FP32 (pts) | largest drop over the three metrics (pts) | Pi 5 (ms) |
@@ -185,13 +185,13 @@ Figure 6.4 plots the same ten variants. Three findings:
    suffer (quality F1 0.995 → 0.944 → 0.891 while fruit F1 stays above 0.93). Pruning followed by INT8 does reach
    4.5 ms, but a 96.1 % model at 4.5 ms is not a better trade than a 99.4 % model at 6.9 ms when the camera delivers a
    frame every 33 ms anyway.
-3. **INT8 accuracy must be measured on the target architecture.** Table 6.6 shows the same INT8 files (S8S8 QDQ,
+3. **INT8 accuracy must be measured on the target architecture.** Table 6.7 shows the same INT8 files (S8S8 QDQ,
    checked) evaluated on the Colab x86 CPU without VNNI and on ARM. On x86 the baseline CNN falls to 60.9 % and the pruned EfficientNets to
    84.8 % and 68.5 %, numbers that would have led to the wrong conclusions about both quantization and pruning. The
    ARM numbers are the ones a Raspberry Pi actually produces. The collapse is observed, not explained: the files use
    signed 8-bit activations and weights (§4.6.1), and no experiment here isolates which x86 kernel saturates.
 
-**Table 6.6 — INT8 exact match of the same ONNX files on an x86 CPU without VNNI (Colab) and on ARM.**
+**Table 6.7 — INT8 exact match of the same ONNX files on an x86 CPU without VNNI (Colab) and on ARM.**
 
 | INT8 variant | x86 (Colab) | ARM |
 |---|---:|---:|
@@ -205,7 +205,7 @@ Figure 6.4 plots the same ten variants. Three findings:
 
 ## 6.5 Latency and resources on the Raspberry Pi 5
 
-**Table 6.7 — Raspberry Pi 5 (4 × Cortex-A76, Raspberry Pi OS 64-bit, ONNX Runtime 1.30, 4 threads, batch 1,
+**Table 6.8 — Raspberry Pi 5 (4 × Cortex-A76, Raspberry Pi OS 64-bit, ONNX Runtime 1.30, 4 threads, batch 1,
 224 × 224 input, 100 timed runs after warm-up).**
 
 | variant | model only (ms) | p95 (ms) | frames / s | crop + model + both heatmaps + overlays (ms) | peak RAM (MB) |
@@ -240,9 +240,9 @@ the Pi is about four times slower and more than enough for a sorting line that p
 
 The closed-form fruit and quality maps of §4.5 were compared with autograd Grad-CAM and Grad-CAM++ on validation
 images for every class, head and method; the maximum deviation is at the level of single-precision rounding
-(relative error ≤ 10⁻⁴ of the map's peak). Table 6.8 compares the cost of obtaining explanations in the two systems.
+(relative error ≤ 10⁻⁴ of the map's peak). Table 6.9 compares the cost of obtaining explanations in the two systems.
 
-**Table 6.8 — Cost of one prediction with two heatmaps (x86 CPU, batch 1). The rows are two different networks in
+**Table 6.9 — Cost of one prediction with two heatmaps (x86 CPU, batch 1). The rows are two different networks in
 two different runtimes; the table shows that the overhead of the maps is small in both, not which system is faster.**
 
 | system | runtime | prediction (ms) | prediction + both heatmaps (ms) | heatmap overhead (ms) | works with INT8 / accelerators |
@@ -288,9 +288,11 @@ have seen described.
 
 To check that the maps point at what the model uses, every test image was perturbed twice per head: the k most
 highlighted cells of the 7 × 7 Grad-CAM map of the predicted class were replaced by a blurred copy of the image, and,
-as a control, k cells chosen at random (three draws). Table 6.x lists the mean drop of the predicted class's
+as a control, k cells chosen at random (three draws). Table 6.10 lists the mean drop of the predicted class's
 probability (raw, T = 1) and the share of answers that changed (deployed INT8 model, 2,565 test images, measured on
 the Mac's ARM CPU; `report/results/heatmap_deletion.md`).
+
+**Table 6.10 — Deletion test of the Grad-CAM maps, deployed model.**
 
 | head | cells deleted | prob. drop, Grad-CAM cells | prob. drop, random cells | answer changed, Grad-CAM | answer changed, random |
 |---|---|---|---|---|---|
@@ -313,73 +315,143 @@ On the FruitNet validation split the energy threshold of the deployed model (−
 construction. On the synthetic sanity set (solid colours, uniform noise, gradients) it flags 100 % for the unpruned
 EfficientNet-Lite0 and MobileNetV3 models in FP32 and INT8, and 0 % for the 50 %-pruned models, whose thresholds are
 therefore disabled. On the deployed system, before the check an empty work surface was classified "apple, good" with
-93 % confidence and a bar chart "banana, good" with 99 %; with the check both are reported UNFAMILIAR. The
-distribution of the energy score on genuine field photographs, and hence whether the threshold transfers to the
-camera without re-fitting, is part of the field study. `[FIELD RESULT PENDING]`
+93 % confidence and a bar chart "banana, good" with 99 %; with the check both are reported UNFAMILIAR.
 
-## 6.8 Field study on the Raspberry Pi camera `[FIELD RESULT PENDING]`
+The threshold does not transfer to the camera without re-fitting. On genuine field photographs it flags 72.0 % instead
+of 1 %, and the flag does not separate wrong answers from right ones (§6.8.2).
 
-The field study follows the protocol of §3.3 and the procedure of §4.8.3: whole capture sessions are held out as the
-field test set, the deployed model is measured on it, the network is fine-tuned on the remaining sessions together
-with FruitNet-train, and both are measured again. All numbers in this section come from notebook §12
-(`runs/<run>/bundle_field/report/`) and `pi_app/benchmark.py --field`, measured on ARM.
+## 6.8 Field study on the Raspberry Pi camera
+
+The field study follows the protocol of §3.3 and the procedure of §4.8.3. It has two parts. First, the deployed INT8
+model, trained on FruitNet only, is measured on photographs from the device's own camera (§6.8.2). Second, about one
+third of the physical fruits are held out, the network is fine-tuned on the others together with FruitNet-train, and
+both models are measured on the held-out fruits and on the FruitNet test split (§6.8.3). All accuracies are measured on
+an ARM CPU, and 95 % intervals come from a bootstrap over physical fruits, not photographs.
 
 ### 6.8.1 The field set
 
-Table 6.x lists the labelled field photographs. `[FIELD RESULT PENDING: fill from the notebook's field summary]`
+**Table 6.11 — Labelled field photographs, with the number of physical fruits in brackets. State of 22 December 2026.**
+`[TODO: update after the spoiled fruits and the mixed photographs]`
 
-| fruit | good | mixed | bad | sessions | of which in field test |
-|---|---|---|---|---|---|
-| apple | n | n | n | n | n |
-| banana | n | n | n | n | n |
-| orange | n | n | n | n | n |
-| pomegranate | n | n | n | n | n |
-| **all** | n | n | n | n | n |
+| fruit | good | mixed | bad | all |
+|---|---:|---:|---:|---:|
+| apple | 144 (6) | 0 | 0 | 144 (6) |
+| banana | 144 (6) | 0 | 8 (1) | 152 (7) |
+| orange | 144 (6) | 0 | 8 (1) | 152 (7) |
+| pomegranate | 144 (6) | 0 | 0 | 144 (6) |
+| **all** | **576 (24)** | **0** | **16 (2)** | **592 (26)** |
 
-Lime is not part of the field set (§3.3.2). No unseen fruit was photographed: the UNFAMILIAR check is shown on a
-pear only in the live demonstration, so its field behaviour on unseen fruit is not measured. The share of real trained
-fruit flagged UNFAMILIAR or UNCERTAIN is `[FIELD RESULT PENDING]`.
+Each of the 24 good fruits was photographed 24 times: three lights, two backgrounds, four orientations. The two bad
+fruits have been photographed in daylight only. Lime is not part of the field set (§3.3.2), and no fruit outside the
+five classes was photographed, so the behaviour of the UNFAMILIAR check on unknown fruit is not measured. The camera is
+the Raspberry Pi AI Camera (IMX500) with automatic white balance and an exposure compensation of −0.25,
+`[TODO: distance in cm]`. The NoIR session of 19 October is excluded because of its colour cast.
 
-Camera: Raspberry Pi AI Camera (IMX500), fixed white balance, `[TODO: distance in cm]`. Lights and backgrounds per
-session are in `captures/session_log.csv`. The NoIR session of 19 October is `[kept apart / excluded]` because of its
-colour cast.
+### 6.8.2 The deployed model on field photographs
 
-### 6.8.2 Before fine-tuning
+This section reports a preliminary measurement on all 592 photographs of Table 6.11. The model has seen none of them,
+so no split is needed. The set consists almost entirely of good fruit. It therefore measures fruit recognition and
+false alarms on sound fruit; it says next to nothing about how well bad fruit is caught.
 
-Table 6.y: deployed INT8 model on the field test set; 95 % ranges from a bootstrap over sessions.
-`[FIELD RESULT PENDING]`
+**Table 6.12 — Deployed model (EfficientNet-Lite0 INT8, FruitNet training only) on the field photographs.**
 
-| metric | FruitNet test (Table 6.1) | field test |
-|---|---|---|
-| fruit accuracy | 99.96 % | xx.x % [xx, xx] |
-| quality accuracy | 99.42 % | xx.x % [xx, xx] |
-| both right | 99.38 % | xx.x % [xx, xx] |
-| bad fruit caught | 99.9 % | xx.x % |
-| reported UNCERTAIN | 0.16 % | xx.x % |
-| reported UNFAMILIAR | 1.0 % (validation) | xx.x % |
+| photographs | n | fruits | fruit right | quality right | both right [95 % CI] | UNFAMILIAR | UNCERTAIN |
+|---|---:|---:|---:|---:|---|---:|---:|
+| *FruitNet test split, for comparison* | *2,565* | – | *99.96 %* | *99.42 %* | *99.4 % [98.3, 99.9]* | *1.0 % (validation)* | *0.16 %* |
+| **all field photographs** | **592** | **26** | **64.7 %** | **80.1 %** | **56.6 % [42.2, 70.4]** | **72.0 %** | **35.3 %** |
+| apple, good | 144 | 6 | 84.7 % | 65.3 % | 62.5 % [58.3, 66.7] | 79.2 % | 59.7 % |
+| banana, good | 144 | 6 | 100.0 % | 97.9 % | 97.9 % [96.5, 99.3] | 65.3 % | 8.3 % |
+| orange, good | 144 | 6 | 72.9 % | 91.0 % | 66.0 % [56.9, 73.6] | 95.1 % | 42.4 % |
+| pomegranate, good | 144 | 6 | 0.0 % | 68.1 % | 0.0 % | 50.7 % | 29.2 % |
+| banana and orange, bad | 16 | 2 | 75.0 % | 62.5 % | 56.3 % | 50.0 % | 50.0 % |
+| white paper | 296 | 26 | 65.2 % | 72.6 % | 54.7 % [40.5, 68.6] | 74.0 % | 38.9 % |
+| cluttered table | 296 | 26 | 64.2 % | 87.5 % | 58.4 % [44.1, 72.3] | 69.9 % | 31.8 % |
+| daylight | 208 | 26 | 65.9 % | 91.8 % | 63.5 % [48.1, 78.4] | 67.8 % | 29.8 % |
+| white LED light | 192 | 24 | 70.8 % | 77.6 % | 58.3 % [43.8, 73.4] | 70.3 % | 36.5 % |
+| warm fluorescent light | 192 | 24 | 57.3 % | 69.8 % | 47.4 % [32.3, 63.5] | 78.1 % | 40.1 % |
 
-Confusion matrices (Figure 6.x, `field_confusion_before.png`) and the three most frequent errors with their two
-heatmaps (Figure 6.y) follow. `[FIELD RESULT PENDING: one paragraph — which classes fail, and do the heatmaps sit on
-the fruit, the background or the edge of the picture?]`
+UNFAMILIAR and UNCERTAIN are counted separately, so a photograph can appear in both columns. The six pomegranates were
+all misread in every photograph, so a bootstrap interval would have zero width and is not given; two bad fruits are too
+few for one.
 
-### 6.8.3 After fine-tuning
+**The benchmark accuracy does not survive the change of camera.** Both labels are right on 56.6 % of the field
+photographs, against 99.4 % on the FruitNet test split. The interval is wide because 592 photographs of 26 fruits are
+26 pieces of evidence rather than 592, but even its upper end is far below the benchmark.
 
-Table 6.z: the same test sessions after fine-tuning on the field-train sessions (recipe `finetune_field`, §4.8.3),
-together with the FruitNet test result of the fine-tuned model as a forgetting check. `[FIELD RESULT PENDING]`
+**The drop depends on the fruit more than on the scene.** Bananas are recognised in every photograph. Pomegranates are
+never recognised: 125 of 144 are called apple (Figure 6.7, left), although pomegranate is the largest class in the training
+data and was recognised without error on the FruitNet test split. Apples and oranges lie in between. The cluttered table
+is not harder than white paper. Accuracy is lowest under the warm light, but the intervals of the three lights overlap,
+and the lights were photographed on different days (§3.3.2), so the effect of light cannot be separated from that of
+the day.
 
-| model | field test both right | field test fruit | field test quality | FruitNet test both right | UNFAMILIAR on field test |
-|---|---|---|---|---|---|
-| deployed INT8 (before) | xx.x % | xx.x % | xx.x % | 99.38 % | xx.x % |
-| fine-tuned INT8 (after) | xx.x % | xx.x % | xx.x % | xx.x % | xx.x % (threshold re-fitted) |
+![Figure 6.7 — Deployed model on the 592 field photographs. Left: predicted fruit against true fruit. Right: energy score of every photograph (each point is one photograph, spread vertically for legibility); points to the right of the dashed threshold are reported UNFAMILIAR.](figures/fig6_7_field_before.png)
 
-Figure 6.z (`field_before_after.png`, notebook §12) shows the per-class change.
-`[FIELD RESULT PENDING: one paragraph — how much of the gap closes, which classes still fail, and whether FruitNet
-accuracy was kept.]`
+**The system does not know when it is wrong.** The two checks of §4.4 and §4.7 were meant to turn errors into
+questions. Together they withhold an answer on 435 of the 592 photographs (73.5 %), and only 51.6 % of the remaining 157
+answers are right. The UNFAMILIAR flag does not mark the errors: both labels are right on 58.5 % of the flagged
+photographs and on 51.8 % of the others. The reason is visible in Figure 6.7, right. The pomegranates, always wrong,
+have the *lowest* energy of the three round fruits, so to the network they look like familiar apples. Of the 76 wrong
+answers that pass both checks, 69 are pomegranates and 60 of them are "apple, good", which the sorter would ACCEPT.
+Leaving the pomegranates out, 81 of 88 answers (92.0 %) are right.
 
-### 6.8.4 Observations
+**Part of the drop is the size of the fruit in the picture.** On white paper the fruit can be separated from the
+background by its colour saturation; it covers a median of 2.7 % of the square the model sees. As an exploratory check
+the same photographs were cropped more tightly around the centre before being given to the unchanged model:
 
-The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave a first
-indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, with a pale
-local pomegranate repeatedly
-called "apple" at high confidence. These captures predate the UNFAMILIAR check and the temperature floor and are
-reported here only as motivation; the field numbers of this section come from the protocol of §3.3.
+**Table 6.13 — Tighter centre crop of the same field photographs (exploratory).**
+
+| side of the crop, share of the square | both right, all | apple, fruit right | banana, fruit right | orange, fruit right | pomegranate, fruit right |
+|---|---:|---:|---:|---:|---:|
+| 1 (as deployed) | 56.6 % | 84.7 % | 100.0 % | 71.7 % | 0.0 % |
+| 0.75 | 66.6 % | 93.1 % | 97.4 % | 98.0 % | 1.4 % |
+| 0.5 | 69.1 % | 95.1 % | 98.7 % | 100.0 % | 3.5 % |
+| 0.3 | 68.6 % | 98.6 % | 96.1 % | 92.1 % | 20.1 % |
+
+A tighter crop removes almost all fruit errors on apples and oranges but not on pomegranates. Their failure is therefore
+not mainly one of scale. The best crop was read off the same photographs, so these numbers show a cause and are not an
+estimate of what a cropped system would achieve.
+
+**The heatmaps point at the fruit also when the answer is wrong.** On the 296 white-paper photographs the peak of the
+fruit map lies on a cell that touches the fruit in 99 % of the cases, whether the fruit was named correctly or not, and
+75 % of the map's total weight lies on such cells, which make up 11 % of the picture; for the quality map the figures are 93 % and
+68 %. This is weaker evidence than it sounds. The fruit was always placed near the centre: the fixed centre cell alone
+touches it in 96 % of the photographs, and the same peaks judged against the fruit positions of *other* photographs still
+score 92 % and 89 %. What the measurement does show is that the errors do not come with maps that wander to the border
+or the background. For the pomegranates in particular, the model looks at the right object and gives it the wrong name
+(Figure 6.8).
+
+![Figure 6.8 — Field photographs with the fruit and quality heatmaps of the predicted classes. For each fruit the white-paper photograph shown is the one with the median joint confidence among those with that fruit's most frequent answer; it was selected by this rule, not by eye.](figures/fig6_8_field_heatmaps.jpg)
+
+The numbers of this section are generated by `report/field_before.py` and `report/field_analysis.py`.
+
+### 6.8.3 Before and after fine-tuning on held-out fruits
+
+Table 6.14 compares the deployed model with the same network after fine-tuning on the field-train fruits (recipe
+"finetune_field", §4.8.3). Both are measured on the held-out fruits and on the FruitNet test split, where a drop would
+mean that the network has forgotten its original task. `[FIELD RESULT PENDING: table and one paragraph — how much of
+the gap closes, which classes still fail, whether FruitNet accuracy was kept.]`
+
+**Table 6.14 — Before and after fine-tuning (INT8, ARM).** `[FIELD RESULT PENDING]`
+
+| metric | field test, before | field test, after | FruitNet test, before | FruitNet test, after |
+|---|---:|---:|---:|---:|
+| photographs / fruits | n / n | n / n | 2,565 / – | 2,565 / – |
+| fruit right | xx.x % | xx.x % | 99.96 % | xx.x % |
+| quality right | xx.x % | xx.x % | 99.42 % | xx.x % |
+| both right [95 % CI] | xx.x % | xx.x % | 99.38 % | xx.x % |
+| bad fruit caught | xx.x % | xx.x % | 99.9 % | xx.x % |
+| reported UNCERTAIN | xx.x % | xx.x % | 0.16 % | xx.x % |
+| reported UNFAMILIAR (threshold re-fitted after) | xx.x % | xx.x % | 1.0 % (validation) | xx.x % |
+
+`[FIELD RESULT PENDING: Figure 6.9, field_before_after.png from the notebook, per-class change.]`
+
+### 6.8.4 First observations with the earlier camera
+
+The first 18 labelled captures (one session, 19 October, NoIR camera after the colour correction) gave the first
+indication of the domain gap: the operator accepted the model's answer for 9 and corrected it for 9, with a pale local
+pomegranate repeatedly called "apple" at high confidence. These captures predate the UNFAMILIAR check and the
+temperature floor and are not part of the field set. Removing the colour from them gave the right fruit for only two of
+the eight pomegranate photographs (`report/results/field_recolour.md`), so a colour cast alone does not explain the
+error. This agrees with §6.8.2, where the same confusion appears with another camera, another light and other
+pomegranates.

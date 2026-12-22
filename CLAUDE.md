@@ -362,6 +362,21 @@ from a group bootstrap. Pi times: batch 1, 4 threads, 2026-10-05.
   (thesis must say lime field accuracy is not measured); pear = unseen fruit (UNFAMILIAR check). Paper-mode ID PG = pomegranate.
 - Dec 10: **pear dropped from both field sets** (Yaman): not photographed or measured, only used live to show UNFAMILIAR.
   Thesis §3.3.2 and §6.8.1 updated. First paper-mode photos taken today (L1/B1: BN01, AP01, OR01, PG01).
+- Dec 22: **thesis field set = the paper's photos (both backgrounds, B1 + B2) + own *mixed* photos** (Yaman; advisor and Özgün
+  Hoca agreed). `field/import_paper_photos.py` (branch `pi-data` → `field/captures/`, git-ignored), `field/labels.csv`
+  (provisional: 01–06 good, BN07/OR07 bad; Yaman confirms), `field/pairs.csv`, `field/test_field_split.py`. Notebook §12
+  now splits by physical fruit (`split_field_groups`), falls back to sessions for old logs. *Mixed* captures: write the fruit IDs
+  in the session name ("2026-12-28 AP07 AP13"). First measurement of the deployed INT8 (`report/field_before.py` →
+  `report/results/field_before.md`, ARM): both right 56.6 % [42.2, 70.4], pomegranate fruit 0 of 144, 72 % UNFAMILIAR; a tighter crop
+  helps orange/apple, not pomegranate. Thesis §3.3, §4.8.3, §6.8, §7.6 text updated.
+- Dec 22 (later): **field numbers are now in the thesis as a preliminary result** (§6.8.1–6.8.2, Tables 6.11–6.13, Figures 6.7–6.8,
+  abstract, §1.4, Ch. 7–8, defence Q32–Q37). New `report/field_analysis.py` → `report/results/field_analysis.md`: the UNFAMILIAR
+  flag does not mark errors (58.5 % right among flagged, 51.8 % among the others), only 51.6 % of the 157 answered photos are right
+  (69 of the 76 wrong ones are pomegranates), heatmap peaks sit on the fruit in 99 % but the centre cell alone gives 96 % (weak evidence).
+  Chapter 6 tables renumbered (6.4b → 6.5, old 6.5–6.8 → 6.6–6.9, deletion test 6.10). New: appendices A, B, D, E, `thesis/front/`
+  (title, declaration, acknowledgements, özet; [TODO]s for Yaman), `build.sh` orders the parts and strips our reference notes.
+  After importing new field photos: rerun `field_before.py` + `field_analysis.py`, then update §6.8, abstract, özet, Ch. 7–8.
+  Left: Table 6.14 / Figure 6.9 (fine-tuning), distance in cm, Pi RAM, setup photo, department template.
 ---
 
 ## 10. Open problems and next steps (in this order)

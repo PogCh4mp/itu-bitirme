@@ -1,8 +1,5 @@
 # Abstract
 
-`[DRAFT — helper session, 2026-11-15. about 260 words without the pending sentence; trim to the department's limit. Numbers: FruitNet held-out test split
-measured on an ARM CPU; latency on the Raspberry Pi 5.]`
-
 Sorting fruit by type and quality is still done by eye in small packing operations. This thesis builds a complete,
 low-cost alternative: a Raspberry Pi 5 with a camera that names the fruit, grades its quality, and shows the evidence
 for both decisions. One convolutional network with a shared EfficientNet-Lite0 backbone and two linear heads
@@ -17,8 +14,10 @@ so it must be measured on the target. Because the heads are linear on pooled fea
 heatmaps for both decisions are computed in closed form from the network's outputs, without back-propagation,
 on the quantized model in an inference-only runtime. An energy score rejects images that show no known fruit. The
 system runs as a Streamlit dashboard that logs every capture for later fine-tuning.
-`[FIELD RESULT PENDING: one sentence — accuracy on photographs from the device's own camera before and after
-fine-tuning on field sessions.]`
+On 592 photographs of 26 fruits taken with the device's own camera, the same model gets both labels right only 56.6 % of
+the time (42.2–70.4), and its confidence and energy checks do not single out the errors: benchmark accuracy did not
+predict accuracy in use. `[FIELD RESULT PENDING: accuracy on held-out fruits after fine-tuning on field photographs;
+update the counts.]`
 
 **Keywords:** fruit quality grading; multi-task learning; edge AI; post-training quantization; structured pruning;
 class activation mapping; Grad-CAM; out-of-distribution detection; Raspberry Pi.
