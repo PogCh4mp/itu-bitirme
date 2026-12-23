@@ -1,0 +1,13 @@
+# For training/train_fruitqc.py outside Colab. Whole script smoke-tested on Python 3.11 with torch 2.16.0, timm 1.0.32,
+# onnxruntime 1.32.0 and torch-pruning 1.6.0 (Apple M2, 22 December 2026).
+torch
+torchvision
+timm
+onnx
+onnxruntime
+onnxscript
+torch-pruning
+pandas
+scikit-learn
+matplotlib
+pillow

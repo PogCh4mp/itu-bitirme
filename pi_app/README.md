@@ -13,18 +13,19 @@ running on a Raspberry Pi 5 with a Pi Camera. Needs only `onnxruntime`, `numpy`,
 | `benchmark.py` | Latency, memory and (optionally) field accuracy of every model in the bundle — numbers for the report |
 | `selftest.py` | One-command health check: packages, model speed, camera and colour cast, service, captures |
 | `fit_unfamiliar.py` | Fits the thresholds for the UNFAMILIAR ("no fruit here") check → `bundle/unfamiliar.json` |
+| `paper.py`, `paper_page.py` | Second capture mode: a fixed protocol of lights, backgrounds and angles per fruit, without showing a prediction |
 | `install_pi.sh`, `run.sh` | Setup and start scripts |
 | `backup_captures.sh`, `fruitqc-backup.service`, `fruitqc-backup.timer` | Daily 23:30 backup of `captures/` to the GitHub branch `pi-data` (see §5) |
 
 ## 1. Set up the Pi (once)
 
-Raspberry Pi OS 64-bit (Bookworm or newer), camera connected and detected (`rpicam-hello --list-cameras`).
+Raspberry Pi OS 64-bit (Bookworm or newer; used here: Debian 13), camera connected and detected (`rpicam-hello --list-cameras`).
 
 ```bash
-scp -r pi_app fruitqc_bundle.zip <user>@<pi>.local:~/fruitqc/
+scp -r pi_app <user>@<pi>.local:~/fruitqc/
+scp -r runs/v1/bundle <user>@<pi>.local:~/fruitqc/pi_app/bundle
 ssh <user>@<pi>.local
 cd ~/fruitqc/pi_app
-unzip ../fruitqc_bundle.zip -d bundle
 ./install_pi.sh             # add --service to start the dashboard automatically at boot
 ```
 
@@ -40,6 +41,9 @@ frame continuously instead.
 ```bash
 ./run.sh
 ```
+
+The **project switch** in the sidebar (`FRUITQC_PROJECT=thesis` or `paper` in `local.env`) changes between guided capture and the fixed protocol
+of the shared field photos.
 
 Open `http://<pi>.local:8501` from any phone or laptop on the same network (or `http://localhost:8501`
 on the Pi's own screen). Press **Start**.
@@ -75,10 +79,10 @@ Writes `benchmark_results/benchmark.md` (table), `.csv` and `.json`: for every v
 FruitQ-GradeX baseline) the model latency, p95, FPS, end-to-end time with both heatmaps, peak memory,
 CPU temperature and throttling. Use `--threads 4` to measure with all cores (the app leaves one free).
 
-Add `--testset path/to/fruitnet_clean` to also measure test-set accuracy on the device. It writes
+Add `--testset <dataset>` (`data/fruitnet_clean` for run v1, `data/fruitnet_4x2` for run v2) to also measure test-set accuracy on the device. It writes
 `bundle/device_eval.json`, which the app uses for its accuracy figures and recommended model. Always do this
 on ARM (the Pi or an Apple-silicon Mac): INT8 accuracy measured on x86 Colab CPUs can be far too low.
-`runs/v1/fruitqc_bundle_pi.zip` already contains a `device_eval.json` measured on an M2.
+`runs/v1/bundle` already contains a `device_eval.json` measured on an M2.
 
 ## 4. Field accuracy on your own camera setup
 

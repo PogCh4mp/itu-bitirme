@@ -10,6 +10,10 @@ __pycache__/
 data/
 runs/*/checkpoints/
 runs/*/logits/
+runs/*/experiments/
+runs/*-smoke/
+runs/*.log
+runs/*/*.log
 
 # zipped copies of things that exist unzipped in the repo
 *.zip
